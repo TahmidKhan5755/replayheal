@@ -1,0 +1,210 @@
+{
+ "task": "multi-layouts",
+ "seed": 100,
+ "goal": "Search for horror movies directed by Potts from year 1987.",
+ "goal_regex": "Search\\ for\\ (?P<s0>.+?)\\ movies\\ directed\\ by\\ (?P<s1>.+?)\\ from\\ year\\ (?P<s2>.+?)\\.",
+ "steps": [
+  {
+   "action": "fill",
+   "value": "horror",
+   "value_slot": "s0",
+   "name_slot": null,
+   "snapshot": {
+    "tag": "input",
+    "id": "",
+    "name_attr": "",
+    "classes": "",
+    "type": "text",
+    "role": "textbox",
+    "acc_name": "Movie Genre",
+    "text": "",
+    "own_text": "",
+    "label": "Movie Genre",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/div[3]/div[2]/input[1]",
+    "x": 12,
+    "y": 148,
+    "w": 141,
+    "h": 21,
+    "neighbor_text": "",
+    "attrs": {
+     "type": "text",
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "textbox",
+     "name": "Movie Genre"
+    },
+    {
+     "by": "label",
+     "label": "Movie Genre"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/div[3]/div[2]/input[1]"
+    }
+   ],
+   "intent": "Type {s0} into the textbox \"Movie Genre\"",
+   "post": {
+    "kind": "value_equals"
+   },
+   "thought": ""
+  },
+  {
+   "action": "fill",
+   "value": "Potts",
+   "value_slot": "s1",
+   "name_slot": null,
+   "snapshot": {
+    "tag": "input",
+    "id": "",
+    "name_attr": "",
+    "classes": "",
+    "type": "text",
+    "role": "textbox",
+    "acc_name": "Director Name",
+    "text": "",
+    "own_text": "",
+    "label": "Director Name",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/div[2]/div[2]/input[1]",
+    "x": 12,
+    "y": 108,
+    "w": 141,
+    "h": 21,
+    "neighbor_text": "",
+    "attrs": {
+     "type": "text",
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "textbox",
+     "name": "Director Name"
+    },
+    {
+     "by": "label",
+     "label": "Director Name"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/div[2]/div[2]/input[1]"
+    }
+   ],
+   "intent": "Type {s1} into the textbox \"Director Name\"",
+   "post": {
+    "kind": "value_equals"
+   },
+   "thought": ""
+  },
+  {
+   "action": "fill",
+   "value": "1987",
+   "value_slot": "s2",
+   "name_slot": null,
+   "snapshot": {
+    "tag": "input",
+    "id": "",
+    "name_attr": "",
+    "classes": "",
+    "type": "text",
+    "role": "textbox",
+    "acc_name": "Released Date",
+    "text": "",
+    "own_text": "",
+    "label": "Released Date",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/div[1]/div[2]/input[1]",
+    "x": 12,
+    "y": 68,
+    "w": 141,
+    "h": 21,
+    "neighbor_text": "",
+    "attrs": {
+     "type": "text",
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "textbox",
+     "name": "Released Date"
+    },
+    {
+     "by": "label",
+     "label": "Released Date"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/div[1]/div[2]/input[1]"
+    }
+   ],
+   "intent": "Type {s2} into the textbox \"Released Date\"",
+   "post": {
+    "kind": "value_equals"
+   },
+   "thought": ""
+  },
+  {
+   "action": "click",
+   "value": null,
+   "value_slot": null,
+   "name_slot": null,
+   "snapshot": {
+    "tag": "button",
+    "id": "",
+    "name_attr": "",
+    "classes": "",
+    "type": "button",
+    "role": "button",
+    "acc_name": "Go!",
+    "text": "Go!",
+    "own_text": "Go!",
+    "label": "",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/div[4]/button[1]",
+    "x": 61,
+    "y": 174,
+    "w": 37,
+    "h": 21,
+    "neighbor_text": "",
+    "attrs": {
+     "type": "button",
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "button",
+     "name": "Go!"
+    },
+    {
+     "by": "text",
+     "text": "Go!"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/div[4]/button[1]"
+    }
+   ],
+   "intent": "Click the button \"Go!\"",
+   "post": {
+    "kind": "none"
+   },
+   "thought": ""
+  }
+ ],
+ "explorer": "scripted",
+ "explore_tokens": 0
+}

@@ -1,0 +1,85 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers,compress,sort}{natbib}
+\usepackage[preprint]{neurips_2024}
+\makeatletter
+\renewcommand{\@noticestring}{CS 496: Agent AI (Fall 2026), Northwestern University. Final project report.}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\definecolor{nupurple}{HTML}{4E2A84}
+\hypersetup{colorlinks=true,linkcolor=nupurple,citecolor=nupurple,urlcolor=nupurple}
+% Numbers still to come from the LLM runs are marked in red.
+\newcommand{\pending}[1]{\textcolor{red}{#1}}
+
+\title{Trust the Script or Think Again?\\Learning Cost-Aware Self-Repair for Web Agents}
+
+\author{%
+  Tahmid Khan\\
+  Department of Computer Science, Northwestern University\\
+  \url{https://github.com/TahmidKhan5755/replayheal}
+}
+
+\begin{document}
+\maketitle
+
+%%BEGIN_ABSTRACT
+\begin{abstract}
+LLM web agents call a model on every click, even for tasks they have solved before. Replaying a recorded run as a script is free, but scripts break when the website changes, and sometimes finish while doing the wrong thing. We present \textbf{ReplayHeal}, an agent that compiles a successful LLM run into a parameterized Playwright script, replays it at no LLM cost, and repairs broken steps through three tiers of increasing cost: attribute matching without an LLM (Tier~0), one LLM call (Tier~1), and LLM re-exploration (Tier~2), with a pre-commit verifier against silent failures. Our main learning component is the Tier-0 element matcher: our drift generator knows which element replaced each old one, so it labels training pairs for free, and a logistic regression trained on them replaces Similo-style hand weights. On 11 BrowserGym/MiniWoB++ tasks under 12 oracle-validated drift conditions plus three naturally drifting tasks, ReplayHeal's Tier~0 alone raises replay success on drifted pages from @@NAIVE@@\% to @@T0L@@\% with zero LLM calls, and the learned matcher raises held-out top-1 element accuracy from @@MHAND@@\% to @@MLEARN@@\%. We also find where no-LLM healing cannot help (blocking overlays, label swaps) and that it increases silent failures, which motivates the LLM tiers and the verifier.
+\end{abstract}
+%%END_ABSTRACT
+
+\section{Introduction}
+Web agents built on large language models (LLMs) can complete form-filling and navigation tasks from a natural-language goal~\cite{yao2023react,chezelles2024browsergym}, but they pay for that robustness on every run: each step is a model call over the page's accessibility tree. Many real workloads are repetitive (the same login, the same report download, the same search form), and industry systems already cache an agent's run as a script and fall back to the LLM when replay fails~\cite{skyvern2026caching,browseruse2026workflow}. The fallback, however, is a hard-coded rule, and replay has two failure modes that the rule does not handle well. Replay fails \emph{loudly} when a locator no longer resolves, which in web testing is the dominant cause of breakage~\cite{hammoudi2016break}. It fails \emph{silently} when every step executes but on the wrong element, for example after two fields swap places.
+
+This project asks when an agent should trust its procedural memory and how cheaply it can repair it. Our contributions are:
+\begin{itemize}
+  \item \textbf{ReplayHeal}, an agent that records an LLM run, compiles it into a script with parameter slots, durable locators, plain-language intents and postconditions, and replays it with a tiered self-repair cascade and a pre-commit verifier.
+  \item \textbf{A drift benchmark with free labels}: six drift types at two severities, applied to live MiniWoB++ pages and kept only if an oracle acting on the same DOM nodes still solves the task. Because mutations move nodes rather than recreate them, every drifted page labels which element is the true target.
+  \item \textbf{A learned Tier-0 matcher}, trained leave-one-task-out on those labels, compared with the Similo hand weights from the web-testing literature~\cite{nass2023similo}.
+  \item \textbf{An empirical study} of which drifts break scripts (RQ1), how much each repair tier recovers per unit of LLM cost (RQ2), and how often replay fails silently (RQ3).
+\end{itemize}
+
+\section{Related Work}
+\textbf{Web test repair.} WATER~\cite{choudhary2011water} and VISTA~\cite{stocco2018vista} repair broken Selenium tests from DOM and visual evidence; Similo~\cite{nass2023similo} relocates elements by a weighted sum of attribute similarities, and later work tunes these weights offline~\cite{kluge2025relocalization}. LLMs have also been used to repair locators~\cite{xu2023chatgpt}. These target human-written tests and do not model LLM cost. \textbf{Agent memory.} Voyager~\cite{wang2023voyager}, Agent Workflow Memory~\cite{wang2025awm}, SkillWeaver~\cite{zheng2025skillweaver} and agentic plan caching~\cite{zhang2025apc} reuse skills or plans across tasks but do not ask what to do when the page under a stored skill drifts. AgentRR~\cite{feng2025agentrr} records and replays agent experience with a fixed fallback rule. \textbf{Robustness benchmarks} perturb web environments to test agents~\cite{pan2024webcanvas,bai2026stressweb}; we instead use perturbations to test and train the repair of compiled scripts. To our knowledge, no prior work learns the element matcher of an agent's replay cache from drift-generated labels.
+
+\section{Method}
+\paragraph{Problem formulation.} A goal $g$ on page version $v$ is solved by an LLM explorer with trajectory $\tau$, which we compile into a program $P=(s_1,\dots,s_n)$. Each step $s_i$ stores an action (fill, select, click), a value or parameter slot, an element snapshot $e_i$ (15 attributes: tag, id, name, classes, type, role, accessible name, text, own text, label, placeholder, XPath, position, size, neighbor text), an ordered locator list, an intent string, and a postcondition $\varphi_i$. At replay time the page has drifted to $v'$ and the goal has new values $g'$. If step $s_k$'s locator does not resolve to exactly one element, or $\varphi_k$ fails after acting, the agent may spend repair actions $a\in\{H_0,H_1,H_2\}$ with cost $C(a)$ in LLM tokens. The objective is task reward $R\in\{0,1\}$ at the lowest cost. A run is a \emph{silent failure} if every step reports success but $R=0$.
+
+\paragraph{Explorer and compiler.} The explorer is a ReAct agent~\cite{yao2023react} over BrowserGym's accessibility tree with actions \texttt{click}, \texttt{fill}, \texttt{select\_option}. A recorder snapshots each target element before the action and infers a postcondition after it (value equals, option selected, checked, page changed, or none). The compiler turns typed values and goal-named targets that occur in the goal text into named slots of a goal regex, so the script replays on new task instances, and emits locators in Playwright-codegen priority (role+name, label, text, id, XPath). \emph{Naive replay} uses only the first locator, as a recorded Playwright test would.
+
+\paragraph{Repair tiers.} \textbf{Tier~0} ranks every visible, action-compatible element on the drifted page by similarity to the stored snapshot (with the accessible name taken from the current goal's slot) and acts on the top candidate if its score clears a threshold; the postcondition is then checked. \textbf{Tier~1} sends one cheap LLM call with the step's intent, the steps already done, the original element, and Tier~0's top-8 candidates, and asks which one to act on. \textbf{Tier~2} hands control to the explorer, with the remaining plan as a hint, for the rest of the task. A repair is accepted only if the postcondition holds; otherwise the next tier runs. Accepted repairs are patched into the script. \textbf{Verifier:} before the final, committing step, one cheap LLM call reads a summary of form values and visible dialogs and judges whether committing now satisfies the goal.
+
+\paragraph{Drift generator and free labels.} We implement six drift types, each at two severities: \emph{relabel} (synonyms on buttons; severe also on labels and headers), \emph{attributes} (renamed classes and names; severe also ids and ARIA roles), \emph{reorder} (one swapped pair; severe shuffles containers), \emph{wrap} (one wrapper per element; severe three wrappers and a new page container), \emph{overlay} (an inline cookie banner; severe a blocking modal), and \emph{swap} (two fields trade places while labels stay; severe two labels trade text). Mutations edit or move existing nodes, never recreate them. An instance is kept only if the task's oracle, acting on element handles resolved \emph{before} the drift, still earns reward 1; this rejects drifts that change the task itself (e.g., an id the reward checker reads). Because the handles survive, tagging them before the drift labels the true target of every step on the drifted page. Each (step, drifted page) gives one positive and all other compatible elements as negatives.
+
+\paragraph{Learned matcher.} The hand-weighted baseline scores $\mathbf{w}^\top\mathbf{f}/\lVert\mathbf{w}\rVert_1$ over the 15 similarity features $\mathbf{f}\in[0,1]^{15}$, with Similo-style weights~\cite{nass2023similo}. The learned matcher is a class-balanced logistic regression over the same features. We train it leave-one-task-out: the model used on task $T$ never saw pairs from $T$.
+
+\section{Experimental Setup}
+\textbf{Environment.} BrowserGym 0.14.3~\cite{chezelles2024browsergym} with MiniWoB++~\cite{liu2018miniwob} (pinned commit), headless Chromium. Instances are seed-reproducible. \textbf{Tasks.} Eight tasks receive synthetic drift (login-user, enter-text, enter-password, click-button, click-option, choose-list, click-tab, click-collapsible) and three drift naturally (login-user-popup: random interrupting popup; multi-layouts: five page layouts; multi-orderings: shuffled fields). \textbf{Protocol.} Scripts are recorded once per task (seed 100 for the scripted oracle explorer, seeds $\geq$1000 for the LLM explorer); matcher training pairs come from seeds 20--22; replay is evaluated on unseen seeds 300--302. Each synthetic-drift instance is crossed with no drift and all 12 drift conditions. \textbf{Conditions.} naive replay; Tier~0 with hand weights; Tier~0 with the learned matcher; Tier~0+1; full (Tiers 0--2 and verifier); and LLM on every run. \textbf{Models.} Gemini 2.5 Flash-Lite for Tier~1 and the verifier, Gemini 2.5 Flash for exploration, at temperature 0 with a response cache. \textbf{Metrics.} Success rate with 95\% Wilson intervals, silent- and loud-failure rates, LLM calls and tokens per run, and list-price dollars. The no-LLM conditions in this report use scripts compiled from the oracle explorer, which isolates the replay and repair machinery from exploration quality.
+
+\section{Results}
+%%RESULTS%%
+
+\section{Limitations and Failure Modes}
+MiniWoB++ pages are small and our drifts are synthetic, although grounded in the breakage causes of record/replay studies~\cite{hammoudi2016break}; natural-drift tasks are a partial check. Oracle validation rejects drifts that change the task, which also removes some realistic breakages (e.g., renamed ids that a backend depends on). The learned matcher has only 15 features and a linear model; it cannot tell apart elements whose attributes are identical (two buttons named ``submit''). We observed four failure modes: \emph{ambiguity} (several equally good candidates), \emph{blocked pages} (a modal intercepts every click, which no element relocation fixes), \emph{deceptive drift} (swapped fields or labels lead Tier~0 to a confident wrong match, a silent failure), and \emph{parameter drift} (a goal phrased differently from the recorded one does not parse into slots). The contextual-bandit escalation policy proposed earlier was not implemented in time; the fixed cascade $H_0\!\to\!H_1\!\to\!H_2$ is our final policy.
+
+\section{Conclusion}
+Compiled replay with no-LLM self-repair recovers most of what UI drift breaks at zero inference cost, and drift generation provides free supervision that makes the repair matcher measurably better on unseen tasks. The cases it cannot fix are specific and recognizable (blocking overlays, deceptive swaps), which is exactly where an agent should spend tokens: a cost-aware agent trusts the script by default and thinks again when the page gives it a reason to.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

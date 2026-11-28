@@ -1,0 +1,11 @@
+{"task": "login-user", "explorer": "scripted", "reward": 1.0}
+{"task": "enter-text", "explorer": "scripted", "reward": 1.0}
+{"task": "enter-password", "explorer": "scripted", "reward": 1.0}
+{"task": "click-button", "explorer": "scripted", "reward": 1.0}
+{"task": "click-option", "explorer": "scripted", "reward": 1.0}
+{"task": "choose-list", "explorer": "scripted", "reward": 1.0}
+{"task": "click-tab", "explorer": "scripted", "reward": 1.0}
+{"task": "click-collapsible", "explorer": "scripted", "reward": 1.0}
+{"task": "login-user-popup", "explorer": "scripted", "reward": 1.0}
+{"task": "multi-layouts", "explorer": "scripted", "reward": 1.0}
+{"task": "multi-orderings", "explorer": "scripted", "reward": 1.0}

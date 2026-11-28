@@ -1,0 +1,59 @@
+{
+ "task": "click-button",
+ "seed": 100,
+ "goal": "Click on the \"yes\" button.",
+ "goal_regex": "Click\\ on\\ the\\ \"(?P<s0>.+?)\"\\ button\\.",
+ "steps": [
+  {
+   "action": "click",
+   "value": null,
+   "value_slot": null,
+   "name_slot": "s0",
+   "snapshot": {
+    "tag": "button",
+    "id": "",
+    "name_attr": "",
+    "classes": "",
+    "type": "",
+    "role": "button",
+    "acc_name": "yes",
+    "text": "yes",
+    "own_text": "yes",
+    "label": "",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/button[2]",
+    "x": 2,
+    "y": 126,
+    "w": 37,
+    "h": 21,
+    "neighbor_text": "ok nunc, interdum habitasse ut in sollicitudin:",
+    "attrs": {
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "button",
+     "name": "{s0}"
+    },
+    {
+     "by": "text",
+     "text": "{s0}"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/button[2]"
+    }
+   ],
+   "intent": "Click the button \"yes\"",
+   "post": {
+    "kind": "none"
+   },
+   "thought": ""
+  }
+ ],
+ "explorer": "scripted",
+ "explore_tokens": 0
+}
