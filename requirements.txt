@@ -1,0 +1,10 @@
+browsergym-core==0.14.3
+browsergym-miniwob==0.14.3
+gymnasium
+numpy
+pandas
+matplotlib
+scikit-learn
+google-genai
+openai
+tabulate

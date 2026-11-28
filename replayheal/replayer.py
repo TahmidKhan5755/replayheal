@@ -1,0 +1,192 @@
+"""Replay a compiled script on a (possibly drifted) page, healing broken steps.
+
+Outcomes (per run):
+  success        task reward > 0
+  loud_failure   some step could not be executed or verified, even after healing
+  silent_failure every step reported OK, yet the task reward is <= 0
+"""
+from __future__ import annotations
+
+import re
+import time
+from dataclasses import asdict, dataclass, field
+
+from . import dom
+from .script import VISIBLE_COUNT_JS, Script, Step
+
+SLOT_RE = re.compile(r"\{(s\d+)\}")
+ACTION_TIMEOUT_MS = 1500
+
+
+def fill_slots(text: str, slots: dict[str, str]) -> str:
+    return SLOT_RE.sub(lambda m: slots.get(m.group(1), m.group(0)), text)
+
+
+def step_value(step: Step, slots: dict[str, str]) -> str | None:
+    if step.value_slot and step.value_slot in slots:
+        return slots[step.value_slot]
+    return step.value
+
+
+# ---------------------------------------------------------------- locators
+def resolve_locator(page, loc: dict, slots: dict[str, str], cands: list[dict] | None = None):
+    """Return the list of element handles matching a locator (strict replay wants exactly one)."""
+    by = loc["by"]
+    if by == "css":
+        return [h for h in page.query_selector_all(loc["css"]) if h.is_visible()]
+    if by == "xpath":
+        return [h for h in page.query_selector_all("xpath=" + loc["xpath"]) if h.is_visible()]
+    cands = cands if cands is not None else dom.candidates(page)
+    if by == "role":
+        name = fill_slots(loc["name"], slots)
+        hits = [c for c in cands if c["role"] == loc["role"] and c["acc_name"] == name]
+    elif by == "label":
+        hits = [c for c in cands if c["label"] == loc["label"] and c["tag"] in ("input", "select", "textarea")]
+    elif by == "text":
+        text = fill_slots(loc["text"], slots)
+        hits = [c for c in cands if c["own_text"] == text]
+    else:
+        hits = []
+    return [dom.element_by_index(page, c["__index"]) for c in hits]
+
+
+def primary_handle(page, step: Step, slots):
+    hits = resolve_locator(page, step.locators[0], slots)
+    return hits[0] if len(hits) == 1 else None
+
+
+# ------------------------------------------------------------ act & verify
+def perform(handle, step: Step, value: str | None):
+    if step.action == "fill":
+        handle.fill(value or "", timeout=ACTION_TIMEOUT_MS)
+    elif step.action == "select":
+        handle.select_option(label=value, timeout=ACTION_TIMEOUT_MS)
+    else:
+        handle.click(timeout=ACTION_TIMEOUT_MS)
+
+
+def check_post(page, handle, step: Step, value: str | None, before_count: int | None) -> bool:
+    kind = step.post.get("kind", "none")
+    try:
+        if kind == "value_equals":
+            return handle.input_value() == (value or "")
+        if kind == "selected_equals":
+            return handle.evaluate("e => e.options[e.selectedIndex].text") == value
+        if kind == "checked":
+            return handle.is_checked()
+        if kind == "page_changed":
+            return page.evaluate(VISIBLE_COUNT_JS) != before_count
+    except Exception:  # noqa: BLE001  (element detached, page navigated, ...)
+        return False
+    return True
+
+
+def try_step(page, handle, step: Step, value) -> tuple[bool, str]:
+    """Execute one step on a resolved handle and check its postcondition."""
+    if handle is None:
+        return False, "not_found"
+    try:
+        before = page.evaluate(VISIBLE_COUNT_JS)
+        perform(handle, step, value)
+    except Exception as e:  # noqa: BLE001
+        return False, f"action_error:{type(e).__name__}"
+    if not check_post(page, handle, step, value, before):
+        return False, "postcondition_failed"
+    return True, "ok"
+
+
+# ------------------------------------------------------------------- replay
+@dataclass
+class StepLog:
+    index: int
+    status: str          # ok | healed | failed | skipped
+    reason: str = ""
+    tier: int | None = None
+    tokens: int = 0
+    seconds: float = 0.0
+
+
+@dataclass
+class ReplayResult:
+    task: str
+    seed: int
+    reward: float = 0.0
+    outcome: str = ""
+    steps: list[StepLog] = field(default_factory=list)
+    tokens: int = 0
+    llm_calls: int = 0
+    dollars: float = 0.0
+    seconds: float = 0.0
+    max_tier: int = -1
+    goal_parsed: bool = True
+    verifier: dict | None = None
+
+    def as_row(self) -> dict:
+        d = asdict(self)
+        d.pop("steps")
+        d["n_healed"] = sum(s.status == "healed" for s in self.steps)
+        d["n_failed"] = sum(s.status == "failed" for s in self.steps)
+        d["first_fail_reason"] = next((s.reason for s in self.steps if s.status != "ok"), "")
+        d["heal_tiers"] = ",".join(str(s.tier) for s in self.steps if s.status in ("healed", "failed") and s.tier is not None)
+        v = d.pop("verifier") or {}
+        d["verifier_approve"] = v.get("approve")
+        d["verifier_reason"] = v.get("reason", "")
+        return d
+
+
+class Replayer:
+    def __init__(self, healer=None, verifier=None):
+        self.healer = healer
+        self.verifier = verifier
+
+    def run(self, script: Script, ep) -> ReplayResult:
+        t0 = time.time()
+        res = ReplayResult(task=script.task, seed=ep.seed)
+        slots = script.slots_for(ep.goal)
+        if slots is None:
+            res.goal_parsed = False
+            slots = {}
+        aborted = False
+        if self.healer is not None and hasattr(self.healer, "start"):
+            self.healer.start(script)
+        last = len(script.steps) - 1
+        for i, step in enumerate(script.steps):
+            if ep.reward is not None:  # the episode already ended early
+                res.steps.append(StepLog(i, "skipped", "episode_ended"))
+                continue
+            value = step_value(step, slots)
+            if self.verifier is not None and i == last and res.verifier is None:
+                res.verifier = self.verifier.check(ep, fill_slots(step.intent, slots))
+                res.tokens += res.verifier["tokens"]
+                res.llm_calls += res.verifier["llm_calls"]
+                res.dollars += res.verifier["dollars"]
+            ok, reason = try_step(ep.page, primary_handle(ep.page, step, slots), step, value)
+            if ok:
+                res.steps.append(StepLog(i, "ok"))
+                continue
+            if self.healer is None:
+                res.steps.append(StepLog(i, "failed", reason))
+                aborted = True
+                break
+            th = time.time()
+            heal = self.healer.heal(script, i, ep, slots, reason)
+            res.tokens += heal.tokens
+            res.llm_calls += heal.llm_calls
+            res.dollars += heal.dollars
+            res.max_tier = max(res.max_tier, heal.tier if heal.tier is not None else -1)
+            res.steps.append(StepLog(i, "healed" if heal.ok else "failed", reason, heal.tier, heal.tokens,
+                                     time.time() - th))
+            if not heal.ok:
+                aborted = True
+                break
+            if heal.takeover:  # Tier 2 re-explored the rest of the task
+                break
+        res.reward = ep.finish()
+        if res.reward > 0:
+            res.outcome = "success"
+        elif aborted:
+            res.outcome = "loud_failure"
+        else:
+            res.outcome = "silent_failure"
+        res.seconds = time.time() - t0
+        return res
