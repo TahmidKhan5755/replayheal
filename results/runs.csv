@@ -1,0 +1,7 @@
+condition,task,family,seed,drift,drift_kind,severity,reward,outcome,tokens,llm_calls,dollars,seconds,max_tier,goal_parsed,n_healed,n_failed,first_fail_reason,heal_tiers,verifier_approve,verifier_reason
+naive,login-user,synthetic,300,none,none,,1.0,success,0,0,0.0,1.2605810165405273,-1,True,0,0,,,,
+t0_hand,login-user,synthetic,300,none,none,,1.0,success,0,0,0.0,1.2827465534210205,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,none,none,,1.0,success,0,0,0.0,1.2668235301971436,-1,True,0,0,,,,
+naive,login-user,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.1802165508270264,-1,True,0,1,not_found,,,
+t0_hand,login-user,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.2640867233276367,0,True,1,0,not_found,0,,
+t0_learned,login-user,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.2651715278625488,0,True,1,0,not_found,0,,
