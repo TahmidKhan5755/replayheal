@@ -100,11 +100,12 @@ def _drift_rows(df):
 
 
 def fig_fragility(df, out):
+    """Heatmap: drift conditions across, repair conditions down (wide, fits a page-width figure)."""
     d, order = _drift_rows(df)
     conds = _conds(d)
-    M = np.full((len(order), len(conds)), np.nan)
-    for i, r in enumerate(order):
-        for j, c in enumerate(conds):
+    M = np.full((len(conds), len(order)), np.nan)
+    for j, r in enumerate(order):
+        for i, c in enumerate(conds):
             g = d[(d.row == r) & (d.condition == c)]
             if len(g):
                 M[i, j] = 100 * g.success.mean()
@@ -112,21 +113,22 @@ def fig_fragility(df, out):
     from matplotlib.colors import LinearSegmentedColormap
 
     cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
-    fig, ax = plt.subplots(figsize=(1.3 * len(conds) + 2.4, 0.32 * len(order) + 1.2), facecolor=SURFACE)
+    fig, ax = plt.subplots(figsize=(7.2, 0.3 * len(conds) + 1.55), facecolor=SURFACE)
     ax.imshow(M, cmap=cmap, vmin=0, vmax=100, aspect="auto")
-    for i in range(len(order)):
-        for j in range(len(conds)):
+    for i in range(len(conds)):
+        for j in range(len(order)):
             if not np.isnan(M[i, j]):
                 ax.text(j, i, f"{M[i, j]:.0f}", ha="center", va="center", fontsize=7,
                         color="white" if M[i, j] > 60 else INK)
-    ax.set_xticks(range(len(conds)), [COND_LABEL[c] for c in conds], rotation=20, ha="right")
-    ax.set_yticks(range(len(order)), [f"{r} (n={n})" for r, n in zip(order, counts)])
+    labels = [f"{r.replace('natural: ', 'nat: ')} ({n})" for r, n in zip(order, counts)]
+    ax.set_xticks(range(len(order)), labels, rotation=40, ha="right")
+    ax.set_yticks(range(len(conds)), [COND_LABEL[c] for c in conds])
     _style(ax)
+    ax.tick_params(length=0, labelsize=7.5)
     for s in ax.spines.values():
         s.set_visible(False)
-    ax.set_title("Task success (%) by drift and condition", fontsize=10, color=INK, loc="left")
     fig.tight_layout()
-    fig.savefig(out, dpi=200, facecolor=SURFACE)
+    fig.savefig(out, dpi=250, facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -187,7 +189,7 @@ def fig_matcher(eval_json, out):
     hand = [100 * ev["per_task"][t]["hand"] for t in tasks]
     learned = [100 * ev["per_task"][t]["learned"] for t in tasks]
     y = np.arange(len(tasks))
-    fig, ax = plt.subplots(figsize=(5.2, 0.32 * len(tasks) + 1.2), facecolor=SURFACE)
+    fig, ax = plt.subplots(figsize=(3.6, 0.24 * len(tasks) + 0.9), facecolor=SURFACE)
     ax.barh(y - 0.19, hand, height=0.36, color=SERIES[1], label="hand weights", edgecolor=SURFACE, linewidth=1)
     ax.barh(y + 0.19, learned, height=0.36, color=SERIES[0], label="learned (held-out task)", edgecolor=SURFACE,
             linewidth=1)
@@ -196,7 +198,7 @@ def fig_matcher(eval_json, out):
     ax.set_xlim(0, 100)
     ax.set_xlabel("Tier-0 top-1 accuracy (%)")
     _style(ax)
-    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.legend(fontsize=7, frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout()
     fig.savefig(out, dpi=200, facecolor=SURFACE)
     plt.close(fig)

@@ -18,6 +18,10 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
+\setlength{\parskip}{4pt}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{0.8ex \@plus 0.3ex \@minus 0.2ex}{-1em}{\normalsize\bf}}
+\makeatother
 
 \definecolor{nupurple}{HTML}{4E2A84}
 \hypersetup{colorlinks=true,linkcolor=nupurple,citecolor=nupurple,urlcolor=nupurple}
@@ -37,7 +41,7 @@
 
 %%BEGIN_ABSTRACT
 \begin{abstract}
-LLM web agents call a model on every click, even for tasks they have solved before. Replaying a recorded run as a script is free, but scripts break when the website changes, and sometimes finish while doing the wrong thing. We present \textbf{ReplayHeal}, an agent that compiles a successful LLM run into a parameterized Playwright script, replays it at no LLM cost, and repairs broken steps through three tiers of increasing cost: attribute matching without an LLM (Tier~0), one LLM call (Tier~1), and LLM re-exploration (Tier~2), with a pre-commit verifier against silent failures. Our main learning component is the Tier-0 element matcher: our drift generator knows which element replaced each old one, so it labels training pairs for free, and a logistic regression trained on them replaces Similo-style hand weights. On 11 BrowserGym/MiniWoB++ tasks under 12 oracle-validated drift conditions plus three naturally drifting tasks, ReplayHeal's Tier~0 alone raises replay success on drifted pages from @@NAIVE@@\% to @@T0L@@\% with zero LLM calls, and the learned matcher raises held-out top-1 element accuracy from @@MHAND@@\% to @@MLEARN@@\%. We also find where no-LLM healing cannot help (blocking overlays, label swaps) and that it increases silent failures, which motivates the LLM tiers and the verifier.
+LLM web agents call a model on every click, even for tasks they have solved before. Replaying a recorded run as a script is free, but scripts break when the website changes, and sometimes finish while doing the wrong thing. We present \textbf{ReplayHeal}, an agent that compiles a successful LLM run into a parameterized Playwright script, replays it at no LLM cost, and repairs broken steps through three tiers of increasing cost: attribute matching without an LLM (Tier~0), one LLM call (Tier~1), and LLM re-exploration (Tier~2), with a pre-commit verifier against silent failures. Our main learning component is the Tier-0 element matcher: our drift generator knows which element replaced each old one, so it labels training pairs for free, and a logistic regression trained on them replaces Similo-style hand weights. On 11 BrowserGym/MiniWoB++ tasks under 12 oracle-validated drift conditions plus three naturally drifting tasks, ReplayHeal's Tier~0 alone raises replay success on drifted pages from 63.1\% to 77.2\% with zero LLM calls, and the learned matcher raises held-out top-1 element accuracy from 70.2\% to 85.9\%. We also find where no-LLM healing cannot help (blocking overlays, label swaps) and that it increases silent failures, which motivates the LLM tiers and the verifier.
 \end{abstract}
 %%END_ABSTRACT
 
@@ -70,7 +74,52 @@ This project asks when an agent should trust its procedural memory and how cheap
 \textbf{Environment.} BrowserGym 0.14.3~\cite{chezelles2024browsergym} with MiniWoB++~\cite{liu2018miniwob} (pinned commit), headless Chromium. Instances are seed-reproducible. \textbf{Tasks.} Eight tasks receive synthetic drift (login-user, enter-text, enter-password, click-button, click-option, choose-list, click-tab, click-collapsible) and three drift naturally (login-user-popup: random interrupting popup; multi-layouts: five page layouts; multi-orderings: shuffled fields). \textbf{Protocol.} Scripts are recorded once per task (seed 100 for the scripted oracle explorer, seeds $\geq$1000 for the LLM explorer); matcher training pairs come from seeds 20--22; replay is evaluated on unseen seeds 300--302. Each synthetic-drift instance is crossed with no drift and all 12 drift conditions. \textbf{Conditions.} naive replay; Tier~0 with hand weights; Tier~0 with the learned matcher; Tier~0+1; full (Tiers 0--2 and verifier); and LLM on every run. \textbf{Models.} Gemini 2.5 Flash-Lite for Tier~1 and the verifier, Gemini 2.5 Flash for exploration, at temperature 0 with a response cache. \textbf{Metrics.} Success rate with 95\% Wilson intervals, silent- and loud-failure rates, LLM calls and tokens per run, and list-price dollars. The no-LLM conditions in this report use scripts compiled from the oracle explorer, which isolates the replay and repair machinery from exploration quality.
 
 \section{Results}
-%%RESULTS%%
+
+\begin{table}[t]
+\centering\small
+\caption{Replay on drifted pages (263 instances per condition: 12 synthetic drifts on 8 tasks $\times$ 3 seeds after oracle validation, plus 3 natural-drift tasks $\times$ 3 seeds). Success with 95\% Wilson interval; silent and loud failure rates; LLM cost per run. \pending{Red rows require the LLM runs.}}
+\label{tab:main}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Condition & Success \% (95\% CI) & Silent \% & Loud \% & LLM calls/run & Tokens/run \\
+\midrule
+Naive replay (first locator only) & 63.1 (57.1--68.7) & 4.6 & 32.3 & 0 & 0 \\
+Tier 0, hand weights (Similo-style) & 77.2 (71.7--81.8) & 7.2 & 15.6 & 0 & 0 \\
+Tier 0, learned matcher & 77.2 (71.7--81.8) & 8.4 & 14.4 & 0 & 0 \\
+\pending{Tiers 0+1} & \pending{--} & \pending{--} & \pending{--} & \pending{--} & \pending{--} \\
+\pending{Tiers 0--2 + verifier} & \pending{--} & \pending{--} & \pending{--} & \pending{--} & \pending{--} \\
+\pending{LLM on every run} & \pending{--} & \pending{--} & \pending{--} & \pending{--} & \pending{--} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_fragility.png}
+\caption{Success (\%) by drift condition (valid instances in parentheses) for the no-LLM conditions. \pending{LLM-tier rows to be added.}}
+\label{fig:frag}
+\end{figure}
+
+\begin{figure}[t]
+\begin{minipage}[c]{0.36\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/fig_matcher.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.60\linewidth}
+\caption{Tier-0 top-1 element accuracy on each task when that task is held out of training: Similo-style hand weights vs.\ the matcher learned from drift labels (seeds 20--22, all drifts plus no drift). Macro average 70.2\% vs.\ 85.9\%.}
+\label{fig:matcher}
+\end{minipage}
+\end{figure}
+
+\paragraph{Validation.} Of 312 synthetic-drift instances, 34 were rejected because the oracle could no longer solve them on the original DOM nodes, mostly \emph{attributes-severe} (21 of 24), where renamed ids break MiniWoB's own reward checks. Without this filter those instances would count as repair failures that no agent could fix. All undrifted replays succeed under every condition, so the compiler and slot extraction generalize to unseen seeds.
+
+\paragraph{RQ1: What breaks compiled scripts?} Table~\ref{tab:main} and Figure~\ref{fig:frag}. Naive replay succeeds on 63.1\% of drifted instances. Because the compiler's first locator is role plus accessible name, structural drift is mostly harmless: reordering, mild wrapping, and renamed classes leave success at 100\%. Text drift is what breaks scripts: relabeling buttons drops success to 17\% (mild) and relabeling labels to 0\% (severe). Severe wrapping (71\%) breaks only steps whose sole locator was an XPath. A blocking modal (\emph{overlay-severe}) defeats replay entirely, and swaps are the most dangerous: they cause failures in which every step reports success.
+
+\paragraph{RQ2: How much does each repair tier recover?} Tier~0 alone raises success from 63.1\% to 77.2\% at zero LLM cost, and halves loud failures (32.3\%$\to$14.4\%). On paired instances, the learned Tier~0 fixes 37 runs that naive replay fails and breaks none (exact McNemar $p<10^{-10}$). It recovers relabel-mild (17\%$\to$75--79\%), relabel-severe (0\%$\to$58--62\%) and wrap-severe (71\%$\to$100\%). It cannot help when relocation is not the problem: under a blocking modal every click times out (all 24 overlay-severe runs end in a \texttt{TimeoutError}), and under swaps Tier~0 is never triggered because the stale locator still resolves to a valid, wrong element. These are exactly the cases the LLM tiers target: \pending{Tier~1 recovers X\%, and Tier~2 recovers Y\% at Z tokens per run, versus W tokens per run for an LLM on every run (Table~\ref{tab:main}).}
+
+\paragraph{Learned matcher.} Trained on drift-labeled pairs and evaluated on a held-out task, the learned matcher raises top-1 accuracy from 70.2\% to 85.9\% (macro over 8 tasks; Figure~\ref{fig:matcher}). The largest gain is click-button (7.7\%$\to$97.4\%), where hand weights rank a neighboring button with similar text above the button whose name the goal specifies. The learned coefficients explain why: tag (5.6), accessible name (4.4), type (2.8) and id (2.8) receive the largest weights, while raw visible text gets a \emph{negative} weight ($-1.7$), because text is what drift changes most. Both matchers fail on click-tab, where a tab's list item and its link share the same text and size. End-to-end, the better matcher does not raise replay success (77.2\% for both; they disagree on only 4 instances): the steps where the hand weights rank wrongly are mostly steps whose first locator still works, so Tier~0 is never called, and the remaining failures (modals, swaps) are not relocation problems. The learned matcher's benefit shows where locators do break, e.g.\ attributes-severe (33\%$\to$100\%, but $n=3$).
+
+\paragraph{RQ3: Silent failures.} Self-repair has a cost in trust: silent failures rise from 4.6\% (naive) to 7.2\% (hand) and 8.4\% (learned), because a confident Tier-0 match can be the wrong element. Swap-severe is the worst case, with 45.8\% of learned-Tier-0 runs completing every step and still failing the task. \pending{The pre-commit verifier flags A of B runs that would fail, with C false alarms (Table~\ref{tab:main}).}
+
 
 \section{Limitations and Failure Modes}
 MiniWoB++ pages are small and our drifts are synthetic, although grounded in the breakage causes of record/replay studies~\cite{hammoudi2016break}; natural-drift tasks are a partial check. Oracle validation rejects drifts that change the task, which also removes some realistic breakages (e.g., renamed ids that a backend depends on). The learned matcher has only 15 features and a linear model; it cannot tell apart elements whose attributes are identical (two buttons named ``submit''). We observed four failure modes: \emph{ambiguity} (several equally good candidates), \emph{blocked pages} (a modal intercepts every click, which no element relocation fixes), \emph{deceptive drift} (swapped fields or labels lead Tier~0 to a confident wrong match, a silent failure), and \emph{parameter drift} (a goal phrased differently from the recorded one does not parse into slots). The contextual-bandit escalation policy proposed earlier was not implemented in time; the fixed cascade $H_0\!\to\!H_1\!\to\!H_2$ is our final policy.

@@ -65,15 +65,20 @@ LLM responses are cached in `.llm_cache/`, so reruns are free.
 ## Run
 
 ```bash
-python scripts/train_matcher.py --seeds 3                      # learned Tier 0 (no LLM)
-python -m replayheal record --explorer llm --tasks all         # LLM explores each task once
-python -m replayheal replay --seeds 2 --conditions naive,t0_hand,t0_learned        # no LLM
-python -m replayheal replay --seeds 2 --conditions t01,full,llm_every_run          # uses LLM
+python scripts/train_matcher.py --seeds 3                      # learned Tier 0 (no LLM, ~4 min)
+python -m replayheal record --explorer scripted --force        # compile oracle runs -> artifacts/scripts
+python -m replayheal replay --seeds 3 --conditions naive,t0_hand,t0_learned        # no LLM (~35 min)
+python -m replayheal record --explorer llm --out-dir artifacts/scripts_llm         # LLM explores each task once
+python -m replayheal replay --seeds 3 --conditions t01,full,llm_every_run          # uses LLM
 python -m replayheal analyze                                   # tables + figures in results/
 ```
 
-No API key yet? `python -m replayheal record --explorer scripted` compiles the oracle runs
-instead, and `RH_BACKEND=fake python tests/test_fake_llm.py` exercises every code path offline.
+All replay conditions use the same compiled scripts (`artifacts/scripts`), so they differ only in
+how they repair; `artifacts/scripts_llm` measures how well and how cheaply the LLM explorer records.
+`replay` appends to `results/runs.csv` and skips rows already there, so an interrupted run
+(for example, a free-tier quota error) resumes where it stopped.
+
+No API key? `RH_BACKEND=fake python tests/test_fake_llm.py` exercises every code path offline.
 
 ## Tasks
 

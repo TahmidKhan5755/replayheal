@@ -19,10 +19,10 @@ def cmd_record(a):
     from .llm import make_llm
     from .runner import record
 
-    out = ROOT / "artifacts" / "scripts"
+    out = ROOT / a.out_dir
     out.mkdir(parents=True, exist_ok=True)
     llm = make_llm(a.model) if a.explorer == "llm" else None
-    log = open(ROOT / "artifacts" / "record_log.jsonl", "a")
+    log = open(out.parent / f"record_log_{out.name}.jsonl", "a")
     for t in _tasks(a.tasks):
         path = out / f"{t}.json"
         if path.exists() and not a.force:
@@ -49,7 +49,7 @@ def cmd_replay(a):
     cheap = make_llm("cheap") if needs_llm else None
     strong = make_llm("strong") if needs_llm else None
     models = load_matchers(ROOT / "models" / "matcher_loto.pkl")
-    run_grid(ROOT / "artifacts" / "scripts", ROOT / a.out, _tasks(a.tasks), a.seeds, conds, cheap, strong,
+    run_grid(ROOT / a.scripts_dir, ROOT / a.out, _tasks(a.tasks), a.seeds, conds, cheap, strong,
              models, a.llm_every_run_seeds)
     if cheap:
         print(f"cheap usage: {cheap.usage}\nstrong usage: {strong.usage}")
@@ -70,6 +70,7 @@ def main(argv=None):
     r.add_argument("--tasks", default="all")
     r.add_argument("--max-steps", type=int, default=8)
     r.add_argument("--force", action="store_true")
+    r.add_argument("--out-dir", default="artifacts/scripts", help="where compiled scripts are written")
     r.set_defaults(fn=cmd_record)
     q = sub.add_parser("replay", help="replay scripts under drift for each condition")
     q.add_argument("--tasks", default="all")
@@ -77,6 +78,7 @@ def main(argv=None):
     q.add_argument("--conditions", default="naive,t0_hand,t0_learned,t01,full")
     q.add_argument("--llm-every-run-seeds", type=int, default=1)
     q.add_argument("--out", default="results/runs.csv")
+    q.add_argument("--scripts-dir", default="artifacts/scripts", help="compiled scripts to replay")
     q.set_defaults(fn=cmd_replay)
     z = sub.add_parser("analyze", help="tables and figures from runs.csv")
     z.add_argument("--runs", default="results/runs.csv")
