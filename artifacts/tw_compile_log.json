@@ -1,0 +1,524 @@
+[
+ {
+  "task": 168,
+  "trace_actions": [
+   "fill('62', 'jeans')",
+   "press('62', 'Enter')",
+   "click('92')",
+   "click('51')",
+   "click('144')",
+   "send_msg_to_user(\"small, medium, large, x-large, xx-large\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 6
+ },
+ {
+  "task": 169,
+  "trace_actions": [
+   "fill('62', \"Men's Running Tennis shoes\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "send_msg_to_user('black, grey, khaki')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 4
+ },
+ {
+  "task": 170,
+  "trace_actions": [
+   "fill('62', \"FIN86 Men's Elastic High Waisted Shorts\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('110')",
+   "scroll(0, 800)",
+   "click('37')",
+   "fill('62', \"FIN86 Men's Elastic High Waisted Shorts\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "fill('45', \"Yinimo Men's Gym Shorts\")",
+   "press('45', 'Enter')",
+   "click('79')",
+   "click('118')",
+   "send_msg_to_user(\"No, the FIN86 is made of Spandex, but the Yinimo is made of Polyester and Cotton.\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 13
+ },
+ {
+  "task": 171,
+  "trace_actions": [
+   "fill('62', 'Lindy DisplayPort to HDMI cable')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "fill('45', 'Kodak HDMI Mini Cable')",
+   "press('45', 'Enter')",
+   "click('79')",
+   "click('92')",
+   "send_msg_to_user(\"Yes\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 8
+ },
+ {
+  "task": 172,
+  "trace_actions": [
+   "fill('62', 'toy cars')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"Zero (no toy cars are available in the shop)\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 173,
+  "trace_actions": [
+   "fill('62', 'Schoolyard cheese puffs')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('101')",
+   "send_msg_to_user(\"14 grams\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 174,
+  "trace_actions": [
+   "fill('62', \"Burband Women's High Waist Bike Shorts\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('120')",
+   "send_msg_to_user(\"No\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 175,
+  "trace_actions": [
+   "fill('62', 'XXBR Summer T-shirts')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('134')",
+   "send_msg_to_user(\"Yes\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 176,
+  "trace_actions": [
+   "fill('62', 'bookshelf')",
+   "press('62', 'Enter')",
+   "click('207')",
+   "click('102')",
+   "send_msg_to_user(\"$596.71\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 177,
+  "trace_actions": [
+   "fill('62', 'Samsung remote UN85S9VF')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('90')",
+   "click('39')",
+   "click('92')",
+   "send_msg_to_user('30 days')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 7
+ },
+ {
+  "task": 178,
+  "trace_actions": [
+   "fill('62', 'Samsung remote UN85S9VF')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('90')",
+   "send_msg_to_user(\"No\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 179,
+  "trace_actions": [
+   "fill('62', \"Yinimo Men's Gym Shorts\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('120')",
+   "send_msg_to_user(\"Polyester and Cotton\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 180,
+  "trace_actions": [
+   "fill('62', 'Goya Foods wafer')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('90')",
+   "send_msg_to_user(\"Yes\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 181,
+  "trace_actions": [
+   "fill('62', 'jute pouf')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"One\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 182,
+  "trace_actions": [
+   "fill('62', 'socks')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"Five\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 183,
+  "trace_actions": [
+   "fill('62', 'cat')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"Four\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 184,
+  "trace_actions": [
+   "fill('62', 'red HDMI cable')",
+   "press('62', 'Enter')",
+   "click('83')",
+   "click('105')",
+   "click('86')",
+   "click('108')",
+   "send_msg_to_user('60BD1183D8')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 7
+ },
+ {
+  "task": 185,
+  "trace_actions": [
+   "fill('62', 'rugs')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"Two\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 186,
+  "trace_actions": [
+   "fill('62', 'bikini wrap skirt')",
+   "press('62', 'Enter')",
+   "send_msg_to_user('Yes')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 187,
+  "trace_actions": [
+   "fill('62', 'Dota 2')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"No\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 188,
+  "trace_actions": [
+   "fill('62', 'electric scooter')",
+   "press('62', 'Enter')",
+   "send_msg_to_user('Zero')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 189,
+  "trace_actions": [
+   "fill('62', 'Nintendo Switch')",
+   "press('62', 'Enter')",
+   "send_msg_to_user(\"No\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 3
+ },
+ {
+  "task": 190,
+  "trace_actions": [
+   "fill('62', 'jeans')",
+   "press('62', 'Enter')",
+   "click('144')",
+   "click('92')",
+   "click('97')",
+   "send_msg_to_user('D56D67298E')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 6
+ },
+ {
+  "task": 191,
+  "trace_actions": [
+   "fill('62', 'cookies')",
+   "press('62', 'Enter')",
+   "click('92')",
+   "click('84')",
+   "send_msg_to_user('C3E75E329A')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 192,
+  "trace_actions": [
+   "fill('62', \"Welch's Orange Pineapple Juice\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('84')",
+   "click('17')",
+   "fill('62', 'Stirrings Simple Classic Cocktail Mix Mojito')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('84')",
+   "click('17')",
+   "fill('62', 'Italian Basil Pesto')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('84')",
+   "send_msg_to_user(\"B644DDC66C, 1069AE6414, 1A2ED223B7\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 15
+ },
+ {
+  "task": 193,
+  "trace_actions": [
+   "fill('62', 'Romwe wrap skirt')",
+   "fill('62', 'Romwe wrap skirt')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('88')",
+   "click('91')",
+   "send_msg_to_user('3105FF1662')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 7
+ },
+ {
+  "task": 194,
+  "trace_actions": [
+   "fill('62', \"Cravings by Zoe Valentine's Day chocolates\")",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('86')",
+   "click('93')",
+   "go_back()",
+   "click('88')",
+   "click('93')",
+   "go_back()",
+   "click('90')",
+   "click('93')",
+   "send_msg_to_user(\"0FA416F314, 68A92442CA, 5AB56CB7A1\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 12
+ },
+ {
+  "task": 195,
+  "trace_actions": [
+   "fill('62', 'skirts')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('86')",
+   "click('91')",
+   "click('17')",
+   "fill('62', 'skirts')",
+   "press('62', 'Enter')",
+   "click('109')",
+   "click('96')",
+   "click('44')",
+   "click('84')",
+   "send_msg_to_user('73A46F8F3F, EFBFB6B826')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 13
+ },
+ {
+  "task": 196,
+  "trace_actions": [
+   "fill('62', 'Canon PowerShot S3')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "send_msg_to_user(\"6.0 - 72.0\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 4
+ },
+ {
+  "task": 197,
+  "trace_actions": [
+   "fill('62', 'Nautica headphones')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "send_msg_to_user(\"Four\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 4
+ },
+ {
+  "task": 198,
+  "trace_actions": [
+   "fill('62', 'Rifle Scope Mount Camera Adapter', False)",
+   "press('62', 'Enter')",
+   "click('79')",
+   "send_msg_to_user('Black')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 4
+ },
+ {
+  "task": 199,
+  "trace_actions": [
+   "fill('62', 'socks')",
+   "press('62', 'Enter')",
+   "click('92')",
+   "click('92')",
+   "click('99')",
+   "send_msg_to_user('202AA9AA1D')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 6
+ },
+ {
+  "task": 200,
+  "trace_actions": [
+   "fill('62', '20x50 Binoculars')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "send_msg_to_user('UncleHu')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 4
+ },
+ {
+  "task": 201,
+  "trace_actions": [
+   "fill('62', 'Spider-Man superhero T-shirt white spider')",
+   "press('62', 'Enter')",
+   "click('83')",
+   "click('94')",
+   "click('115')",
+   "click('122')",
+   "send_msg_to_user('7778F2A319')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 7
+ },
+ {
+  "task": 202,
+  "trace_actions": [
+   "fill('62', 'cracker')",
+   "press('62', 'Enter')",
+   "click('83')",
+   "click('84')",
+   "send_msg_to_user(\"79E27147B0\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 5
+ },
+ {
+  "task": 203,
+  "trace_actions": [
+   "fill('62', 'Crayon', True)",
+   "click('64')",
+   "fill('45', 'Candle', True)",
+   "click('46')",
+   "fill('45', 'Face Lotion', True)",
+   "fill('45', 'Face Lotion', True)",
+   "click('46')",
+   "fill('45', 'Electric Chair', True)",
+   "click('46')",
+   "send_msg_to_user('Candle, Face Lotion')"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 10
+ },
+ {
+  "task": 204,
+  "trace_actions": [
+   "fill('62', 'Custom Polo Shirts for Men')",
+   "press('62', 'Enter')",
+   "click('79')",
+   "click('111')",
+   "click('39')",
+   "scroll(0, 800)",
+   "click('111')",
+   "click('39')",
+   "click('111')",
+   "click('39')",
+   "click('111')",
+   "click('39')",
+   "click('111')",
+   "click('39')",
+   "click('113')",
+   "send_msg_to_user(\"Four times\")"
+  ],
+  "reward": 1.0,
+  "compiled": true,
+  "steps": 15
+ }
+]

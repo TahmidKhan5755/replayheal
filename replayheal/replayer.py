@@ -66,6 +66,8 @@ def perform(handle, step: Step, value: str | None):
         handle.fill(value or "", timeout=ACTION_TIMEOUT_MS)
     elif step.action == "select":
         handle.select_option(label=value, timeout=ACTION_TIMEOUT_MS)
+    elif step.action == "press":
+        handle.press(value or "Enter", timeout=ACTION_TIMEOUT_MS)
     else:
         handle.click(timeout=ACTION_TIMEOUT_MS)
 

@@ -18,7 +18,7 @@ from dataclasses import asdict, dataclass, field
 
 from . import dom
 
-ACTION_RE = re.compile(r"^\s*(click|fill|select_option)\(\s*(['\"])(.*?)\2\s*(?:,\s*(.*))?\)\s*$", re.S)
+ACTION_RE = re.compile(r"^\s*(click|fill|select_option|press)\(\s*(['\"])(.*?)\2\s*(?:,\s*(.*))?\)\s*$", re.S)
 NAV_RE = re.compile(r"^\s*(go_back|send_msg_to_user)\(\s*(.*?)\s*\)\s*$", re.S)
 INTERACTIVE_ROLES = {"button", "link", "textbox", "checkbox", "radio", "combobox", "option", "tab", "slider", "menuitem"}
 
@@ -196,6 +196,8 @@ def _intent(kind: str, snap: dict, value_slot: str | None, value: str | None) ->
     if kind == "select":
         v = f"{{{value_slot}}}" if value_slot else json.dumps(value)
         return f"Choose {v} in {target}"
+    if kind == "press":
+        return f"Press {value} in {target}"
     return f"Click {target}"
 
 

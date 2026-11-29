@@ -89,7 +89,7 @@ def compatible(action: str, cand: dict) -> bool:
     """Can this action physically apply to this candidate?"""
     tag, typ = cand.get("tag"), (cand.get("type") or "").lower()
     is_text_input = tag == "textarea" or (tag == "input" and typ not in NON_TEXT_TYPES)
-    if action == "fill":
+    if action in ("fill", "press"):
         return is_text_input
     if action == "select":
         return tag == "select"

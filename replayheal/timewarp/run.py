@@ -8,7 +8,8 @@ Conditions (Tier 1 and the reader use the cheap model; Tier 2 and LLM-every-run 
   answer_cache   replay navigation, then repeat the recorded answer verbatim (upper bound of caching)
   naive          first locator only; cheap reader answers from the replayed pages
   t0_hand        + Tier 0 with hand weights
-  t0_learned     + Tier 0 with the matcher learned on MiniWoB++ (transfer to a different site)
+  t0_learned     + Tier 0 with the matcher learned on MiniWoB++ (transfer to a different site), threshold 0.5
+  t0_learned_rank  same matcher, top-ranked candidate taken regardless of score
   t01            + Tier 1
   t012           + Tier 2 (the explorer finishes the task, including the answer)
   llm_every_run  no script: the explorer answers from scratch
@@ -59,6 +60,16 @@ class _Stub:
 
     def __call__(self, *a, **k):
         return _Stub(*a)
+
+    # pickled dict/list subclasses restore their items through these
+    def __setitem__(self, k, v):
+        self.__dict__.setdefault("_items", {})[k] = v
+
+    def append(self, v):
+        self.__dict__.setdefault("_list", []).append(v)
+
+    def extend(self, vs):
+        self.__dict__.setdefault("_list", []).extend(vs)
 
 
 class _Unpickler(pickle.Unpickler):
@@ -140,6 +151,8 @@ def condition(cond, cheap: LLM, explorer: LLM, model):
         return Replayer(Healer(tiers=(0,), matcher=HandWeightMatcher()), reader=reader)
     if cond == "t0_learned":
         return Replayer(Healer(tiers=(0,), matcher=LearnedMatcher(model), threshold=0.5), reader=reader)
+    if cond == "t0_learned_rank":  # learned ranking, no score threshold (the postcondition still guards each step)
+        return Replayer(Healer(tiers=(0,), matcher=LearnedMatcher(model), threshold=0.0), reader=reader)
     if cond == "t01":
         return Replayer(Healer(tiers=(0, 1), matcher=LearnedMatcher(model), threshold=0.5, repair_llm=cheap),
                         reader=reader)

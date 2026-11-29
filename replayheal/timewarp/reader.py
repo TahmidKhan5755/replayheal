@@ -8,7 +8,8 @@ QUESTION: {goal}
 
 {pages}
 
-Reply with one short answer sentence that includes the requested values and units."""
+Reply with one short sentence that starts with the direct answer (Yes/No, the number with its units, or the
+item's name), followed by at most a brief justification."""
 
 
 def make_reader(llm, max_pages: int = 8, page_chars: int = 3000):

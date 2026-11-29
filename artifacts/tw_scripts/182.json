@@ -1,0 +1,119 @@
+{
+ "task": "tw182",
+ "seed": 1,
+ "goal": "How many socks are available in the shop?",
+ "goal_regex": "How\\ many\\ (?P<s0>.+?)\\ are\\ available\\ in\\ the\\ shop\\?",
+ "steps": [
+  {
+   "action": "fill",
+   "value": "socks",
+   "value_slot": "s0",
+   "name_slot": null,
+   "snapshot": {
+    "tag": "input",
+    "id": "",
+    "name_attr": "search_query",
+    "classes": "",
+    "type": "text",
+    "role": "textbox",
+    "acc_name": "Search...",
+    "text": "",
+    "own_text": "",
+    "label": "",
+    "placeholder": "Search...",
+    "xpath": "/html/body[1]/table[4]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[2]/td[1]/form[1]/input[1]",
+    "x": 159,
+    "y": 98,
+    "w": 162,
+    "h": 17,
+    "neighbor_text": "",
+    "attrs": {
+     "type": "text",
+     "name": "search_query",
+     "placeholder": "Search...",
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "textbox",
+     "name": "Search..."
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/table[4]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[2]/td[1]/form[1]/input[1]"
+    }
+   ],
+   "intent": "Type {s0} into the textbox \"Search...\"",
+   "post": {
+    "kind": "value_equals"
+   },
+   "thought": ""
+  },
+  {
+   "action": "press",
+   "value": "Enter",
+   "value_slot": null,
+   "name_slot": null,
+   "snapshot": {
+    "tag": "input",
+    "id": "",
+    "name_attr": "search_query",
+    "classes": "",
+    "type": "text",
+    "role": "textbox",
+    "acc_name": "Search...",
+    "text": "",
+    "own_text": "",
+    "label": "",
+    "placeholder": "Search...",
+    "xpath": "/html/body[1]/table[4]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[2]/td[1]/form[1]/input[1]",
+    "x": 159,
+    "y": 98,
+    "w": 162,
+    "h": 17,
+    "neighbor_text": "",
+    "attrs": {
+     "type": "text",
+     "name": "search_query",
+     "placeholder": "Search...",
+     "value": "socks"
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "textbox",
+     "name": "Search..."
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/table[4]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[2]/td[1]/form[1]/input[1]"
+    }
+   ],
+   "intent": "Press Enter in the textbox \"Search...\"",
+   "post": {
+    "kind": "page_changed"
+   },
+   "thought": ""
+  },
+  {
+   "action": "answer",
+   "value": "Five",
+   "value_slot": null,
+   "name_slot": null,
+   "snapshot": {},
+   "locators": [],
+   "intent": "Answer the question from the pages visited",
+   "post": {
+    "kind": "none"
+   },
+   "thought": ""
+  }
+ ],
+ "explorer": "gpt-5 (TimeWarp trace)",
+ "explore_tokens": 0
+}
