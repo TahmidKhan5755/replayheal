@@ -29,10 +29,10 @@ SERIES = ["#2a78d6", "#e8743b", "#1a9e77", "#8f5cc2", "#c9a227", "#d6457a"]
 BLUE_RAMP = ["#f1f6fd", "#cfe0f7", "#9fc2ef", "#6aa0e4", "#2a78d6", "#1d5aa6", "#123d72"]
 OUTCOME_COLORS = {"success": "#1a9e77", "silent_failure": "#d6457a", "loud_failure": "#9ca3af"}
 
-COND_ORDER = ["naive", "t0_hand", "t0_learned", "t01", "t01_strong", "t2_only", "full", "full_act", "full_act_dom", "llm_every_run"]
+COND_ORDER = ["naive", "t0_hand", "t0_learned", "t01", "t01_strong", "t2_only", "t012", "full", "full_act", "full_act_dom", "llm_every_run"]
 COND_LABEL = {
     "naive": "Naive replay", "t0_hand": "T0 hand weights", "t0_learned": "T0 learned",
-    "t01": "T0 + T1 (lite)", "t01_strong": "T0 + T1 (strong)", "t2_only": "T2 only (no cheap tiers)",
+    "t01": "T0 + T1 (lite)", "t01_strong": "T0 + T1 (strong)", "t2_only": "T2 only (no cheap tiers)", "t012": "T0-T2 (no verifier)",
     "full": "T0-T2 + verifier", "full_act": "T0-T2 + acting verifier", "full_act_dom": "T0-T2 + acting verifier (DOM)", "llm_every_run": "LLM every run",
 }
 
@@ -136,27 +136,48 @@ def fig_fragility(df, out):
     plt.close(fig)
 
 
+SHORT = {
+    "naive": "Naive replay", "t0_hand": "T0 hand", "t0_learned": "T0 (learned)", "t01": "T0+T1 lite",
+    "t01_strong": "T0+T1 strong", "t2_only": "T2 only", "t012": "T0+T1+T2", "full": "Full (logging verifier)",
+    "full_act": "Full, acting verifier", "full_act_dom": "Full, acting verifier + DOM", "llm_every_run": "LLM every run",
+}
+ACCENT = {"full_act_dom": SERIES[0], "llm_every_run": SERIES[1]}
+
+
 def fig_frontier(df, out):
+    """Cost vs. success as a forest plot: one row per condition, ordered by LLM tokens per run."""
     d = df[(df.drift != "none") | (df.family == "natural")]
-    fig, ax = plt.subplots(figsize=(5.2, 3.4), facecolor=SURFACE)
-    for k, c in enumerate(_conds(d)):
+    rows = []
+    for c in _conds(d):
+        if c == "t0_hand":
+            continue  # identical success to the learned matcher; shown in the table
         g = d[d.condition == c]
         n, s = len(g), int(g.success.sum())
         lo, hi = wilson(s, n)
-        x = g.tokens.mean()
-        ax.errorbar([x], [100 * s / n], yerr=[[100 * (s / n - lo)], [100 * (hi - s / n)]], fmt="o", ms=8,
-                    color=SERIES[k % len(SERIES)], ecolor=SERIES[k % len(SERIES)], elinewidth=2, capsize=0,
-                    label=COND_LABEL[c], markeredgecolor=SURFACE, markeredgewidth=2)
-    ax.set_xscale("symlog", linthresh=10)
-    ax.set_xlabel("LLM tokens per run (symlog)")
-    ax.set_ylabel("Success on drifted pages (%)")
-    ax.set_ylim(0, 100)
-    ax.grid(True, color=GRID, lw=0.6)
+        rows.append((c, g.tokens.mean(), 100 * s / n, 100 * lo, 100 * hi, 1000 * g.dollars.mean()))
+    rows.sort(key=lambda r: r[1])
+    fig, ax = plt.subplots(figsize=(4.6, 0.27 * len(rows) + 0.75), facecolor=SURFACE)
+    for i, (c, tok, y, lo, hi, usd) in enumerate(rows):
+        col = ACCENT.get(c, "#9ca3af")
+        ax.plot([lo, hi], [i, i], color=col, lw=2.2, solid_capstyle="round")
+        ax.plot([y], [i], "o", ms=6, color=col, markeredgecolor=SURFACE, markeredgewidth=1.5, zorder=3)
+        ax.text(101.5, i, f"{tok:,.0f}", va="center", ha="right", fontsize=6.5, color=INK if c in ACCENT else MUTED,
+                transform=ax.transData)
+    ax.text(101.5, len(rows) - 0.35, "tokens/run", va="bottom", ha="right", fontsize=6.5, color=MUTED)
+    ax.set_yticks(range(len(rows)), [SHORT[r[0]] for r in rows])
+    for lab, r in zip(ax.get_yticklabels(), rows):
+        lab.set_color(INK if r[0] in ACCENT else MUTED)
+    ax.set_xlim(55, 102)
+    ax.set_ylim(-0.6, len(rows) - 0.3)
+    ax.set_xticks([60, 70, 80, 90])
+    ax.set_xlabel("Success on drifted pages (%, 95% CI)", fontsize=8)
+    ax.grid(True, axis="x", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     _style(ax)
-    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.tick_params(axis="y", length=0, labelsize=7)
+    ax.spines["left"].set_visible(False)
     fig.tight_layout()
-    fig.savefig(out, dpi=200, facecolor=SURFACE)
+    fig.savefig(out, dpi=250, facecolor=SURFACE)
     plt.close(fig)
 
 

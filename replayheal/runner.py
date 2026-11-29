@@ -9,6 +9,7 @@ Conditions
   full_act       full, but a "no" verdict hands the final step to Tier 2 instead of committing
   full_act_dom   full_act, with field ids/names shown to the verifier
   t01_strong     Tier 0 + Tier 1 with the strong model (does a better repair model help?)
+  t012           Tiers 0-2 without the verifier
   t2_only        no cheap tiers: any broken step goes straight to the explorer (cascade ablation)
   llm_every_run  no script: the LLM explorer solves every instance from scratch
 """
@@ -112,6 +113,9 @@ def make_condition(cond: str, task: str, models: dict, cheap=None, strong_explor
         return Replayer(Healer(tiers=(0, 1), matcher=learned(), threshold=0.5, repair_llm=cheap))
     if cond == "t01_strong":
         return Replayer(Healer(tiers=(0, 1), matcher=learned(), threshold=0.5, repair_llm=strong_explore))
+    if cond == "t012":
+        return Replayer(Healer(tiers=(0, 1, 2), matcher=learned(), threshold=0.5, repair_llm=cheap,
+                               explore_llm=strong_explore))
     if cond == "t2_only":
         return Replayer(Healer(tiers=(2,), explore_llm=strong_explore))
     if cond in ("full", "full_act", "full_act_dom"):
