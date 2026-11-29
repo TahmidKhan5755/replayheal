@@ -103,10 +103,13 @@ def _drift_rows(df):
     return d, order
 
 
+HEAT_CONDS = ["naive", "t0_learned", "t01", "t012", "full_act_dom", "llm_every_run"]
+
+
 def fig_fragility(df, out):
     """Heatmap: drift conditions across, repair conditions down (wide, fits a page-width figure)."""
     d, order = _drift_rows(df)
-    conds = _conds(d)
+    conds = [c for c in HEAT_CONDS if c in set(d.condition)]
     M = np.full((len(conds), len(order)), np.nan)
     for j, r in enumerate(order):
         for i, c in enumerate(conds):
@@ -117,7 +120,7 @@ def fig_fragility(df, out):
     from matplotlib.colors import LinearSegmentedColormap
 
     cmap = LinearSegmentedColormap.from_list("blue", BLUE_RAMP)
-    fig, ax = plt.subplots(figsize=(7.2, 0.3 * len(conds) + 1.55), facecolor=SURFACE)
+    fig, ax = plt.subplots(figsize=(7.6, 0.24 * len(conds) + 1.35), facecolor=SURFACE)
     ax.imshow(M, cmap=cmap, vmin=0, vmax=100, aspect="auto")
     for i in range(len(conds)):
         for j in range(len(order)):
@@ -125,7 +128,7 @@ def fig_fragility(df, out):
                 ax.text(j, i, f"{M[i, j]:.0f}", ha="center", va="center", fontsize=7,
                         color="white" if M[i, j] > 60 else INK)
     labels = [f"{r.replace('natural: ', 'nat: ')} ({n})" for r, n in zip(order, counts)]
-    ax.set_xticks(range(len(order)), labels, rotation=40, ha="right")
+    ax.set_xticks(range(len(order)), labels, rotation=35, ha="right", rotation_mode="anchor")
     ax.set_yticks(range(len(conds)), [COND_LABEL[c] for c in conds])
     _style(ax)
     ax.tick_params(length=0, labelsize=7.5)
@@ -156,7 +159,7 @@ def fig_frontier(df, out):
         lo, hi = wilson(s, n)
         rows.append((c, g.tokens.mean(), 100 * s / n, 100 * lo, 100 * hi, 1000 * g.dollars.mean()))
     rows.sort(key=lambda r: r[1])
-    fig, ax = plt.subplots(figsize=(4.6, 0.27 * len(rows) + 0.75), facecolor=SURFACE)
+    fig, ax = plt.subplots(figsize=(4.8, 0.22 * len(rows) + 0.7), facecolor=SURFACE)
     for i, (c, tok, y, lo, hi, usd) in enumerate(rows):
         col = ACCENT.get(c, "#9ca3af")
         ax.plot([lo, hi], [i, i], color=col, lw=2.2, solid_capstyle="round")

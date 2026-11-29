@@ -1,0 +1,896 @@
+condition,task,family,seed,drift,drift_kind,severity,reward,outcome,tokens,llm_calls,dollars,seconds,max_tier,goal_parsed,n_healed,n_failed,first_fail_reason,heal_tiers,verifier_approve,verifier_reason
+naive,login-user,synthetic,300,none,none,,1.0,success,0,0,0.0,1.4029455184936523,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,none,none,,1.0,success,0,0,0.0,1.3433070182800293,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,none,none,,1.0,success,144,1,8.225e-05,1.315638780593872,-1,True,0,0,,,True,"The username field is set to ""lyda"" and the password field is set to ""ou"", which matches the goal requirements exactly before clicking the login button."
+naive,login-user,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.2319250106811523,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.3529610633850098,0,True,1,0,not_found,0,,
+full_act,login-user,synthetic,300,relabel-mild,relabel,mild,1.0,success,144,1,8.225e-05,1.362487554550171,0,True,1,0,not_found,0,True,"The username field is set to ""lyda"" and the password field is set to ""ou"", which matches the goal requirements exactly before clicking the login button."
+naive,login-user,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9464144706726074,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,300,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.397702693939209,0,True,3,0,not_found,"0,0,0",,
+full_act,login-user,synthetic,300,relabel-severe,relabel,severe,1.0,success,140,1,7.375e-05,1.3656375408172607,0,True,3,0,not_found,"0,0,0",True,"The current page state matches the goal values for both the username and password, and clicking ""Login"" will complete the requested task."
+naive,login-user,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.328735113143921,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3507189750671387,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,attributes-mild,attributes,mild,1.0,success,144,1,8.225e-05,1.3649451732635498,-1,True,0,0,,,True,"The username field is set to ""lyda"" and the password field is set to ""ou"", which matches the goal requirements exactly before clicking the login button."
+invalid,login-user,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,login-user,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.4086871147155762,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.320594072341919,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,reorder-mild,reorder,mild,1.0,success,149,1,8.975e-05,1.322547197341919,-1,True,0,0,,,True,"The username field is set to ""lyda"", the password field is set to ""ou"", and the next action is to click ""Login"", which matches all requirements of the goal."
+naive,login-user,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2890477180480957,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.330415964126587,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,reorder-severe,reorder,severe,1.0,success,149,1,8.975e-05,1.3060238361358643,-1,True,0,0,,,True,"The username field is set to ""lyda"", the password field is set to ""ou"", and the next action is to click ""Login"", which matches all requirements of the goal."
+naive,login-user,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3428199291229248,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2995567321777344,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,wrap-mild,wrap,mild,1.0,success,144,1,8.225e-05,1.3118953704833984,-1,True,0,0,,,True,"The username field is set to ""lyda"" and the password field is set to ""ou"", which matches the goal requirements exactly before clicking the login button."
+naive,login-user,synthetic,300,wrap-severe,wrap,severe,0.0,loud_failure,0,0,0.0,1.0209155082702637,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.3538599014282227,0,True,2,0,not_found,"0,0",,
+full_act,login-user,synthetic,300,wrap-severe,wrap,severe,1.0,success,146,1,8.525e-05,1.3292794227600098,0,True,2,0,not_found,"0,0",True,"The username field is set to ""lyda"", the password field is set to ""ou"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.316918134689331,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3157408237457275,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,overlay-mild,overlay,mild,1.0,success,160,1,9.25e-05,1.3173565864562988,-1,True,0,0,,,True,"The username and password fields are already correctly populated, and clicking ""Login"" will complete the goal, although the cookie dialog remains, it does not prevent the login action from being perfo"
+naive,login-user,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.8086612224578857,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,login-user,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.410537958145142,0,True,0,1,action_error:TimeoutError,0,,
+full_act,login-user,synthetic,300,overlay-severe,overlay,severe,1.0,success,1365,3,0.0037287500000000003,2.5482099056243896,2,True,1,0,verifier_rejected,2,False,"The goal requires entering the username and password and pressing login, but the current page state includes an active dialog that must be addressed before the login button can be successfully process"
+naive,login-user,synthetic,300,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.313110113143921,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.298896074295044,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,swap-mild,swap,mild,0.0,silent_failure,144,1,8.225e-05,1.347341537475586,-1,True,0,0,,,True,"The username field is set to ""lyda"" and the password field is set to ""ou"", which matches the goal requirements exactly before clicking the login button."
+naive,login-user,synthetic,300,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3925330638885498,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,300,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3158459663391113,-1,True,0,0,,,,
+full_act,login-user,synthetic,300,swap-severe,swap,severe,0.0,silent_failure,149,1,8.975e-05,1.2977852821350098,-1,True,0,0,,,True,"The username field is set to ""lyda"", the password field is set to ""ou"", and the next action is to click ""Login"", which matches all requirements of the goal."
+naive,login-user,synthetic,301,none,none,,1.0,success,0,0,0.0,1.3280584812164307,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,none,none,,1.0,success,0,0,0.0,1.3062174320220947,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,none,none,,1.0,success,152,1,8.925e-05,1.3374242782592773,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.2080676555633545,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.3618032932281494,0,True,1,0,not_found,0,,
+full_act,login-user,synthetic,301,relabel-mild,relabel,mild,1.0,success,152,1,8.925e-05,1.3345701694488525,0,True,1,0,not_found,0,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9688372611999512,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,301,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.3641571998596191,0,True,3,0,not_found,"0,0,0",,
+full_act,login-user,synthetic,301,relabel-severe,relabel,severe,1.0,success,150,1,8.375e-05,1.330510139465332,0,True,3,0,not_found,"0,0,0",True,"The current page state matches the goal requirements for both the username and password fields, and clicking the ""Login"" button will complete the final step of the task."
+naive,login-user,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3310041427612305,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3130369186401367,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,attributes-mild,attributes,mild,1.0,success,152,1,8.925e-05,1.3008146286010742,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+invalid,login-user,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,login-user,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.4129016399383545,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3195998668670654,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,reorder-mild,reorder,mild,1.0,success,150,1,8.625e-05,1.3102810382843018,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking the ""Login"" button will complete the requested task."
+naive,login-user,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.3161568641662598,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.3350036144256592,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,reorder-severe,reorder,severe,1.0,success,150,1,8.625e-05,1.3029658794403076,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking the ""Login"" button will complete the requested task."
+naive,login-user,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3148539066314697,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3122434616088867,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,wrap-mild,wrap,mild,1.0,success,152,1,8.925e-05,1.3119876384735107,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,301,wrap-severe,wrap,severe,0.0,loud_failure,0,0,0.0,0.9548437595367432,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.345952033996582,0,True,2,0,not_found,"0,0",,
+full_act,login-user,synthetic,301,wrap-severe,wrap,severe,1.0,success,150,1,8.625e-05,1.3135359287261963,0,True,2,0,not_found,"0,0",True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking the ""Login"" button will complete the requested task."
+naive,login-user,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.334324598312378,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.359086275100708,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,overlay-mild,overlay,mild,1.0,success,1280,3,0.002855,2.4794626235961914,2,True,1,0,verifier_rejected,2,False,"The goal requires entering the credentials and pressing login, but the presence of an unacknowledged cookie dialog may block the login button or prevent the action from completing successfully."
+naive,login-user,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.8120474815368652,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,login-user,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.469293117523193,0,True,0,1,action_error:TimeoutError,0,,
+full_act,login-user,synthetic,301,overlay-severe,overlay,severe,1.0,success,1389,3,0.00383475,2.4664928913116455,2,True,1,0,verifier_rejected,2,False,"The goal requires entering the credentials and pressing login, but the current page state shows a blocking dialog that must be addressed before the login button can be successfully processed."
+naive,login-user,synthetic,301,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.3320987224578857,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.3279926776885986,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,swap-mild,swap,mild,0.0,silent_failure,152,1,8.925e-05,1.299710988998413,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,301,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3344626426696777,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,301,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3627147674560547,-1,True,0,0,,,,
+full_act,login-user,synthetic,301,swap-severe,swap,severe,0.0,silent_failure,150,1,8.625e-05,1.331852912902832,-1,True,0,0,,,True,"The username field is set to ""ignacio"", the password field is set to ""sD0"", and clicking the ""Login"" button will complete the requested task."
+naive,login-user,synthetic,302,none,none,,1.0,success,0,0,0.0,1.3311331272125244,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,none,none,,1.0,success,0,0,0.0,1.3148903846740723,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,none,none,,1.0,success,152,1,8.925e-05,1.3338062763214111,-1,True,0,0,,,True,"The username field is set to ""augus"", the password field is set to ""ADwi5"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.154310703277588,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.3659920692443848,0,True,1,0,not_found,0,,
+full_act,login-user,synthetic,302,relabel-mild,relabel,mild,1.0,success,152,1,8.925e-05,1.329880952835083,0,True,1,0,not_found,0,True,"The username field is set to ""augus"", the password field is set to ""ADwi5"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9096224308013916,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,302,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.3807199001312256,0,True,3,0,not_found,"0,0,0",,
+full_act,login-user,synthetic,302,relabel-severe,relabel,severe,1.0,success,145,1,7.625e-05,1.347524881362915,0,True,3,0,not_found,"0,0,0",True,"The User ID field contains ""augus"" and the Passcode field contains ""ADwi5"", which matches the goal requirements exactly."
+naive,login-user,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3302090167999268,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3606061935424805,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,attributes-mild,attributes,mild,1.0,success,152,1,8.925e-05,1.2961392402648926,-1,True,0,0,,,True,"The username field is set to ""augus"", the password field is set to ""ADwi5"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+invalid,login-user,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,login-user,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3235547542572021,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3302979469299316,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,reorder-mild,reorder,mild,1.0,success,151,1,8.775e-05,1.3119044303894043,-1,True,0,0,,,True,"The username field is ""augus"", the password field is ""ADwi5"", and the next action is to click ""Login"", which matches all requirements of the goal."
+naive,login-user,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.3143174648284912,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.3265888690948486,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,reorder-severe,reorder,severe,1.0,success,151,1,8.775e-05,1.3296480178833008,-1,True,0,0,,,True,"The username field is ""augus"", the password field is ""ADwi5"", and the next action is to click ""Login"", which matches all requirements of the goal."
+naive,login-user,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3320460319519043,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3662147521972656,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,wrap-mild,wrap,mild,1.0,success,152,1,8.925e-05,1.3339552879333496,-1,True,0,0,,,True,"The username field is set to ""augus"", the password field is set to ""ADwi5"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,302,wrap-severe,wrap,severe,0.0,loud_failure,0,0,0.0,0.9541587829589844,-1,True,0,1,not_found,,,
+t0_learned,login-user,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.3291025161743164,0,True,2,0,not_found,"0,0",,
+full_act,login-user,synthetic,302,wrap-severe,wrap,severe,1.0,success,155,1,9.375e-05,1.3123412132263184,0,True,2,0,not_found,"0,0",True,"The username field is set to ""augus"", the password field is set to ""ADwi5"", and clicking the ""Login"" button will complete the submission process as required by the goal."
+naive,login-user,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.352055549621582,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3593111038208008,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,overlay-mild,overlay,mild,1.0,success,147,1,6.8e-05,1.3171777725219727,-1,True,0,0,,,True,"The username and password fields are already correctly populated, so clicking ""Login"" will complete the goal."
+naive,login-user,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.8130338191986084,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,login-user,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.406786680221558,0,True,0,1,action_error:TimeoutError,0,,
+full_act,login-user,synthetic,302,overlay-severe,overlay,severe,1.0,success,1308,3,0.00304575,2.4327709674835205,2,True,1,0,verifier_rejected,2,False,"The username and password fields are correctly populated, but the presence of a blocking dialog (""Your session settings changed. Continue"") prevents the login button from functioning as intended until"
+naive,login-user,synthetic,302,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.3421435356140137,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.304222583770752,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,swap-mild,swap,mild,0.0,silent_failure,152,1,8.925e-05,1.3164007663726807,-1,True,0,0,,,True,"The username field is set to ""augus"", the password field is set to ""ADwi5"", and clicking ""Login"" will submit these values, satisfying the goal exactly."
+naive,login-user,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3656730651855469,-1,True,0,0,,,,
+t0_learned,login-user,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3796534538269043,-1,True,0,0,,,,
+full_act,login-user,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,151,1,8.775e-05,1.3157520294189453,-1,True,0,0,,,True,"The username field is ""augus"", the password field is ""ADwi5"", and the next action is to click ""Login"", which matches all requirements of the goal."
+naive,enter-text,synthetic,300,none,none,,1.0,success,0,0,0.0,1.218350887298584,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,none,none,,1.0,success,0,0,0.0,1.175682783126831,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,none,none,,1.0,success,629,2,0.001721,1.5144286155700684,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+naive,enter-text,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0312600135803223,-1,True,0,1,not_found,,,
+t0_learned,enter-text,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.1963591575622559,0,True,1,0,not_found,0,,
+full_act,enter-text,synthetic,300,relabel-mild,relabel,mild,1.0,success,127,1,7.55e-05,1.195500373840332,0,True,1,0,not_found,0,True,"The field ""Send"" is already populated with ""Deneen"" and the next action is to click ""Submit,"" which directly fulfills the goal."
+naive,enter-text,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.062760591506958,-1,True,0,1,not_found,,,
+t0_learned,enter-text,synthetic,300,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.1920526027679443,0,True,1,0,not_found,0,,
+full_act,enter-text,synthetic,300,relabel-severe,relabel,severe,1.0,success,127,1,7.55e-05,1.2232720851898193,0,True,1,0,not_found,0,True,"The field ""Send"" is already populated with ""Deneen"" and the next action is to click ""Submit,"" which directly fulfills the goal."
+naive,enter-text,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2073063850402832,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2316815853118896,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,attributes-mild,attributes,mild,1.0,success,629,2,0.001721,1.5472326278686523,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+invalid,enter-text,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,enter-text,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2437455654144287,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.182098150253296,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,reorder-mild,reorder,mild,1.0,success,629,2,0.001721,1.483156681060791,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+naive,enter-text,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.191218614578247,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2160770893096924,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,reorder-severe,reorder,severe,1.0,success,629,2,0.001721,1.545459270477295,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+naive,enter-text,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.180732250213623,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2154784202575684,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,wrap-mild,wrap,mild,1.0,success,629,2,0.001721,1.5147705078125,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+naive,enter-text,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1962428092956543,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.201129674911499,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,wrap-severe,wrap,severe,1.0,success,128,1,7.7e-05,1.1946535110473633,-1,True,0,0,,,True,"The field ""tt"" is already populated with ""Deneen"" and the next action is to click ""Submit,"" which aligns perfectly with the goal."
+naive,enter-text,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.241434097290039,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.231966495513916,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,overlay-mild,overlay,mild,1.0,success,756,2,0.00250525,1.5487957000732422,2,True,1,0,verifier_rejected,2,False,"The current page state shows the value ""Deneen"" is assigned to the ""Submit"" field rather than the text input field, meaning the goal of entering the name into the correct field has not been achieved."
+naive,enter-text,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.6769607067108154,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,enter-text,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.297664642333984,0,True,0,1,action_error:TimeoutError,0,,
+full_act,enter-text,synthetic,300,overlay-severe,overlay,severe,1.0,success,1805,3,0.0090875,2.329890727996826,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is incorrectly assigned to the ""Submit"" field rather than the text input field, and a dialog box is blocking the interface, meaning the goal cannot be satisf"
+naive,enter-text,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2194850444793701,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1957082748413086,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,swap-mild,swap,mild,1.0,success,629,2,0.001721,1.5296387672424316,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+naive,enter-text,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.197007417678833,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.2453298568725586,-1,True,0,0,,,,
+full_act,enter-text,synthetic,300,swap-severe,swap,severe,1.0,success,629,2,0.001721,1.5627615451812744,2,True,1,0,verifier_rejected,2,False,"The current state shows the value ""Deneen"" is assigned to the field named ""Submit"" rather than the text input field, meaning the goal of entering the name into the text field has not been achieved."
+naive,enter-text,synthetic,301,none,none,,1.0,success,0,0,0.0,1.1822707653045654,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,none,none,,1.0,success,0,0,0.0,1.1799519062042236,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,none,none,,1.0,success,743,2,0.0028694999999999997,1.4955506324768066,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0642929077148438,-1,True,0,1,not_found,,,
+t0_learned,enter-text,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.2298305034637451,0,True,1,0,not_found,0,,
+full_act,enter-text,synthetic,301,relabel-mild,relabel,mild,1.0,success,142,1,0.0001005,1.2201759815216064,0,True,1,0,not_found,0,True,"The goal is to enter ""Jerald"" into the text field and press Submit, and since the field ""Send"" already contains ""Jerald"" and the next action is to click ""Submit"", the goal will be satisfied exactly."
+naive,enter-text,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.0661866664886475,-1,True,0,1,not_found,,,
+t0_learned,enter-text,synthetic,301,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.2411165237426758,0,True,1,0,not_found,0,,
+full_act,enter-text,synthetic,301,relabel-severe,relabel,severe,1.0,success,142,1,0.0001005,1.189777135848999,0,True,1,0,not_found,0,True,"The goal is to enter ""Jerald"" into the text field and press Submit, and since the field ""Send"" already contains ""Jerald"" and the next action is to click ""Submit"", the goal will be satisfied exactly."
+naive,enter-text,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2314906120300293,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2307956218719482,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,attributes-mild,attributes,mild,1.0,success,743,2,0.0028694999999999997,1.579531192779541,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+invalid,enter-text,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,enter-text,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.1975815296173096,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.1799185276031494,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,reorder-mild,reorder,mild,1.0,success,743,2,0.0028694999999999997,1.5306930541992188,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2441325187683105,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2278528213500977,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,reorder-severe,reorder,severe,1.0,success,690,2,0.0023924999999999997,1.5820441246032715,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2291381359100342,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2157249450683594,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,wrap-mild,wrap,mild,1.0,success,743,2,0.0028694999999999997,1.5339901447296143,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1938180923461914,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.180269718170166,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,wrap-severe,wrap,severe,1.0,success,125,1,7.5e-05,1.2238688468933105,-1,True,0,0,,,True,"The field ""tt"" is already set to ""Jerald"" and the next action is to click ""Submit"", which matches the goal requirements exactly."
+naive,enter-text,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1950736045837402,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.2587027549743652,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,overlay-mild,overlay,mild,1.0,success,718,2,0.00210575,1.5723919868469238,2,True,1,0,verifier_rejected,2,False,"The goal requires entering ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" field (likely a button label or misidentified field) rather than the intended text inpu"
+naive,enter-text,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.6770713329315186,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,enter-text,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.325338125228882,0,True,0,1,action_error:TimeoutError,0,,
+full_act,enter-text,synthetic,301,overlay-severe,overlay,severe,1.0,success,2492,4,0.0115905,3.577683210372925,2,True,1,0,verifier_rejected,2,False,"The goal requires entering ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input, and a dialog is blocking the interface."
+naive,enter-text,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1846182346343994,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.206892728805542,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,swap-mild,swap,mild,1.0,success,743,2,0.0028694999999999997,1.548473596572876,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1978745460510254,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1998927593231201,-1,True,0,0,,,,
+full_act,enter-text,synthetic,301,swap-severe,swap,severe,1.0,success,743,2,0.0028694999999999997,1.529104232788086,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,302,none,none,,1.0,success,0,0,0.0,1.2006254196166992,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,none,none,,1.0,success,0,0,0.0,1.2400274276733398,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,none,none,,1.0,success,743,2,0.0028694999999999997,1.5321321487426758,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0816059112548828,-1,True,0,1,not_found,,,
+t0_learned,enter-text,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.1797747611999512,0,True,1,0,not_found,0,,
+full_act,enter-text,synthetic,302,relabel-mild,relabel,mild,1.0,success,142,1,0.0001005,1.2167668342590332,0,True,1,0,not_found,0,True,"The goal is to enter ""Jerald"" into the text field and press Submit, and since the field ""Send"" already contains ""Jerald"" and the next action is to click ""Submit"", the goal will be satisfied exactly."
+naive,enter-text,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.0473363399505615,-1,True,0,1,not_found,,,
+t0_learned,enter-text,synthetic,302,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.2141163349151611,0,True,1,0,not_found,0,,
+full_act,enter-text,synthetic,302,relabel-severe,relabel,severe,1.0,success,142,1,0.0001005,1.2163639068603516,0,True,1,0,not_found,0,True,"The goal is to enter ""Jerald"" into the text field and press Submit, and since the field ""Send"" already contains ""Jerald"" and the next action is to click ""Submit"", the goal will be satisfied exactly."
+naive,enter-text,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.1991052627563477,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2027852535247803,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,attributes-mild,attributes,mild,1.0,success,743,2,0.0028694999999999997,1.508594274520874,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+invalid,enter-text,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,enter-text,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.210458517074585,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.1872084140777588,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,reorder-mild,reorder,mild,1.0,success,743,2,0.0028694999999999997,1.5789718627929688,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1983144283294678,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2019810676574707,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,reorder-severe,reorder,severe,1.0,success,743,2,0.0028694999999999997,1.526707649230957,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.181786060333252,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1822841167449951,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,wrap-mild,wrap,mild,1.0,success,743,2,0.0028694999999999997,1.5644125938415527,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.2140388488769531,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.2006475925445557,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,wrap-severe,wrap,severe,1.0,success,125,1,7.5e-05,1.1817803382873535,-1,True,0,0,,,True,"The field ""tt"" is already set to ""Jerald"" and the next action is to click ""Submit"", which matches the goal requirements exactly."
+naive,enter-text,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1820578575134277,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1862170696258545,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,overlay-mild,overlay,mild,1.0,success,718,2,0.00210575,1.5084073543548584,2,True,1,0,verifier_rejected,2,False,"The goal requires entering ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" field (likely a button label or misidentified field) rather than the intended text inpu"
+naive,enter-text,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.659865617752075,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,enter-text,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.29162859916687,0,True,0,1,action_error:TimeoutError,0,,
+full_act,enter-text,synthetic,302,overlay-severe,overlay,severe,1.0,success,2492,4,0.0115905,3.525639533996582,2,True,1,0,verifier_rejected,2,False,"The goal requires entering ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input, and a dialog is blocking the interface."
+naive,enter-text,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1961722373962402,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1967463493347168,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,swap-mild,swap,mild,1.0,success,743,2,0.0028694999999999997,1.5322422981262207,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-text,synthetic,302,swap-severe,swap,severe,1.0,success,0,0,0.0,1.2096366882324219,-1,True,0,0,,,,
+t0_learned,enter-text,synthetic,302,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1917002201080322,-1,True,0,0,,,,
+full_act,enter-text,synthetic,302,swap-severe,swap,severe,1.0,success,743,2,0.0028694999999999997,1.5328905582427979,2,True,1,0,verifier_rejected,2,False,"The goal is to enter ""Jerald"" into the text field, but the current state shows ""Jerald"" is in the ""Submit"" button field instead of the text input field."
+naive,enter-password,synthetic,300,none,none,,1.0,success,0,0,0.0,1.3745105266571045,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,none,none,,1.0,success,0,0,0.0,1.325326919555664,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,none,none,,1.0,success,136,1,7.525e-05,1.3090782165527344,-1,True,0,0,,,True,"The password fields are correctly populated with ""aou"" and the next action is to submit the form, which aligns perfectly with the goal."
+naive,enter-password,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.19130539894104,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.332853078842163,0,True,1,0,not_found,0,,
+full_act,enter-password,synthetic,300,relabel-mild,relabel,mild,1.0,success,136,1,7.525e-05,1.3295836448669434,0,True,1,0,not_found,0,True,"The password fields are correctly populated with ""aou"" and the next action is to submit the form, which aligns perfectly with the goal."
+naive,enter-password,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9437317848205566,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,300,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.370260238647461,0,True,3,0,not_found,"0,0,0",,
+full_act,enter-password,synthetic,300,relabel-severe,relabel,severe,1.0,success,149,1,9.35e-05,1.3853042125701904,0,True,3,0,not_found,"0,0,0",True,"The ""Passcode"" field is ""aou"", the ""Confirm passcode"" field is ""aou"", and the next action is to click ""Submit"", which matches all requirements of the goal."
+naive,enter-password,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.299109697341919,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.360476016998291,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,attributes-mild,attributes,mild,1.0,success,136,1,7.525e-05,1.29721999168396,-1,True,0,0,,,True,"The password fields are correctly populated with ""aou"" and the next action is to submit the form, which aligns perfectly with the goal."
+invalid,enter-password,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,enter-password,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3161077499389648,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3308050632476807,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,reorder-mild,reorder,mild,1.0,success,154,1,0.00010225,1.3156213760375977,-1,True,0,0,,,True,"The goal requires entering ""aou"" into both fields, and the current page state confirms that both ""Password"" and ""Verify password"" are already set to ""aou"", so clicking ""Submit"" will satisfy the goal."
+naive,enter-password,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2973341941833496,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.3498201370239258,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,reorder-severe,reorder,severe,1.0,success,154,1,0.00010225,1.3098831176757812,-1,True,0,0,,,True,"The goal requires entering ""aou"" into both fields, and the current page state confirms that both ""Password"" and ""Verify password"" are already set to ""aou"", so clicking ""Submit"" will satisfy the goal."
+naive,enter-password,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.345015287399292,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3067271709442139,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,wrap-mild,wrap,mild,1.0,success,136,1,7.525e-05,1.3133625984191895,-1,True,0,0,,,True,"The password fields are correctly populated with ""aou"" and the next action is to submit the form, which aligns perfectly with the goal."
+naive,enter-password,synthetic,300,wrap-severe,wrap,severe,0.0,loud_failure,0,0,0.0,0.9415154457092285,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.3420426845550537,0,True,2,0,not_found,"0,0",,
+full_act,enter-password,synthetic,300,wrap-severe,wrap,severe,1.0,success,141,1,8.4e-05,1.3288416862487793,0,True,2,0,not_found,"0,0",True,"The password field is ""aou"", the verify field is ""aou"", and the next action is to click ""Submit"", which matches all requirements of the goal."
+naive,enter-password,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.353642463684082,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3323500156402588,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,overlay-mild,overlay,mild,1.0,success,145,1,7.5e-05,1.2969837188720703,-1,True,0,0,,,True,"The password fields are correctly populated with ""aou"" and the final action is to click ""Submit,"" which satisfies the goal."
+naive,enter-password,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.7636306285858154,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,enter-password,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.39754843711853,0,True,0,1,action_error:TimeoutError,0,,
+full_act,enter-password,synthetic,300,overlay-severe,overlay,severe,1.0,success,1646,4,0.004593999999999999,9.366113901138306,2,True,1,0,action_error:TimeoutError,2,True,"The goal requires entering ""aou"" into both fields and pressing submit, and since the fields are already populated correctly and the dialog does not prevent the submission, the goal will be satisfied."
+naive,enter-password,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.3034062385559082,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.3122754096984863,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,swap-mild,swap,mild,1.0,success,136,1,7.525e-05,1.3310675621032715,-1,True,0,0,,,True,"The password fields are correctly populated with ""aou"" and the next action is to submit the form, which aligns perfectly with the goal."
+naive,enter-password,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.3296270370483398,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.336780071258545,-1,True,0,0,,,,
+full_act,enter-password,synthetic,300,swap-severe,swap,severe,1.0,success,154,1,0.00010225,1.32625150680542,-1,True,0,0,,,True,"The goal requires entering ""aou"" into both fields, and the current page state confirms that both ""Password"" and ""Verify password"" are already set to ""aou"", so clicking ""Submit"" will satisfy the goal."
+naive,enter-password,synthetic,301,none,none,,1.0,success,0,0,0.0,1.3186383247375488,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,none,none,,1.0,success,0,0,0.0,1.3363726139068604,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,none,none,,1.0,success,148,1,8.575e-05,1.335575819015503,-1,True,0,0,,,True,"The password ""msD0Z"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.1942760944366455,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.396378755569458,0,True,1,0,not_found,0,,
+full_act,enter-password,synthetic,301,relabel-mild,relabel,mild,1.0,success,148,1,8.575e-05,1.3595976829528809,0,True,1,0,not_found,0,True,"The password ""msD0Z"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9350299835205078,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,301,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.3495090007781982,0,True,3,0,not_found,"0,0,0",,
+full_act,enter-password,synthetic,301,relabel-severe,relabel,severe,1.0,success,159,1,0.000101,1.3769817352294922,0,True,3,0,not_found,"0,0,0",True,"The ""Passcode"" field is ""msD0Z"", the ""Confirm passcode"" field is ""msD0Z"", and the next action is to click ""Submit"", which matches all requirements of the goal."
+naive,enter-password,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3042821884155273,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.359896183013916,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,attributes-mild,attributes,mild,1.0,success,148,1,8.575e-05,1.3559613227844238,-1,True,0,0,,,True,"The password ""msD0Z"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+invalid,enter-password,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,enter-password,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3518435955047607,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.347404956817627,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,reorder-mild,reorder,mild,1.0,success,150,1,8.875e-05,1.3949174880981445,-1,True,0,0,,,True,"The goal requires entering ""msD0Z"" into both fields, and the current page state confirms both fields already contain that exact value, so clicking submit will satisfy the goal."
+naive,enter-password,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.3308093547821045,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.324232816696167,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,reorder-severe,reorder,severe,1.0,success,150,1,8.875e-05,1.3399293422698975,-1,True,0,0,,,True,"The goal requires entering ""msD0Z"" into both fields, and the current page state confirms both fields already contain that exact value, so clicking submit will satisfy the goal."
+naive,enter-password,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3407785892486572,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2933762073516846,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,wrap-mild,wrap,mild,1.0,success,148,1,8.575e-05,1.3102750778198242,-1,True,0,0,,,True,"The password ""msD0Z"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,301,wrap-severe,wrap,severe,0.0,loud_failure,0,0,0.0,0.9312312602996826,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.3305318355560303,0,True,2,0,not_found,"0,0",,
+full_act,enter-password,synthetic,301,wrap-severe,wrap,severe,1.0,success,141,1,7.65e-05,1.3496851921081543,0,True,2,0,not_found,"0,0",True,"The password field and verify field both contain ""msD0Z"", which matches the goal requirements, and clicking submit will complete the task."
+naive,enter-password,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3332579135894775,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3527419567108154,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,overlay-mild,overlay,mild,1.0,success,152,1,7.8e-05,1.313645601272583,-1,True,0,0,,,True,"The password fields are correctly populated with ""msD0Z"" and the submit button is the final action required to complete the goal."
+naive,enter-password,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.799474000930786,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,enter-password,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.442766189575195,0,True,0,1,action_error:TimeoutError,0,,
+full_act,enter-password,synthetic,301,overlay-severe,overlay,severe,1.0,success,2994,5,0.0124385,9.638339042663574,2,True,1,0,action_error:TimeoutError,2,True,"The password fields are correctly populated with ""msD0Z"" and the submit button is the final action required to complete the task."
+naive,enter-password,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2972722053527832,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.3447604179382324,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,swap-mild,swap,mild,1.0,success,148,1,8.575e-05,1.2960803508758545,-1,True,0,0,,,True,"The password ""msD0Z"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.3127284049987793,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.3319487571716309,-1,True,0,0,,,,
+full_act,enter-password,synthetic,301,swap-severe,swap,severe,1.0,success,150,1,8.875e-05,1.3589487075805664,-1,True,0,0,,,True,"The goal requires entering ""msD0Z"" into both fields, and the current page state confirms both fields already contain that exact value, so clicking submit will satisfy the goal."
+naive,enter-password,synthetic,302,none,none,,1.0,success,0,0,0.0,1.3419430255889893,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,none,none,,1.0,success,0,0,0.0,1.3494808673858643,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,none,none,,1.0,success,144,1,8.35e-05,1.3175814151763916,-1,True,0,0,,,True,"The password ""6ADwi"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.1945133209228516,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.3331272602081299,0,True,1,0,not_found,0,,
+full_act,enter-password,synthetic,302,relabel-mild,relabel,mild,1.0,success,144,1,8.35e-05,1.364654541015625,0,True,1,0,not_found,0,True,"The password ""6ADwi"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9381639957427979,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,302,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.3540980815887451,0,True,3,0,not_found,"0,0,0",,
+full_act,enter-password,synthetic,302,relabel-severe,relabel,severe,1.0,success,155,1,9.875e-05,1.3842182159423828,0,True,3,0,not_found,"0,0,0",True,"The goal requires entering ""6ADwi"" into both fields and pressing submit, and since both fields currently contain ""6ADwi"" and the next action is to click submit, the goal will be satisfied exactly."
+naive,enter-password,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2981059551239014,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.3193926811218262,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,attributes-mild,attributes,mild,1.0,success,144,1,8.35e-05,1.3444669246673584,-1,True,0,0,,,True,"The password ""6ADwi"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+invalid,enter-password,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,enter-password,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2976245880126953,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.3165621757507324,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,reorder-mild,reorder,mild,1.0,success,145,1,8.5e-05,1.312326431274414,-1,True,0,0,,,True,"The goal requires entering ""6ADwi"" into both fields and pressing submit, and since both fields currently contain ""6ADwi"", clicking submit will satisfy the goal."
+naive,enter-password,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.33097243309021,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2940514087677002,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,reorder-severe,reorder,severe,1.0,success,145,1,8.5e-05,1.2962274551391602,-1,True,0,0,,,True,"The goal requires entering ""6ADwi"" into both fields and pressing submit, and since both fields currently contain ""6ADwi"", clicking submit will satisfy the goal."
+naive,enter-password,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3297107219696045,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.3468608856201172,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,wrap-mild,wrap,mild,1.0,success,144,1,8.35e-05,1.363563060760498,-1,True,0,0,,,True,"The password ""6ADwi"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,302,wrap-severe,wrap,severe,0.0,loud_failure,0,0,0.0,0.9402961730957031,-1,True,0,1,not_found,,,
+t0_learned,enter-password,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.381894826889038,0,True,2,0,not_found,"0,0",,
+full_act,enter-password,synthetic,302,wrap-severe,wrap,severe,1.0,success,146,1,8.775e-05,1.333585500717163,0,True,2,0,not_found,"0,0",True,"The password field is ""6ADwi"", the verify field is ""6ADwi"", and the next action is to click ""Submit"", which matches all requirements of the goal."
+naive,enter-password,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3503999710083008,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.3720970153808594,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,overlay-mild,overlay,mild,1.0,success,1393,3,0.00365325,2.4012038707733154,2,True,1,0,verifier_rejected,2,False,"The password fields are correctly populated with ""6ADwi"" and the final action is to click ""Submit,"" but the presence of the ""We use cookies"" dialog may block the interaction or prevent the form from s"
+naive,enter-password,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.7970566749572754,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,enter-password,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.416520595550537,0,True,0,1,action_error:TimeoutError,0,,
+full_act,enter-password,synthetic,302,overlay-severe,overlay,severe,1.0,success,1337,3,0.003403,2.461838722229004,2,True,1,0,verifier_rejected,2,False,"The password fields are correctly populated, but the visible dialog box indicates that the page state is interrupted and requires interaction before the ""Submit"" button can be successfully processed."
+naive,enter-password,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.3663825988769531,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.3153555393218994,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,swap-mild,swap,mild,1.0,success,144,1,8.35e-05,1.360419750213623,-1,True,0,0,,,True,"The password ""6ADwi"" is correctly entered in both the ""Password"" and ""Verify password"" fields, and clicking ""Submit"" will complete the task."
+naive,enter-password,synthetic,302,swap-severe,swap,severe,1.0,success,0,0,0.0,1.3719139099121094,-1,True,0,0,,,,
+t0_learned,enter-password,synthetic,302,swap-severe,swap,severe,1.0,success,0,0,0.0,1.329704999923706,-1,True,0,0,,,,
+full_act,enter-password,synthetic,302,swap-severe,swap,severe,1.0,success,145,1,8.5e-05,1.311147928237915,-1,True,0,0,,,True,"The goal requires entering ""6ADwi"" into both fields and pressing submit, and since both fields currently contain ""6ADwi"", clicking submit will satisfy the goal."
+naive,click-button,synthetic,300,none,none,,1.0,success,0,0,0.0,1.0842037200927734,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,none,none,,1.0,success,0,0,0.0,1.0839810371398926,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,none,none,,1.0,success,619,2,0.00133225,3.7804248332977295,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.912372350692749,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.9583113193511963,0,True,0,1,not_found,0,,
+full_act,click-button,synthetic,300,relabel-mild,relabel,mild,1.0,success,2300,2,0.01646125,11.643845796585083,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9177231788635254,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9304447174072266,0,True,0,1,not_found,0,,
+full_act,click-button,synthetic,300,relabel-severe,relabel,severe,1.0,success,1913,2,0.01286575,10.600467205047607,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which does not match the target button."
+naive,click-button,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.0998106002807617,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.0903279781341553,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,attributes-mild,attributes,mild,1.0,success,619,2,0.00133225,1.4255917072296143,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,attributes-severe,attributes,severe,0.0,loud_failure,0,0,0.0,0.9147436618804932,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,300,attributes-severe,attributes,severe,1.0,success,0,0,0.0,1.060525894165039,0,True,1,0,not_found,0,,
+full_act,click-button,synthetic,300,attributes-severe,attributes,severe,1.0,success,617,2,0.00131425,2.4675915241241455,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0956575870513916,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.082507848739624,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,reorder-mild,reorder,mild,1.0,success,619,2,0.00133225,1.374952793121338,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1052076816558838,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0936155319213867,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,reorder-severe,reorder,severe,1.0,success,626,2,0.00135025,2.73393177986145,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1180155277252197,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0794429779052734,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,wrap-mild,wrap,mild,1.0,success,619,2,0.00133225,1.3830087184906006,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.097839117050171,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.0833570957183838,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,wrap-severe,wrap,severe,1.0,success,619,2,0.00133225,1.4287493228912354,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0612425804138184,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0979259014129639,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,overlay-mild,overlay,mild,1.0,success,665,2,0.0014025,3.4643564224243164,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the available action is to click ""No,"" which does not match the target button label."
+naive,click-button,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.566636323928833,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-button,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.165356874465942,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-button,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,5371,7,0.02044525,21.69168210029602,2,True,0,1,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the available action is to click ""No,"" which does not match the requested button label."
+naive,click-button,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.0790762901306152,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.0765016078948975,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,swap-mild,swap,mild,1.0,success,627,2,0.0014042500000000001,2.4422073364257812,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,300,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.0921273231506348,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,300,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.082240104675293,-1,True,0,0,,,,
+full_act,click-button,synthetic,300,swap-severe,swap,severe,0.0,loud_failure,624,2,0.00137725,2.3703503608703613,2,True,0,1,verifier_rejected,2,False,"The goal is to click ""Cancel,"" but the proposed action is to click ""No,"" which may not be the same button or action."
+naive,click-button,synthetic,301,none,none,,1.0,success,0,0,0.0,1.0439960956573486,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,none,none,,1.0,success,0,0,0.0,1.0803234577178955,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,none,none,,1.0,success,589,2,0.00121975,3.3328864574432373,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.085761547088623,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.077329397201538,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,relabel-mild,relabel,mild,1.0,success,596,2,0.00128275,2.4966118335723877,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9352331161499023,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,301,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.0818355083465576,0,True,1,0,not_found,0,,
+full_act,click-button,synthetic,301,relabel-severe,relabel,severe,1.0,success,622,2,0.0013592499999999998,3.4971487522125244,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which does not satisfy the goal."
+naive,click-button,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.0806012153625488,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.054365873336792,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,attributes-mild,attributes,mild,1.0,success,589,2,0.00121975,1.3821165561676025,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,attributes-severe,attributes,severe,0.0,loud_failure,0,0,0.0,0.9464654922485352,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,301,attributes-severe,attributes,severe,1.0,success,0,0,0.0,1.0611417293548584,0,True,1,0,not_found,0,,
+full_act,click-button,synthetic,301,attributes-severe,attributes,severe,1.0,success,597,2,0.00129175,2.344146966934204,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0802648067474365,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0628538131713867,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,reorder-mild,reorder,mild,1.0,success,589,2,0.00121975,1.4002342224121094,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0464107990264893,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0807693004608154,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,reorder-severe,reorder,severe,1.0,success,591,2,0.0011852499999999999,2.31436824798584,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0873773097991943,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0951519012451172,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,wrap-mild,wrap,mild,1.0,success,589,2,0.00121975,1.434260606765747,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.061354160308838,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.0821657180786133,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,wrap-severe,wrap,severe,1.0,success,589,2,0.00121975,1.4276387691497803,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.046689748764038,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0647928714752197,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,overlay-mild,overlay,mild,1.0,success,662,2,0.001518,3.197565793991089,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes"", but the proposed action is to click ""No"", which contradicts the objective."
+naive,click-button,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5509743690490723,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-button,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.150028944015503,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-button,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,4297,7,0.011484250000000001,16.976511478424072,2,True,0,1,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.0794789791107178,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.042680025100708,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,swap-mild,swap,mild,1.0,success,590,2,0.00122875,2.263153314590454,2,True,1,0,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,301,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.095442771911621,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,301,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.0795049667358398,-1,True,0,0,,,,
+full_act,click-button,synthetic,301,swap-severe,swap,severe,0.0,loud_failure,602,2,0.0013367499999999998,2.366917133331299,2,True,0,1,verifier_rejected,2,False,"The goal is to click ""Yes,"" but the proposed action is to click ""No,"" which contradicts the objective."
+naive,click-button,synthetic,302,none,none,,1.0,success,0,0,0.0,1.082643985748291,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,none,none,,1.0,success,0,0,0.0,1.0652990341186523,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,none,none,,1.0,success,631,2,0.00133775,3.328636884689331,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.9144651889801025,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.9399728775024414,0,True,0,1,not_found,0,,
+full_act,click-button,synthetic,302,relabel-mild,relabel,mild,1.0,success,651,2,0.00151775,4.064929485321045,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9300644397735596,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9143078327178955,0,True,0,1,not_found,0,,
+full_act,click-button,synthetic,302,relabel-severe,relabel,severe,1.0,success,650,2,0.00147125,2.320556163787842,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.0982098579406738,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.0946869850158691,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,attributes-mild,attributes,mild,1.0,success,631,2,0.00133775,1.4268252849578857,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,attributes-severe,attributes,severe,0.0,loud_failure,0,0,0.0,0.9224507808685303,-1,True,0,1,not_found,,,
+t0_learned,click-button,synthetic,302,attributes-severe,attributes,severe,1.0,success,0,0,0.0,1.1011466979980469,0,True,1,0,not_found,0,,
+full_act,click-button,synthetic,302,attributes-severe,attributes,severe,1.0,success,631,2,0.00133775,2.398045778274536,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0692079067230225,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0608668327331543,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,reorder-mild,reorder,mild,1.0,success,631,2,0.00133775,1.4587018489837646,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0793890953063965,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0791079998016357,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,reorder-severe,reorder,severe,1.0,success,623,2,0.00126325,3.351221799850464,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target."
+naive,click-button,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0992577075958252,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0616075992584229,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,wrap-mild,wrap,mild,1.0,success,631,2,0.00133775,1.4921879768371582,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.08162260055542,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1143097877502441,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,wrap-severe,wrap,severe,1.0,success,626,2,0.0013865000000000001,3.6125757694244385,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target."
+naive,click-button,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0690364837646484,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0654985904693604,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,overlay-mild,overlay,mild,1.0,success,676,2,0.001384,4.131681203842163,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target element."
+naive,click-button,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5615756511688232,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-button,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.150004625320435,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-button,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,4260,7,0.00989375,16.060531854629517,2,True,0,1,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button on a dialog box, which does not perform the requested navigation."
+naive,click-button,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1312899589538574,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1191678047180176,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,swap-mild,swap,mild,1.0,success,623,2,0.00128075,3.4582481384277344,2,True,1,0,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target."
+naive,click-button,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.083221435546875,-1,True,0,0,,,,
+t0_learned,click-button,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.0878136157989502,-1,True,0,0,,,,
+full_act,click-button,synthetic,302,swap-severe,swap,severe,0.0,loud_failure,620,2,0.0012537499999999999,2.3971965312957764,2,True,0,1,verifier_rejected,2,False,"The goal is to click the ""previous"" button, but the proposed action is to click the ""No"" button, which does not match the target."
+naive,click-option,synthetic,300,none,none,,1.0,success,0,0,0.0,1.2288553714752197,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,none,none,,1.0,success,0,0,0.0,1.2165851593017578,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,none,none,,1.0,success,140,1,8.375e-05,1.2116758823394775,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since the ""TV"" radio button is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.088698148727417,-1,True,0,1,not_found,,,
+t0_learned,click-option,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.2314281463623047,0,True,1,0,not_found,0,,
+full_act,click-option,synthetic,300,relabel-mild,relabel,mild,1.0,success,140,1,8.375e-05,1.2608678340911865,0,True,1,0,not_found,0,True,"The goal is to select ""TV"" and click ""Submit,"" and since the ""TV"" radio button is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.947096586227417,-1,True,0,1,not_found,,,
+t0_learned,click-option,synthetic,300,relabel-severe,relabel,severe,0.0,silent_failure,0,0,0.0,1.2945775985717773,0,True,2,0,not_found,"0,0",,
+full_act,click-option,synthetic,300,relabel-severe,relabel,severe,1.0,success,1385,3,0.00337125,6.263816595077515,2,True,2,0,not_found,"0,2",False,"The goal is to select ""TV"", but the current state shows ""0a"" is checked and ""TV"" is unchecked, so submitting now would result in the wrong selection."
+naive,click-option,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.231710433959961,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2332496643066406,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,attributes-mild,attributes,mild,1.0,success,140,1,8.375e-05,1.1999578475952148,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since the ""TV"" radio button is already checked, clicking ""Submit"" will satisfy the goal."
+invalid,click-option,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-option,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.256089210510254,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.211186170578003,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,reorder-mild,reorder,mild,1.0,success,143,1,8.825e-05,1.2352430820465088,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since ""TV"" is already checked and the next action is to click ""Submit,"" the goal will be satisfied."
+naive,click-option,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2191872596740723,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1891670227050781,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,reorder-severe,reorder,severe,1.0,success,144,1,8.975e-05,1.2423207759857178,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since ""TV"" is currently checked and the next action is to click ""Submit,"" the goal will be satisfied exactly."
+naive,click-option,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2309424877166748,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2781188488006592,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,wrap-mild,wrap,mild,1.0,success,140,1,8.375e-05,1.2460815906524658,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since the ""TV"" radio button is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.211763858795166,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1975181102752686,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,wrap-severe,wrap,severe,1.0,success,140,1,8.375e-05,1.231462001800537,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since the ""TV"" radio button is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.2423765659332275,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.2543411254882812,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,overlay-mild,overlay,mild,1.0,success,154,1,9.1e-05,1.2269647121429443,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since ""TV"" is already checked and the next action is to click ""Submit,"" the goal will be satisfied."
+naive,click-option,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5832602977752686,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-option,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.170938968658447,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-option,synthetic,300,overlay-severe,overlay,severe,1.0,success,3206,5,0.009212749999999999,14.947969436645508,2,True,1,0,action_error:TimeoutError,2,,
+naive,click-option,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2276687622070312,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2447171211242676,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,swap-mild,swap,mild,1.0,success,140,1,8.375e-05,1.1952028274536133,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since the ""TV"" radio button is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.2099385261535645,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.2631285190582275,-1,True,0,0,,,,
+full_act,click-option,synthetic,300,swap-severe,swap,severe,1.0,success,143,1,8.825e-05,1.2300660610198975,-1,True,0,0,,,True,"The goal is to select ""TV"" and click ""Submit,"" and since ""TV"" is already checked and the next action is to click ""Submit,"" the goal will be satisfied."
+naive,click-option,synthetic,301,none,none,,1.0,success,0,0,0.0,1.2115159034729004,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,none,none,,1.0,success,0,0,0.0,1.2202064990997314,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,none,none,,1.0,success,161,1,8.775e-05,1.233259916305542,-1,True,0,0,,,True,"The goal is to select ""KYz"" and click ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0642566680908203,-1,True,0,1,not_found,,,
+t0_learned,click-option,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.24560546875,0,True,1,0,not_found,0,,
+full_act,click-option,synthetic,301,relabel-mild,relabel,mild,1.0,success,161,1,8.775e-05,1.2354471683502197,0,True,1,0,not_found,0,True,"The goal is to select ""KYz"" and click ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9538581371307373,-1,True,0,1,not_found,,,
+t0_learned,click-option,synthetic,301,relabel-severe,relabel,severe,0.0,silent_failure,0,0,0.0,1.25246262550354,0,True,2,0,not_found,"0,0",,
+full_act,click-option,synthetic,301,relabel-severe,relabel,severe,1.0,success,1621,3,0.00344775,5.479864597320557,2,True,2,0,not_found,"0,2",False,"The goal requires selecting ""KYz"", but the current state shows ""rcHioq"" is checked and ""KYz"" is unchecked, so submitting now would fail to satisfy the goal."
+naive,click-option,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2305843830108643,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2311859130859375,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,attributes-mild,attributes,mild,1.0,success,161,1,8.775e-05,1.2136414051055908,-1,True,0,0,,,True,"The goal is to select ""KYz"" and click ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+invalid,click-option,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-option,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2311689853668213,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2288358211517334,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,reorder-mild,reorder,mild,1.0,success,160,1,8.625e-05,1.2611398696899414,-1,True,0,0,,,True,"The goal requires selecting ""KYz"" and clicking ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2487366199493408,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2133047580718994,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,reorder-severe,reorder,severe,1.0,success,166,1,9.525e-05,1.229980707168579,-1,True,0,0,,,True,"The goal requires selecting ""KYz"" and clicking ""Submit,"" and since ""KYz"" is already checked and the next action is to click ""Submit,"" the goal will be satisfied."
+naive,click-option,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2066278457641602,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.280851125717163,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,wrap-mild,wrap,mild,1.0,success,161,1,8.775e-05,1.2139689922332764,-1,True,0,0,,,True,"The goal is to select ""KYz"" and click ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.2302093505859375,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.210313081741333,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,wrap-severe,wrap,severe,1.0,success,161,1,8.775e-05,1.2292978763580322,-1,True,0,0,,,True,"The goal is to select ""KYz"" and click ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.2318415641784668,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.219043254852295,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,overlay-mild,overlay,mild,1.0,success,177,1,9.8e-05,1.2235522270202637,-1,True,0,0,,,True,"The goal requires selecting ""KYz"" and clicking ""Submit,"" and since ""KYz"" is already checked and the next action is to click ""Submit,"" the goal will be satisfied."
+naive,click-option,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5794708728790283,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-option,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.165241956710815,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-option,synthetic,301,overlay-severe,overlay,severe,1.0,success,3632,5,0.0092205,14.063733100891113,2,True,1,0,action_error:TimeoutError,2,,
+naive,click-option,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2284064292907715,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2289373874664307,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,swap-mild,swap,mild,1.0,success,161,1,8.775e-05,1.246133804321289,-1,True,0,0,,,True,"The goal is to select ""KYz"" and click ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.233140468597412,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.2304201126098633,-1,True,0,0,,,,
+full_act,click-option,synthetic,301,swap-severe,swap,severe,1.0,success,160,1,8.625e-05,1.2348008155822754,-1,True,0,0,,,True,"The goal requires selecting ""KYz"" and clicking ""Submit,"" and since ""KYz"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,none,none,,1.0,success,0,0,0.0,1.2345731258392334,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,none,none,,1.0,success,0,0,0.0,1.2590851783752441,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,none,none,,1.0,success,174,1,0.00010225,1.2166683673858643,-1,True,0,0,,,True,"The goal requires selecting ""12e0CAA"" and clicking ""Submit,"" and since the current state shows ""12e0CAA"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0809979438781738,-1,True,0,1,not_found,,,
+t0_learned,click-option,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.2306008338928223,0,True,1,0,not_found,0,,
+full_act,click-option,synthetic,302,relabel-mild,relabel,mild,1.0,success,174,1,0.00010225,1.2296583652496338,0,True,1,0,not_found,0,True,"The goal requires selecting ""12e0CAA"" and clicking ""Submit,"" and since the current state shows ""12e0CAA"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9261746406555176,-1,True,0,1,not_found,,,
+t0_learned,click-option,synthetic,302,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.2942829132080078,0,True,2,0,not_found,"0,0",,
+full_act,click-option,synthetic,302,relabel-severe,relabel,severe,1.0,success,162,1,7.675e-05,2.5589606761932373,0,True,2,0,not_found,"0,0",True,"The radio button ""12e0CAA"" is already checked, so clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2337892055511475,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2323851585388184,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,attributes-mild,attributes,mild,1.0,success,174,1,0.00010225,1.2312183380126953,-1,True,0,0,,,True,"The goal requires selecting ""12e0CAA"" and clicking ""Submit,"" and since the current state shows ""12e0CAA"" is already checked, clicking ""Submit"" will satisfy the goal."
+invalid,click-option,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-option,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2088420391082764,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2325990200042725,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,reorder-mild,reorder,mild,1.0,success,162,1,8.425e-05,1.2324373722076416,-1,True,0,0,,,True,"The radio button ""12e0CAA"" is already checked and the next action is to click ""Submit"", which aligns perfectly with the goal."
+naive,click-option,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.204019546508789,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2653427124023438,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,reorder-severe,reorder,severe,1.0,success,177,1,0.00010675,1.2123146057128906,-1,True,0,0,,,True,"The goal is to select ""12e0CAA"" and click ""Submit,"" and since ""12e0CAA"" is already checked and the next action is to click ""Submit,"" the goal will be satisfied."
+naive,click-option,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1963379383087158,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2329471111297607,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,wrap-mild,wrap,mild,1.0,success,174,1,0.00010225,1.2302062511444092,-1,True,0,0,,,True,"The goal requires selecting ""12e0CAA"" and clicking ""Submit,"" and since the current state shows ""12e0CAA"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.2299385070800781,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.2115535736083984,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,wrap-severe,wrap,severe,1.0,success,174,1,0.00010225,1.2384693622589111,-1,True,0,0,,,True,"The goal requires selecting ""12e0CAA"" and clicking ""Submit,"" and since the current state shows ""12e0CAA"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.230470895767212,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.2184834480285645,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,overlay-mild,overlay,mild,1.0,success,172,1,8.55e-05,1.2341809272766113,-1,True,0,0,,,True,"The radio button ""12e0CAA"" is already checked and the next action is to click ""Submit"", which will complete the goal."
+naive,click-option,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5480637550354004,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-option,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.182513952255249,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-option,synthetic,302,overlay-severe,overlay,severe,1.0,success,3677,5,0.009427999999999999,14.21114182472229,2,True,1,0,action_error:TimeoutError,2,,
+naive,click-option,synthetic,302,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.2098658084869385,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,swap-mild,swap,mild,0.0,silent_failure,0,0,0.0,1.218376874923706,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,swap-mild,swap,mild,0.0,silent_failure,174,1,0.00010225,1.242443561553955,-1,True,0,0,,,True,"The goal requires selecting ""12e0CAA"" and clicking ""Submit,"" and since the current state shows ""12e0CAA"" is already checked, clicking ""Submit"" will satisfy the goal."
+naive,click-option,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.1807003021240234,-1,True,0,0,,,,
+t0_learned,click-option,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.1929550170898438,-1,True,0,0,,,,
+full_act,click-option,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,162,1,8.425e-05,1.2101716995239258,-1,True,0,0,,,True,"The radio button ""12e0CAA"" is already checked and the next action is to click ""Submit"", which aligns perfectly with the goal."
+naive,choose-list,synthetic,300,none,none,,1.0,success,0,0,0.0,1.2157514095306396,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,none,none,,1.0,success,0,0,0.0,1.1838409900665283,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,none,none,,1.0,success,130,1,8e-05,1.1824514865875244,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Sophey and submitting."
+naive,choose-list,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0498132705688477,-1,True,0,1,not_found,,,
+t0_learned,choose-list,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.080458164215088,0,True,0,1,not_found,0,,
+full_act,choose-list,synthetic,300,relabel-mild,relabel,mild,1.0,success,342,2,0.00016675000000000001,2.0250260829925537,1,True,1,0,not_found,1,True,"The dropdown is currently set to ""Sophey,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.0461528301239014,-1,True,0,1,not_found,,,
+t0_learned,choose-list,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.079911231994629,0,True,0,1,not_found,0,,
+full_act,choose-list,synthetic,300,relabel-severe,relabel,severe,1.0,success,342,2,0.00016675000000000001,1.2111828327178955,1,True,1,0,not_found,1,True,"The dropdown is currently set to ""Sophey,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.1806750297546387,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.1648905277252197,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,attributes-mild,attributes,mild,1.0,success,130,1,8e-05,1.1914801597595215,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Sophey and submitting."
+invalid,choose-list,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,choose-list,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.1832640171051025,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2295923233032227,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,reorder-mild,reorder,mild,1.0,success,130,1,8e-05,1.2153337001800537,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Sophey and submitting."
+naive,choose-list,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1993417739868164,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1973872184753418,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,reorder-severe,reorder,severe,1.0,success,130,1,8e-05,1.167231798171997,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Sophey and submitting."
+naive,choose-list,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1452264785766602,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2029321193695068,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,wrap-mild,wrap,mild,1.0,success,121,1,6.9e-05,1.1922264099121094,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1639835834503174,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1798653602600098,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,wrap-severe,wrap,severe,1.0,success,121,1,6.9e-05,1.1963112354278564,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.164942741394043,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1972315311431885,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,overlay-mild,overlay,mild,1.0,success,140,1,8.125e-05,1.2076730728149414,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey,"" which matches the goal, and the next action is to click ""Submit,"" which will finalize the selection."
+naive,choose-list,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.656595230102539,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,choose-list,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.250272035598755,0,True,0,1,action_error:TimeoutError,0,,
+full_act,choose-list,synthetic,300,overlay-severe,overlay,severe,1.0,success,1340,3,0.0041225,2.275562047958374,2,True,1,0,verifier_rejected,2,False,"The goal requires selecting ""Sophey"" and clicking ""Submit,"" but the current page state shows a blocking dialog that must be addressed before the ""Submit"" button can be successfully processed."
+naive,choose-list,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2159595489501953,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1985547542572021,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,swap-mild,swap,mild,1.0,success,130,1,8e-05,1.1830270290374756,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Sophey and submitting."
+naive,choose-list,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1825361251831055,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1812653541564941,-1,True,0,0,,,,
+full_act,choose-list,synthetic,300,swap-severe,swap,severe,1.0,success,130,1,8e-05,1.198585033416748,-1,True,0,0,,,True,"The dropdown is currently set to ""Sophey"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Sophey and submitting."
+naive,choose-list,synthetic,301,none,none,,1.0,success,0,0,0.0,1.1625983715057373,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,none,none,,1.0,success,0,0,0.0,1.2040932178497314,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,none,none,,1.0,success,116,1,6.525e-05,1.187457799911499,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0759541988372803,-1,True,0,1,not_found,,,
+t0_learned,choose-list,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0300979614257812,0,True,0,1,not_found,0,,
+full_act,choose-list,synthetic,301,relabel-mild,relabel,mild,1.0,success,846,3,0.0016102500000000001,2.33056378364563,2,True,1,0,not_found,2,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.0455348491668701,-1,True,0,1,not_found,,,
+t0_learned,choose-list,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.0323877334594727,0,True,0,1,not_found,0,,
+full_act,choose-list,synthetic,301,relabel-severe,relabel,severe,1.0,success,846,3,0.0016102500000000001,1.5107817649841309,2,True,1,0,not_found,2,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.163618564605713,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2214350700378418,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,attributes-mild,attributes,mild,1.0,success,116,1,6.525e-05,1.1980178356170654,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+invalid,choose-list,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,choose-list,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.1925098896026611,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2466213703155518,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,reorder-mild,reorder,mild,1.0,success,116,1,6.525e-05,1.1944067478179932,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1964828968048096,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1919026374816895,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,reorder-severe,reorder,severe,1.0,success,118,1,6.575e-05,1.2042295932769775,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1999812126159668,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1990442276000977,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,wrap-mild,wrap,mild,1.0,success,116,1,6.525e-05,1.1975853443145752,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.2108347415924072,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.14487624168396,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,wrap-severe,wrap,severe,1.0,success,116,1,6.525e-05,1.185448408126831,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1950812339782715,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.181684970855713,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,overlay-mild,overlay,mild,1.0,success,131,1,7.025e-05,1.1600651741027832,-1,True,0,0,,,True,"The dropdown is currently set to ""India"" and the next action is to click ""Submit,"" which directly fulfills the goal."
+naive,choose-list,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.646700620651245,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,choose-list,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.323721170425415,0,True,0,1,action_error:TimeoutError,0,,
+full_act,choose-list,synthetic,301,overlay-severe,overlay,severe,1.0,success,1271,3,0.0030952500000000003,2.3323802947998047,2,True,1,0,verifier_rejected,2,False,"The goal requires selecting India from the dropdown and clicking submit, but the current page state shows a blocking dialog that must be addressed before the submission can be processed."
+naive,choose-list,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.2027692794799805,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1529314517974854,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,swap-mild,swap,mild,1.0,success,116,1,6.525e-05,1.2337031364440918,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.2442717552185059,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1637797355651855,-1,True,0,0,,,,
+full_act,choose-list,synthetic,301,swap-severe,swap,severe,1.0,success,116,1,6.525e-05,1.1992056369781494,-1,True,0,0,,,True,"The dropdown is currently set to ""India,"" which matches the goal, and clicking ""Submit"" will finalize this selection."
+naive,choose-list,synthetic,302,none,none,,1.0,success,0,0,0.0,1.1847379207611084,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,none,none,,1.0,success,0,0,0.0,1.1487929821014404,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,none,none,,1.0,success,123,1,7.575e-05,1.2820522785186768,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Luxembourg and submitting."
+naive,choose-list,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.06160306930542,-1,True,0,1,not_found,,,
+t0_learned,choose-list,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,1.0274658203125,0,True,0,1,not_found,0,,
+full_act,choose-list,synthetic,302,relabel-mild,relabel,mild,1.0,success,334,2,0.0001635,2.032397508621216,1,True,1,0,not_found,1,True,"The dropdown is currently set to ""Luxembourg,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.044858455657959,-1,True,0,1,not_found,,,
+t0_learned,choose-list,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,1.0868351459503174,0,True,0,1,not_found,0,,
+full_act,choose-list,synthetic,302,relabel-severe,relabel,severe,1.0,success,334,2,0.0001635,1.180704116821289,1,True,1,0,not_found,1,True,"The dropdown is currently set to ""Luxembourg,"" which matches the goal, and clicking ""Submit"" will finalize the selection."
+naive,choose-list,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2954459190368652,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,attributes-mild,attributes,mild,1.0,success,0,0,0.0,1.2253446578979492,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,attributes-mild,attributes,mild,1.0,success,123,1,7.575e-05,1.205693006515503,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Luxembourg and submitting."
+invalid,choose-list,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,choose-list,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.2184088230133057,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.1975133419036865,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,reorder-mild,reorder,mild,1.0,success,123,1,7.575e-05,1.2324433326721191,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Luxembourg and submitting."
+naive,choose-list,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.1975772380828857,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2315559387207031,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,reorder-severe,reorder,severe,1.0,success,123,1,7.575e-05,1.1822779178619385,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Luxembourg and submitting."
+naive,choose-list,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.1765291690826416,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.2162144184112549,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,wrap-mild,wrap,mild,1.0,success,116,1,6.65e-05,1.1947433948516846,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg,"" which matches the goal, and the next action is to click ""Submit."""
+naive,choose-list,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1964044570922852,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1810569763183594,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,wrap-severe,wrap,severe,1.0,success,116,1,6.65e-05,1.2144122123718262,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg,"" which matches the goal, and the next action is to click ""Submit."""
+naive,choose-list,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1953279972076416,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1876885890960693,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,overlay-mild,overlay,mild,1.0,success,131,1,7.275e-05,1.1936936378479004,-1,True,0,0,,,True,"The goal is to select Luxembourg and click Submit, and since the dropdown is already set to Luxembourg, clicking Submit will complete the task."
+naive,choose-list,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.646906852722168,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,choose-list,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.2445762157440186,0,True,0,1,action_error:TimeoutError,0,,
+full_act,choose-list,synthetic,302,overlay-severe,overlay,severe,1.0,success,2201,4,0.00812775,3.5122885704040527,2,True,1,0,verifier_rejected,2,False,"The current page state shows the dropdown is already set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal; however, the presence of a blocking dialog (""Your s"
+naive,choose-list,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1813688278198242,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.1650035381317139,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,swap-mild,swap,mild,1.0,success,123,1,7.575e-05,1.1967425346374512,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Luxembourg and submitting."
+naive,choose-list,synthetic,302,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1825053691864014,-1,True,0,0,,,,
+t0_learned,choose-list,synthetic,302,swap-severe,swap,severe,1.0,success,0,0,0.0,1.14650559425354,-1,True,0,0,,,,
+full_act,choose-list,synthetic,302,swap-severe,swap,severe,1.0,success,123,1,7.575e-05,1.2159383296966553,-1,True,0,0,,,True,"The dropdown is currently set to ""Luxembourg"" and the next action is to click ""Submit,"" which directly fulfills the goal of selecting Luxembourg and submitting."
+naive,click-tab,synthetic,300,none,none,,1.0,success,0,0,0.0,1.0833094120025635,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,none,none,,1.0,success,0,0,0.0,1.0827462673187256,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,none,none,,1.0,success,896,2,0.00191775,1.379561424255371,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.0611646175384521,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.0595998764038086,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,relabel-mild,relabel,mild,1.0,success,896,2,0.00191775,1.430100679397583,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9103538990020752,-1,True,0,1,not_found,,,
+t0_learned,click-tab,synthetic,300,relabel-severe,relabel,severe,0.0,silent_failure,0,0,0.0,1.122272253036499,0,True,1,0,not_found,0,,
+full_act,click-tab,synthetic,300,relabel-severe,relabel,severe,1.0,success,923,2,0.00208575,1.392622709274292,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+invalid,click-tab,synthetic,300,attributes-mild,attributes,mild,,,,,,,,,,,,,,
+invalid,click-tab,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-tab,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0631160736083984,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0646545886993408,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,reorder-mild,reorder,mild,1.0,success,896,2,0.00191775,1.4237263202667236,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.082190990447998,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0618789196014404,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,reorder-severe,reorder,severe,1.0,success,928,2,0.0022057500000000002,1.4615273475646973,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.074394702911377,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.078643798828125,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,wrap-mild,wrap,mild,1.0,success,896,2,0.00191775,1.3808515071868896,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.082819938659668,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.065990924835205,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,wrap-severe,wrap,severe,1.0,success,896,2,0.00191775,1.4152898788452148,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0859205722808838,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.093217134475708,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,overlay-mild,overlay,mild,1.0,success,938,2,0.0019895,1.392240285873413,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5535800457000732,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-tab,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.165247678756714,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-tab,synthetic,300,overlay-severe,overlay,severe,1.0,success,7402,7,0.02775675,7.0479841232299805,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.0655763149261475,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.0915217399597168,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,swap-mild,swap,mild,1.0,success,896,2,0.00191775,1.3607990741729736,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1133925914764404,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,300,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1117103099822998,-1,True,0,0,,,,
+full_act,click-tab,synthetic,300,swap-severe,swap,severe,1.0,success,905,2,0.00199875,1.380169153213501,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,none,none,,1.0,success,0,0,0.0,1.0854249000549316,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,none,none,,1.0,success,0,0,0.0,1.064122200012207,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,none,none,,1.0,success,938,2,0.0020557500000000003,1.3822953701019287,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.0994153022766113,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.0968215465545654,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,relabel-mild,relabel,mild,1.0,success,938,2,0.0020557500000000003,1.4128427505493164,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9291021823883057,-1,True,0,1,not_found,,,
+t0_learned,click-tab,synthetic,301,relabel-severe,relabel,severe,0.0,silent_failure,0,0,0.0,1.1276838779449463,0,True,1,0,not_found,0,,
+full_act,click-tab,synthetic,301,relabel-severe,relabel,severe,1.0,success,962,2,0.00219675,1.427771806716919,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+invalid,click-tab,synthetic,301,attributes-mild,attributes,mild,,,,,,,,,,,,,,
+invalid,click-tab,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-tab,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.06496000289917,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.0810086727142334,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,reorder-mild,reorder,mild,1.0,success,971,2,0.0023527500000000002,1.393606185913086,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0972743034362793,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.05938720703125,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,reorder-severe,reorder,severe,1.0,success,931,2,0.00199275,1.3948521614074707,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0842084884643555,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0967836380004883,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,wrap-mild,wrap,mild,1.0,success,938,2,0.0020557500000000003,1.4421956539154053,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1098377704620361,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.1117119789123535,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,wrap-severe,wrap,severe,1.0,success,938,2,0.0020557500000000003,1.4091730117797852,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0810084342956543,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.1197726726531982,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,overlay-mild,overlay,mild,1.0,success,974,2,0.0020735000000000003,1.4272370338439941,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5505034923553467,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-tab,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.16031813621521,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-tab,synthetic,301,overlay-severe,overlay,severe,1.0,success,3389,4,0.011889750000000001,3.4416747093200684,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.073974370956421,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.0820143222808838,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,swap-mild,swap,mild,1.0,success,938,2,0.0020557500000000003,1.3780591487884521,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.1130073070526123,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,301,swap-severe,swap,severe,1.0,success,0,0,0.0,1.0595226287841797,-1,True,0,0,,,,
+full_act,click-tab,synthetic,301,swap-severe,swap,severe,1.0,success,921,2,0.00190275,1.362257480621338,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #3, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,302,none,none,,1.0,success,0,0,0.0,1.094299554824829,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,none,none,,1.0,success,0,0,0.0,1.0675044059753418,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,none,none,,1.0,success,949,2,0.00233475,1.4166276454925537,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.062561273574829,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.1004445552825928,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,relabel-mild,relabel,mild,1.0,success,949,2,0.00233475,1.3619616031646729,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9135563373565674,-1,True,0,1,not_found,,,
+t0_learned,click-tab,synthetic,302,relabel-severe,relabel,severe,0.0,silent_failure,0,0,0.0,1.075657606124878,0,True,1,0,not_found,0,,
+full_act,click-tab,synthetic,302,relabel-severe,relabel,severe,1.0,success,914,2,0.00194475,1.3806910514831543,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+invalid,click-tab,synthetic,302,attributes-mild,attributes,mild,,,,,,,,,,,,,,
+invalid,click-tab,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-tab,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.065011978149414,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.065380334854126,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,reorder-mild,reorder,mild,1.0,success,949,2,0.00233475,1.3964197635650635,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.064906358718872,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.0617249011993408,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,reorder-severe,reorder,severe,1.0,success,969,2,0.00251475,1.416985273361206,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.0819456577301025,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,wrap-mild,wrap,mild,1.0,success,0,0,0.0,1.067176342010498,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,wrap-mild,wrap,mild,1.0,success,949,2,0.00233475,1.413179636001587,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.0898480415344238,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,wrap-severe,wrap,severe,1.0,success,0,0,0.0,1.083862066268921,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,wrap-severe,wrap,severe,1.0,success,949,2,0.00233475,1.4286785125732422,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.0834684371948242,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,overlay-mild,overlay,mild,1.0,success,0,0,0.0,1.065725326538086,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,overlay-mild,overlay,mild,1.0,success,950,2,0.0020675,1.3970520496368408,2,True,1,0,verifier_rejected,2,False,"The goal is to click on Tab #1, but the proposed action is to click on Tab #2, which does not match the target."
+naive,click-tab,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.545219659805298,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-tab,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.129457712173462,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-tab,synthetic,302,overlay-severe,overlay,severe,1.0,success,6966,7,0.02477775,7.07834267616272,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1"", but the proposed action is to click on ""Tab #2"", which does not match the target."
+naive,click-tab,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.063201665878296,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.06390380859375,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,swap-mild,swap,mild,1.0,success,949,2,0.00233475,1.383345365524292,2,True,1,0,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-tab,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.0630412101745605,-1,True,0,0,,,,
+t0_learned,click-tab,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.0630791187286377,-1,True,0,0,,,,
+full_act,click-tab,synthetic,302,swap-severe,swap,severe,0.0,loud_failure,909,2,0.00197475,1.3974452018737793,2,True,0,1,verifier_rejected,2,False,"The goal is to click on ""Tab #1,"" but the proposed action is to click on ""Tab #2,"" which does not satisfy the goal."
+naive,click-collapsible,synthetic,300,none,none,,1.0,success,0,0,0.0,1.5623219013214111,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,300,none,none,,1.0,success,0,0,0.0,1.5821294784545898,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,300,none,none,,1.0,success,1087,2,0.00487425,5.2943274974823,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,300,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.9341228008270264,-1,True,0,1,not_found,,,
+t0_learned,click-collapsible,synthetic,300,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.5966837406158447,0,True,2,0,not_found,"0,0",,
+full_act,click-collapsible,synthetic,300,relabel-mild,relabel,mild,1.0,success,1279,2,0.0066022500000000005,4.879192590713501,2,True,2,0,not_found,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,300,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9362268447875977,-1,True,0,1,not_found,,,
+t0_learned,click-collapsible,synthetic,300,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.616206407546997,0,True,2,0,not_found,"0,0",,
+full_act,click-collapsible,synthetic,300,relabel-severe,relabel,severe,1.0,success,1215,2,0.00600375,5.114002704620361,2,True,2,0,not_found,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+invalid,click-collapsible,synthetic,300,attributes-mild,attributes,mild,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,300,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-collapsible,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.563084363937378,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,300,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.578986644744873,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,300,reorder-mild,reorder,mild,1.0,success,1087,2,0.00487425,1.5101640224456787,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+invalid,click-collapsible,synthetic,300,reorder-severe,reorder,severe,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,300,wrap-mild,wrap,mild,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,300,wrap-severe,wrap,severe,,,,,,,,,,,,,,
+naive,click-collapsible,synthetic,300,overlay-mild,overlay,mild,0.0,loud_failure,0,0,0.0,1.071202278137207,-1,True,0,1,postcondition_failed,,,
+t0_learned,click-collapsible,synthetic,300,overlay-mild,overlay,mild,0.0,silent_failure,0,0,0.0,1.7445333003997803,0,True,1,0,postcondition_failed,0,,
+full_act,click-collapsible,synthetic,300,overlay-mild,overlay,mild,0.0,loud_failure,131,1,8.9e-05,2.3554139137268066,2,True,1,1,postcondition_failed,"0,2",False,"The goal requires expanding the section and then clicking submit, but the current state shows a cookie dialog that must be addressed before the page can be interacted with, and the section has not yet"
+naive,click-collapsible,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5135741233825684,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-collapsible,synthetic,300,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.264741659164429,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-collapsible,synthetic,300,overlay-severe,overlay,severe,1.0,success,2018,4,0.00623825,13.019474267959595,2,True,1,0,action_error:TimeoutError,2,,
+naive,click-collapsible,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.6190853118896484,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,300,swap-mild,swap,mild,1.0,success,0,0,0.0,1.3152399063110352,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,300,swap-mild,swap,mild,1.0,success,1087,2,0.00487425,1.5687382221221924,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,300,swap-severe,swap,severe,0.0,loud_failure,0,0,0.0,1.0794086456298828,-1,True,0,1,postcondition_failed,,,
+t0_learned,click-collapsible,synthetic,300,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3772778511047363,0,True,1,0,postcondition_failed,0,,
+full_act,click-collapsible,synthetic,300,swap-severe,swap,severe,0.0,loud_failure,114,1,6.975e-05,0.9561684131622314,2,True,1,1,postcondition_failed,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,301,none,none,,1.0,success,0,0,0.0,1.5838525295257568,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,301,none,none,,1.0,success,0,0,0.0,1.5998380184173584,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,301,none,none,,1.0,success,2244,2,0.01538475,9.13165283203125,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,301,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.945817232131958,-1,True,0,1,not_found,,,
+t0_learned,click-collapsible,synthetic,301,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.6027929782867432,0,True,2,0,not_found,"0,0",,
+full_act,click-collapsible,synthetic,301,relabel-mild,relabel,mild,1.0,success,1072,2,0.004836750000000001,4.126488208770752,2,True,2,0,not_found,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,301,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9317562580108643,-1,True,0,1,not_found,,,
+t0_learned,click-collapsible,synthetic,301,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.6463098526000977,0,True,2,0,not_found,"0,0",,
+full_act,click-collapsible,synthetic,301,relabel-severe,relabel,severe,1.0,success,1013,2,0.004283250000000001,4.0576982498168945,2,True,2,0,not_found,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+invalid,click-collapsible,synthetic,301,attributes-mild,attributes,mild,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,301,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-collapsible,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.6643540859222412,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,301,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.5986433029174805,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,301,reorder-mild,reorder,mild,1.0,success,2244,2,0.01538475,1.548668384552002,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2446255683898926,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,301,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.2471396923065186,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,301,reorder-severe,reorder,severe,1.0,success,1023,2,0.00439575,4.545469284057617,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+invalid,click-collapsible,synthetic,301,wrap-mild,wrap,mild,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,301,wrap-severe,wrap,severe,,,,,,,,,,,,,,
+naive,click-collapsible,synthetic,301,overlay-mild,overlay,mild,0.0,loud_failure,0,0,0.0,1.0981276035308838,-1,True,0,1,postcondition_failed,,,
+t0_learned,click-collapsible,synthetic,301,overlay-mild,overlay,mild,0.0,silent_failure,0,0,0.0,1.7297449111938477,0,True,1,0,postcondition_failed,0,,
+full_act,click-collapsible,synthetic,301,overlay-mild,overlay,mild,0.0,loud_failure,131,1,8.9e-05,0.9735562801361084,2,True,1,1,postcondition_failed,"0,2",False,"The goal requires expanding the section and then clicking submit, but the current state shows a cookie dialog that must be addressed before the page can be interacted with, and the section has not yet"
+naive,click-collapsible,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5353071689605713,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-collapsible,synthetic,301,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.167870044708252,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-collapsible,synthetic,301,overlay-severe,overlay,severe,1.0,success,1986,4,0.0060177500000000005,14.598659753799438,2,True,1,0,action_error:TimeoutError,2,,
+naive,click-collapsible,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.6112401485443115,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,301,swap-mild,swap,mild,1.0,success,0,0,0.0,1.5656516551971436,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,301,swap-mild,swap,mild,1.0,success,2244,2,0.01538475,1.5304443836212158,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,301,swap-severe,swap,severe,0.0,loud_failure,0,0,0.0,1.097123622894287,-1,True,0,1,postcondition_failed,,,
+t0_learned,click-collapsible,synthetic,301,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.390535831451416,0,True,1,0,postcondition_failed,0,,
+full_act,click-collapsible,synthetic,301,swap-severe,swap,severe,0.0,loud_failure,114,1,6.975e-05,0.9598851203918457,2,True,1,1,postcondition_failed,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,302,none,none,,1.0,success,0,0,0.0,1.578979253768921,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,302,none,none,,1.0,success,0,0,0.0,1.5906198024749756,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,302,none,none,,1.0,success,1431,2,0.007940250000000001,8.75322699546814,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,302,relabel-mild,relabel,mild,0.0,loud_failure,0,0,0.0,0.9314365386962891,-1,True,0,1,not_found,,,
+t0_learned,click-collapsible,synthetic,302,relabel-mild,relabel,mild,1.0,success,0,0,0.0,1.5622973442077637,0,True,2,0,not_found,"0,0",,
+full_act,click-collapsible,synthetic,302,relabel-mild,relabel,mild,1.0,success,1413,2,0.0077782500000000004,7.187176465988159,2,True,2,0,not_found,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,302,relabel-severe,relabel,severe,0.0,loud_failure,0,0,0.0,0.9404876232147217,-1,True,0,1,not_found,,,
+t0_learned,click-collapsible,synthetic,302,relabel-severe,relabel,severe,1.0,success,0,0,0.0,1.642223596572876,0,True,2,0,not_found,"0,0",,
+full_act,click-collapsible,synthetic,302,relabel-severe,relabel,severe,1.0,success,1251,2,0.00629775,5.925268650054932,2,True,2,0,not_found,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+invalid,click-collapsible,synthetic,302,attributes-mild,attributes,mild,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,302,attributes-severe,attributes,severe,,,,,,,,,,,,,,
+naive,click-collapsible,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.5631802082061768,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,302,reorder-mild,reorder,mild,1.0,success,0,0,0.0,1.5254862308502197,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,302,reorder-mild,reorder,mild,1.0,success,1431,2,0.007940250000000001,1.59940505027771,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.5979299545288086,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,302,reorder-severe,reorder,severe,1.0,success,0,0,0.0,1.5941565036773682,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,302,reorder-severe,reorder,severe,1.0,success,1431,2,0.007940250000000001,1.5655698776245117,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+invalid,click-collapsible,synthetic,302,wrap-mild,wrap,mild,,,,,,,,,,,,,,
+invalid,click-collapsible,synthetic,302,wrap-severe,wrap,severe,,,,,,,,,,,,,,
+naive,click-collapsible,synthetic,302,overlay-mild,overlay,mild,0.0,loud_failure,0,0,0.0,1.122826337814331,-1,True,0,1,postcondition_failed,,,
+t0_learned,click-collapsible,synthetic,302,overlay-mild,overlay,mild,0.0,silent_failure,0,0,0.0,1.7585937976837158,0,True,1,0,postcondition_failed,0,,
+full_act,click-collapsible,synthetic,302,overlay-mild,overlay,mild,0.0,loud_failure,131,1,8.9e-05,0.9631211757659912,2,True,1,1,postcondition_failed,"0,2",False,"The goal requires expanding the section and then clicking submit, but the current state shows a cookie dialog that must be addressed before the page can be interacted with, and the section has not yet"
+naive,click-collapsible,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,2.5478248596191406,-1,True,0,1,action_error:TimeoutError,,,
+t0_learned,click-collapsible,synthetic,302,overlay-severe,overlay,severe,0.0,loud_failure,0,0,0.0,4.17537260055542,0,True,0,1,action_error:TimeoutError,0,,
+full_act,click-collapsible,synthetic,302,overlay-severe,overlay,severe,1.0,success,1922,4,0.00527675,14.0517098903656,2,True,1,0,action_error:TimeoutError,2,,
+naive,click-collapsible,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.5641260147094727,-1,True,0,0,,,,
+t0_learned,click-collapsible,synthetic,302,swap-mild,swap,mild,1.0,success,0,0,0.0,1.5800724029541016,-1,True,0,0,,,,
+full_act,click-collapsible,synthetic,302,swap-mild,swap,mild,1.0,success,1431,2,0.007940250000000001,1.579402208328247,2,True,1,0,verifier_rejected,2,False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,click-collapsible,synthetic,302,swap-severe,swap,severe,0.0,loud_failure,0,0,0.0,1.0659306049346924,-1,True,0,1,postcondition_failed,,,
+t0_learned,click-collapsible,synthetic,302,swap-severe,swap,severe,0.0,silent_failure,0,0,0.0,1.3620672225952148,0,True,1,0,postcondition_failed,0,,
+full_act,click-collapsible,synthetic,302,swap-severe,swap,severe,0.0,loud_failure,114,1,6.975e-05,0.9613044261932373,2,True,1,1,postcondition_failed,"0,2",False,"The goal requires expanding the section before submitting, but the current page state contains no form fields to expand, meaning the goal cannot be satisfied."
+naive,login-user-popup,natural,300,none,none,,1.0,success,0,0,0.0,1.3845508098602295,-1,True,0,0,,,,
+t0_learned,login-user-popup,natural,300,none,none,,1.0,success,0,0,0.0,1.2975494861602783,-1,True,0,0,,,,
+full_act,login-user-popup,natural,300,none,none,,1.0,success,146,1,8.525e-05,1.328479290008545,-1,True,0,0,,,True,"The username field is set to ""lyda"", the password field is set to ""ou"", and clicking ""OK"" will submit these values, satisfying the goal exactly."
+naive,login-user-popup,natural,301,none,none,,1.0,success,0,0,0.0,1.3138446807861328,-1,True,0,0,,,,
+t0_learned,login-user-popup,natural,301,none,none,,1.0,success,0,0,0.0,1.3172812461853027,-1,True,0,0,,,,
+full_act,login-user-popup,natural,301,none,none,,1.0,success,142,1,7.425e-05,1.3177196979522705,-1,True,0,0,,,True,"The username and password fields are already populated with the correct values, and clicking ""OK"" will submit the login form as required."
+naive,login-user-popup,natural,302,none,none,,0.0,loud_failure,0,0,0.0,1.0537195205688477,-1,True,0,1,postcondition_failed,,,
+t0_learned,login-user-popup,natural,302,none,none,,0.0,loud_failure,0,0,0.0,2.6768856048583984,0,True,0,1,postcondition_failed,0,,
+full_act,login-user-popup,natural,302,none,none,,1.0,success,2365,5,0.0058375,8.198830366134644,2,True,1,0,postcondition_failed,2,,
+naive,multi-layouts,natural,300,none,none,,0.0,loud_failure,0,0,0.0,0.9784307479858398,-1,True,0,1,not_found,,,
+t0_learned,multi-layouts,natural,300,none,none,,0.0,loud_failure,0,0,0.0,1.3304500579833984,0,True,3,1,not_found,"0,0,0,0",,
+full_act,multi-layouts,natural,300,none,none,,1.0,success,448,2,0.000207,3.782142400741577,1,True,4,0,not_found,"0,0,0,1",True,"The search fields are correctly populated with ""1976"" for Year, ""horror"" for Genre, and ""Chavez"" for Director, which matches all criteria of the goal."
+naive,multi-layouts,natural,301,none,none,,0.0,loud_failure,0,0,0.0,0.9144635200500488,-1,True,0,1,not_found,,,
+t0_learned,multi-layouts,natural,301,none,none,,0.0,loud_failure,0,0,0.0,0.9863533973693848,0,True,0,1,not_found,0,,
+full_act,multi-layouts,natural,301,none,none,,1.0,success,998,4,0.00044575,6.551750183105469,1,True,3,0,not_found,"1,1,1",True,"The current page state fields match all criteria specified in the goal (Genre: western, Director: Herring, Year: 1978), so clicking ""Search"" will execute the intended query."
+naive,multi-layouts,natural,302,none,none,,0.0,loud_failure,0,0,0.0,0.9477262496948242,-1,True,0,1,not_found,,,
+t0_learned,multi-layouts,natural,302,none,none,,0.0,loud_failure,0,0,0.0,0.9437878131866455,0,True,0,1,not_found,0,,
+full_act,multi-layouts,natural,302,none,none,,1.0,success,709,3,0.00031725,4.7143378257751465,1,True,3,0,not_found,"1,0,1",True,"The fields are correctly populated with ""Villarreal"" for the director, ""1998"" for the year, and ""western"" for the genre, which matches all criteria of the goal."
+naive,multi-orderings,natural,300,none,none,,1.0,success,0,0,0.0,2.0034000873565674,-1,True,0,0,,,,
+t0_learned,multi-orderings,natural,300,none,none,,1.0,success,0,0,0.0,2.0674970149993896,-1,True,0,0,,,,
+full_act,multi-orderings,natural,300,none,none,,1.0,success,150,1,8.375e-05,2.0676703453063965,-1,True,0,0,,,True,"The current page state matches all criteria (Year: 1976, Director: Chavez, Genre: horror), so submitting will satisfy the goal exactly."
+naive,multi-orderings,natural,301,none,none,,1.0,success,0,0,0.0,2.134580135345459,-1,True,0,0,,,,
+t0_learned,multi-orderings,natural,301,none,none,,1.0,success,0,0,0.0,2.1677427291870117,-1,True,0,0,,,,
+full_act,multi-orderings,natural,301,none,none,,1.0,success,152,1,8.675e-05,2.0319316387176514,-1,True,0,0,,,True,"The fields match the goal criteria (Genre: western, Year: 1978, Director: Herring) exactly, so submitting will perform the search as requested."
+naive,multi-orderings,natural,302,none,none,,1.0,success,0,0,0.0,2.068561553955078,-1,True,0,0,,,,
+t0_learned,multi-orderings,natural,302,none,none,,1.0,success,0,0,0.0,2.0156984329223633,-1,True,0,0,,,,
+full_act,multi-orderings,natural,302,none,none,,1.0,success,154,1,8.85e-05,1.994002103805542,-1,True,0,0,,,True,"The current page state matches all criteria (Year: 1998, Genre: western, Director: Villarreal), so submitting will execute the search for the specified parameters."

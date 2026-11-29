@@ -1,0 +1,105 @@
+{
+ "task": "choose-list",
+ "seed": 1000,
+ "goal": "Select Drona from the list and click Submit.",
+ "goal_regex": "Select\\ (?P<s1>.+?)\\ from\\ the\\ list\\ and\\ click\\ (?P<s0>.+?)\\.",
+ "steps": [
+  {
+   "action": "select",
+   "value": "Drona",
+   "value_slot": "s1",
+   "name_slot": null,
+   "snapshot": {
+    "tag": "select",
+    "id": "options",
+    "name_attr": "",
+    "classes": "",
+    "type": "",
+    "role": "combobox",
+    "acc_name": "",
+    "text": "Ann-Marie Rachelle Stevena Drona Jaynell Pamelina Allx",
+    "own_text": "",
+    "label": "",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/select[1]",
+    "x": 2,
+    "y": 57,
+    "w": 150,
+    "h": 19,
+    "neighbor_text": "Submit",
+    "attrs": {
+     "id": "options",
+     "value": "Ann-Marie"
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "css",
+     "css": "#options"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/select[1]"
+    }
+   ],
+   "intent": "Choose {s1} in the combobox",
+   "post": {
+    "kind": "selected_equals"
+   },
+   "thought": "I need to select 'Drona' from the dropdown list."
+  },
+  {
+   "action": "click",
+   "value": null,
+   "value_slot": null,
+   "name_slot": "s0",
+   "snapshot": {
+    "tag": "button",
+    "id": "",
+    "name_attr": "",
+    "classes": "secondary-action",
+    "type": "",
+    "role": "button",
+    "acc_name": "Submit",
+    "text": "Submit",
+    "own_text": "Submit",
+    "label": "",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/button[1]",
+    "x": 2,
+    "y": 81,
+    "w": 95,
+    "h": 31,
+    "neighbor_text": "Ann-Marie Rachelle Stevena Drona Jaynell Pamelina Allx",
+    "attrs": {
+     "class": "secondary-action",
+     "value": ""
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "button",
+     "name": "{s0}"
+    },
+    {
+     "by": "text",
+     "text": "{s0}"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/button[1]"
+    }
+   ],
+   "intent": "Click the button \"Submit\"",
+   "post": {
+    "kind": "none"
+   },
+   "thought": "Drona is selected. Now clicking the Submit button to complete the task."
+  }
+ ],
+ "explorer": "gemini-3.5-flash",
+ "explore_tokens": 958
+}

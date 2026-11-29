@@ -1,0 +1,62 @@
+{
+ "task": "click-tab",
+ "seed": 1000,
+ "goal": "Click on Tab #2.",
+ "goal_regex": "Click\\ on\\ (?P<s0>.+?)\\.",
+ "steps": [
+  {
+   "action": "click",
+   "value": null,
+   "value_slot": null,
+   "name_slot": "s0",
+   "snapshot": {
+    "tag": "a",
+    "id": "ui-id-2",
+    "name_attr": "",
+    "classes": "ui-tabs-anchor",
+    "type": "",
+    "role": "presentation",
+    "acc_name": "Tab #2",
+    "text": "Tab #2",
+    "own_text": "Tab #2",
+    "label": "",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/ul[1]/li[2]/a[1]",
+    "x": 51,
+    "y": 58,
+    "w": 40,
+    "h": 23,
+    "neighbor_text": "",
+    "attrs": {
+     "href": "#tabs-2",
+     "role": "presentation",
+     "tabindex": "-1",
+     "class": "ui-tabs-anchor",
+     "id": "ui-id-2"
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "text",
+     "text": "{s0}"
+    },
+    {
+     "by": "css",
+     "css": "#ui-id-2"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/ul[1]/li[2]/a[1]"
+    }
+   ],
+   "intent": "Click the presentation \"Tab #2\"",
+   "post": {
+    "kind": "none"
+   },
+   "thought": "I need to click on \"Tab #2\" link or tab. Element [21] is the link for Tab #2."
+  }
+ ],
+ "explorer": "gemini-3.5-flash",
+ "explore_tokens": 719
+}

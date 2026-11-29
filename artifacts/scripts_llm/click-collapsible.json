@@ -1,0 +1,127 @@
+{
+ "task": "click-collapsible",
+ "seed": 1000,
+ "goal": "Expand the section below and click submit.",
+ "goal_regex": "Expand\\ the\\ section\\ below\\ and\\ click\\ submit\\.",
+ "steps": [
+  {
+   "action": "click",
+   "value": null,
+   "value_slot": null,
+   "name_slot": null,
+   "snapshot": {
+    "tag": "h3",
+    "id": "ui-id-1",
+    "name_attr": "",
+    "classes": "ui-accordion-header ui-corner-top ui-accordion-header-collapsed ui-corner-all ui-state-default ui-accordion-icons",
+    "type": "",
+    "role": "tab",
+    "acc_name": "Submit",
+    "text": "Section #1",
+    "own_text": "Section #1",
+    "label": "Submit",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/h3[1]",
+    "x": 4,
+    "y": 54,
+    "w": 152,
+    "h": 17,
+    "neighbor_text": "Submit",
+    "attrs": {
+     "class": "ui-accordion-header ui-corner-top ui-accordion-header-collapsed ui-corner-all ui-state-default ui-accordion-icons",
+     "role": "tab",
+     "id": "ui-id-1",
+     "aria-controls": "ui-id-2",
+     "aria-selected": "false",
+     "aria-expanded": "false",
+     "tabindex": "0"
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "tab",
+     "name": "Submit"
+    },
+    {
+     "by": "label",
+     "label": "Submit"
+    },
+    {
+     "by": "text",
+     "text": "Section #1"
+    },
+    {
+     "by": "css",
+     "css": "#ui-id-1"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/h3[1]"
+    }
+   ],
+   "intent": "Click the tab \"Submit\"",
+   "post": {
+    "kind": "page_changed"
+   },
+   "thought": "I need to click 'Section #1' to expand the section."
+  },
+  {
+   "action": "click",
+   "value": null,
+   "value_slot": null,
+   "name_slot": null,
+   "snapshot": {
+    "tag": "p",
+    "id": "ui-id-3",
+    "name_attr": "",
+    "classes": "ui-accordion-header ui-corner-top ui-accordion-header-collapsed ui-corner-all ui-state-default ui-accordion-icons",
+    "type": "",
+    "role": "tab",
+    "acc_name": "Submit",
+    "text": "Submit",
+    "own_text": "",
+    "label": "",
+    "placeholder": "",
+    "xpath": "/html/body[1]/div[1]/div[2]/p[1]",
+    "x": 34,
+    "y": 148,
+    "w": 92,
+    "h": 42,
+    "neighbor_text": "Section #1 Tristique dolor venenatis ante porttitor habitant diam malesuada cons",
+    "attrs": {
+     "class": "ui-accordion-header ui-corner-top ui-accordion-header-collapsed ui-corner-all ui-state-default ui-accordion-icons",
+     "role": "tab",
+     "id": "ui-id-3",
+     "aria-selected": "false",
+     "aria-expanded": "false",
+     "tabindex": "-1"
+    },
+    "visible": true
+   },
+   "locators": [
+    {
+     "by": "role",
+     "role": "tab",
+     "name": "Submit"
+    },
+    {
+     "by": "css",
+     "css": "#ui-id-3"
+    },
+    {
+     "by": "xpath",
+     "xpath": "/html/body[1]/div[1]/div[2]/p[1]"
+    }
+   ],
+   "intent": "Click the tab \"Submit\"",
+   "post": {
+    "kind": "none"
+   },
+   "thought": "I need to expand the section below ('Submit' tab) and then click submit."
+  }
+ ],
+ "explorer": "gemini-3.5-flash",
+ "explore_tokens": 1168
+}

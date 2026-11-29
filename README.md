@@ -22,6 +22,28 @@ The study measures, under controlled UI drift on BrowserGym / MiniWoB++:
 * **RQ2 healing value:** success vs. LLM cost for each repair tier;
 * **RQ3 silent failures:** how often a replay finishes but does the wrong thing, and whether a verifier catches it.
 
+## Results
+
+263 drifted page instances per condition (12 synthetic drifts on 8 tasks + 3 naturally drifting tasks, 3 unseen seeds).
+Full table: [`results/summary.md`](results/summary.md); write-up: [`report/main.pdf`](report/main.pdf).
+
+| Policy | Success | Silent failures | LLM tokens / run | $ / 1k runs |
+|---|---|---|---|---|
+| Naive replay (first locator) | 63.1% | 4.6% | 0 | 0 |
+| Tier 0, learned matcher | 77.2% | 8.4% | 0 | 0 |
+| Tiers 0+1 | 79.8% | 8.4% | 49 | 0.02 |
+| Tier 2 only (no cheap tiers) | 90.5% | 4.6% | 480 | 1.83 |
+| **Tiers 0-2** | **89.4%** | 8.4% | **363** | **1.37** |
+| **Tiers 0-2 + acting verifier with field ids** | **91.3%** | **1.1%** | 808 | 2.54 |
+| LLM on every run (no script) | 89.0% | 0% | 1,528 | 5.68 |
+
+* The cascade matches an LLM agent that solves every run from scratch at **4.1x lower cost**, calling an LLM on only 14% of runs.
+* Tier 0 alone adds 14 points with no LLM; the learned matcher reaches 85.9% held-out top-1 accuracy vs. 70.2% for hand weights.
+* An acting verifier that sees field ids cuts silent failures from 8.4% to 1.1%.
+* Scripts recorded by the LLM itself replay just like oracle-recorded ones (62.4% / 76.8% / 92.0%).
+
+![success by drift](results/fig_fragility.png)
+
 ## How it works
 
 ```
@@ -55,8 +77,9 @@ LLM access (free tier works): get a key at [Google AI Studio](https://aistudio.g
 
 ```bash
 export GEMINI_API_KEY=...             # never commit this
-export RH_CHEAP_MODEL=gemini-2.5-flash-lite   # repair + verifier
-export RH_STRONG_MODEL=gemini-2.5-flash       # explorer
+export RH_CHEAP_MODEL=gemini-3.1-flash-lite   # repair + verifier (default)
+export RH_STRONG_MODEL=gemini-3.5-flash       # explorer (default)
+export RH_BUDGET_USD=5                        # optional hard cap on list-price spend per command
 ```
 
 Any OpenAI-compatible endpoint also works: `RH_BACKEND=openai OPENAI_BASE_URL=... OPENAI_API_KEY=...`.
@@ -69,9 +92,18 @@ python scripts/train_matcher.py --seeds 3                      # learned Tier 0 
 python -m replayheal record --explorer scripted --force        # compile oracle runs -> artifacts/scripts
 python -m replayheal replay --seeds 3 --conditions naive,t0_hand,t0_learned        # no LLM (~35 min)
 python -m replayheal record --explorer llm --out-dir artifacts/scripts_llm         # LLM explores each task once
-python -m replayheal replay --seeds 3 --conditions t01,full,llm_every_run          # uses LLM
-python -m replayheal analyze                                   # tables + figures in results/
+python -m replayheal replay --seeds 3 --conditions t01 --out results/runs.csv     # uses LLM from here on
+python -m replayheal replay --seeds 3 --conditions full,full_act --out results/runs_full.csv
+python -m replayheal replay --seeds 3 --conditions full_act_dom --out results/runs_dom.csv
+python -m replayheal replay --seeds 3 --conditions t012 --out results/runs_t012.csv
+python -m replayheal replay --seeds 3 --conditions t2_only,t01_strong --out results/runs_abl.csv
+python -m replayheal replay --seeds 3 --conditions llm_every_run --llm-every-run-seeds 3 --out results/runs_every.csv
+python -m replayheal replay --seeds 3 --conditions naive,t0_learned,full_act \
+    --scripts-dir artifacts/scripts_llm --out results/runs_llmscripts.csv          # the LLM's own scripts
+python -m replayheal analyze                                   # merges the runs_*.csv files
 ```
+
+Conditions are documented at the top of `replayheal/runner.py`.
 
 All replay conditions use the same compiled scripts (`artifacts/scripts`), so they differ only in
 how they repair; `artifacts/scripts_llm` measures how well and how cheaply the LLM explorer records.
