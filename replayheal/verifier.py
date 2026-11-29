@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-STATE_JS = r"""() => {
+STATE_JS = r"""(showDom) => {
   const area = document.querySelector('#area') || document.body;
   const lines = [];
   const labelOf = (el) => {
@@ -25,9 +25,10 @@ STATE_JS = r"""() => {
   for (const el of area.querySelectorAll('input, select, textarea')) {
     const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
     const t = (el.type || '').toLowerCase();
-    if (t === 'checkbox' || t === 'radio') lines.push(`${t} "${labelOf(el)}": ${el.checked ? 'checked' : 'unchecked'}`);
-    else if (el.tagName === 'SELECT') lines.push(`dropdown "${labelOf(el)}": ${el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''}`);
-    else if (!['submit', 'button'].includes(t)) lines.push(`field "${labelOf(el)}" = "${el.value}"`);
+    const dom = showDom ? ` [id=${el.id || '-'} name=${el.getAttribute('name') || '-'}]` : '';
+    if (t === 'checkbox' || t === 'radio') lines.push(`${t} "${labelOf(el)}"${dom}: ${el.checked ? 'checked' : 'unchecked'}`);
+    else if (el.tagName === 'SELECT') lines.push(`dropdown "${labelOf(el)}"${dom}: ${el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : ''}`);
+    else if (!['submit', 'button'].includes(t)) lines.push(`field "${labelOf(el)}"${dom} = "${el.value}"`);
   }
   for (const d of document.querySelectorAll('[role=dialog], #popup, #rh-modal, #rh-banner')) {
     const r = d.getBoundingClientRect();
@@ -38,19 +39,21 @@ STATE_JS = r"""() => {
 
 
 class Verifier:
-    def __init__(self, llm):
+    def __init__(self, llm, show_dom: bool = False):
         self.llm = llm
+        # also show each field's id/name, so a visible label that no longer matches the field can be caught
+        self.show_dom = show_dom
 
     def check(self, ep, intent: str) -> dict:
         try:
-            state = ep.page.evaluate(STATE_JS)
+            state = ep.page.evaluate(STATE_JS, self.show_dom)
         except Exception:  # noqa: BLE001
             state = "(unavailable)"
         prompt = (
             f"GOAL: {ep.goal}\n\nCURRENT PAGE STATE:\n{state}\n\n"
             f"NEXT ACTION (final, it submits the task): {intent}\n\n"
             "If this final action is taken now, will the goal be satisfied exactly? "
-            "Check every value against the goal.\nReply with one line of reasoning, then VERDICT: yes or VERDICT: no"
+            "Check every value against the goal" + (", and check that each field's id/name agrees with its visible label" if self.show_dom else "") + ".\nReply with one line of reasoning, then VERDICT: yes or VERDICT: no"
         )
         text, u = self.llm.complete(prompt)
         m = re.findall(r"VERDICT:\s*(yes|no)", text, re.I)

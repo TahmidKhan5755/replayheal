@@ -58,7 +58,7 @@ def cmd_replay(a):
 def cmd_analyze(a):
     from .analysis import analyze
 
-    analyze(ROOT / a.runs, ROOT / "results")
+    analyze([ROOT / r for r in a.runs.split(",")], ROOT / "results")
 
 
 def main(argv=None):
@@ -81,7 +81,8 @@ def main(argv=None):
     q.add_argument("--scripts-dir", default="artifacts/scripts", help="compiled scripts to replay")
     q.set_defaults(fn=cmd_replay)
     z = sub.add_parser("analyze", help="tables and figures from runs.csv")
-    z.add_argument("--runs", default="results/runs.csv")
+    z.add_argument("--runs", default="results/runs.csv,results/runs_full.csv,results/runs_every.csv,results/runs_abl.csv,results/runs_dom.csv",
+                   help="comma-separated runs CSVs to merge")
     z.set_defaults(fn=cmd_analyze)
     a = p.parse_args(argv)
     a.fn(a)
