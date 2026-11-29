@@ -67,7 +67,7 @@ def main():
     (ROOT / "results/repeat_eval.json").write_text(json.dumps(rows, indent=1))
     print("\n".join(md))
 
-    fig, ax = plt.subplots(figsize=(3.6, 2.5), facecolor=SURFACE)
+    fig, ax = plt.subplots(figsize=(3.6, 2.6), facecolor=SURFACE)
     for p in pols:
         g = df[df.policy == p].groupby("run").tokens.mean()
         ax.plot(g.index + 1, g.values, "-o", ms=4, lw=2, color=COLOR[p], label=LABEL[p],
@@ -79,7 +79,7 @@ def main():
     ax.grid(True, color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     _style(ax)
-    ax.legend(fontsize=6.5, frameon=False, loc="upper right")
+    ax.legend(fontsize=6.5, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.62))
     fig.tight_layout()
     fig.savefig(ROOT / "results/fig_repeat.png", dpi=250, facecolor=SURFACE)
 

@@ -1,0 +1,35 @@
+[
+ {
+  "policy": "Static script (forgets repairs)",
+  "runs": 85,
+  "success %": 87.1,
+  "95% CI": "78.3-92.6",
+  "silent %": 4.7,
+  "tokens, 1st visit": 1750.0,
+  "tokens, later visits": 1640.0,
+  "later visits calling an LLM %": 72.1,
+  "$ per 1k runs": 6.194
+ },
+ {
+  "policy": "Patch repaired locators",
+  "runs": 85,
+  "success %": 88.2,
+  "95% CI": "79.7-93.5",
+  "silent %": 4.7,
+  "tokens, 1st visit": 1750.0,
+  "tokens, later visits": 1534.0,
+  "later visits calling an LLM %": 67.6,
+  "$ per 1k runs": 5.939
+ },
+ {
+  "policy": "Patch + recompile from Tier 2",
+  "runs": 85,
+  "success %": 91.8,
+  "95% CI": "84.0-96.0",
+  "silent %": 4.7,
+  "tokens, 1st visit": 1750.0,
+  "tokens, later visits": 329.0,
+  "later visits calling an LLM %": 27.9,
+  "$ per 1k runs": 2.208
+ }
+]

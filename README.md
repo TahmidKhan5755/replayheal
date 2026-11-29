@@ -41,6 +41,8 @@ Full table: [`results/summary.md`](results/summary.md); write-up: [`report/main.
 * Tier 0 alone adds 14 points with no LLM; the learned matcher reaches 85.9% held-out top-1 accuracy vs. 70.2% for hand weights.
 * An acting verifier that sees field ids cuts silent failures from 8.4% to 1.1%.
 * Scripts recorded by the LLM itself replay just like oracle-recorded ones (62.4% / 76.8% / 92.0%).
+* **When to verify (RQ4):** a free check of what changed since recording ("did a step need repair, or does an acted element's id/name differ?") verifies 28% of runs and keeps ~70% of the verifier's protection at ~55% of its cost; a gate learned from 22 silent failures does not generalize to held-out tasks or drift types. See `results/gate_summary.md`.
+* **What to remember (RQ5):** recompiling the explorer's Tier-2 fix into the script cuts LLM tokens on later visits to the same changed site by 80% (1,640 -> 329); patching locators alone barely helps. See `results/repeat_summary.md`.
 
 ![success by drift](results/fig_fragility.png)
 
@@ -101,6 +103,10 @@ python -m replayheal replay --seeds 3 --conditions llm_every_run --llm-every-run
 python -m replayheal replay --seeds 3 --conditions naive,t0_learned,full_act \
     --scripts-dir artifacts/scripts_llm --out results/runs_llmscripts.csv          # the LLM's own scripts
 python -m replayheal analyze                                   # merges the runs_*.csv files
+python -m replayheal replay --seeds 3 --conditions t012_probe --out results/runs_probe.csv
+python scripts/gate_analysis.py                                # RQ4: when to verify
+python -m replayheal.repeat --runs 5                           # RQ5: repeat visits after a repair
+python scripts/repeat_analysis.py
 ```
 
 Conditions are documented at the top of `replayheal/runner.py`.
