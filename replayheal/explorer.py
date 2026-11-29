@@ -44,6 +44,8 @@ def parse_reply(text: str) -> tuple[str, str]:
         thought = m.group(1).strip()
     acts = re.findall(r"Action:\s*(.+)", text)
     action = acts[-1].strip().strip("`") if acts else "noop()"
+    # models sometimes drop the quotes around the element id: click(12) -> click('12')
+    action = re.sub(r"^(click|fill|select_option)\(\s*(\d+)\s*([,)])", r"\1('\2'\3", action)
     return thought, action
 
 

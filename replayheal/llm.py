@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 
 # USD per 1M tokens (input, output). List prices; used for reporting only.
 PRICES = {
+    "gemini-3.1-flash-lite": (0.25, 1.50),
+    "gemini-3.5-flash": (1.50, 9.00),
     "gemini-2.5-flash-lite": (0.10, 0.40),
     "gemini-2.5-flash": (0.30, 2.50),
     "default": (0.50, 2.00),
@@ -55,7 +57,7 @@ class LLM:
     model: str
     backend: str = "gemini"
     temperature: float = 0.0
-    max_output_tokens: int = 512
+    max_output_tokens: int = 2048
     usage: Usage = field(default_factory=Usage)
     use_cache: bool = True
 
@@ -109,9 +111,11 @@ class LLM:
             from google.genai import types
 
             client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+            # Gemini 3.5 models think by default; "low" keeps cost down for these short decisions.
+            thinking = types.ThinkingConfig(thinking_level="low") if self.model.startswith("gemini-3.5") else None
             cfg = types.GenerateContentConfig(
                 temperature=self.temperature, max_output_tokens=self.max_output_tokens,
-                system_instruction=system or None,
+                system_instruction=system or None, thinking_config=thinking,
             )
             r = client.models.generate_content(model=self.model, contents=prompt, config=cfg)
             m = r.usage_metadata
@@ -133,7 +137,7 @@ class LLM:
 def make_llm(kind: str = "cheap") -> LLM:
     backend = os.environ.get("RH_BACKEND", "gemini")
     if kind == "cheap":
-        model = os.environ.get("RH_CHEAP_MODEL", "gemini-2.5-flash-lite")
+        model = os.environ.get("RH_CHEAP_MODEL", "gemini-3.1-flash-lite")
     else:
-        model = os.environ.get("RH_STRONG_MODEL", "gemini-2.5-flash")
+        model = os.environ.get("RH_STRONG_MODEL", "gemini-3.5-flash")
     return LLM(model=model, backend=backend)
