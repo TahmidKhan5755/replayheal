@@ -67,7 +67,7 @@ def repair_prompt(script, i: int, slots, ranked) -> str:
 
 class Healer:
     def __init__(self, tiers=(0, 1, 2), matcher=None, threshold: float = 0.55, repair_llm=None,
-                 explore_llm=None, top_k: int = 8, explore_steps: int = 6):
+                 explore_llm=None, top_k: int = 8, explore_steps: int = 6, record_takeover: bool = False):
         self.tiers = tuple(tiers)
         self.matcher = matcher or HandWeightMatcher()
         self.threshold = threshold
@@ -76,9 +76,15 @@ class Healer:
         self.top_k = top_k
         self.explore_steps = explore_steps
         self.patched = None
+        self.last_handle = None  # element the last successful Tier-0/1 repair acted on
+        # if set, Tier-2 takeovers are recorded so the script can be recompiled from them
+        self.record_takeover = record_takeover
+        self.takeover_log = None  # (step index, recorded actions) of the last takeover
 
     def start(self, script):
         self.patched = copy.deepcopy(script)
+        self.last_handle = None
+        self.takeover_log = None
 
     def _patch(self, ep, i, handle):
         if self.patched is None:
@@ -110,6 +116,7 @@ class Healer:
                 ok, why = try_step(ep.page, h, step, value)
                 if ok:
                     self._patch(ep, i, h)
+                    self.last_handle = h
                     out.ok, out.detail = True, f"t0 score={score:.2f}"
                     return out
                 out.detail = f"t0 {why}"
@@ -132,6 +139,7 @@ class Healer:
                 ok, why = try_step(ep.page, h, step, value)
                 if ok:
                     self._patch(ep, i, h)
+                    self.last_handle = h
                     out.ok, out.detail = True, f"t1 pick={pick}"
                     return out
                 out.detail = f"t1 {why}"
@@ -155,6 +163,13 @@ class Healer:
                 f"e.g. close a popup first): {todo}.")
         if reason:
             note += f" A checker flagged a problem before submitting: {reason} Fix the form before submitting."
-        r = explore(ep, self.explore_llm, max_steps=self.explore_steps, note=note)
+        rec = None
+        if self.record_takeover:
+            from .script import Recorder
+
+            rec = Recorder(ep)
+        r = explore(ep, self.explore_llm, recorder=rec, max_steps=self.explore_steps, note=note)
+        if rec is not None:
+            self.takeover_log = (i, rec.actions)
         return HealOutcome(ok=r.success, tier=2, tokens=r.usage.tokens, llm_calls=r.usage.calls,
                            dollars=r.usage.dollars, takeover=True, detail=f"t2 steps={r.steps} reward={r.reward}")

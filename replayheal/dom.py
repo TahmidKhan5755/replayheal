@@ -107,8 +107,8 @@ SNAPSHOT_ELEMENT = _SNAPSHOT_FN + r"""
 
 # Candidate elements Tier 0 may consider on a (possibly drifted) page.
 CANDIDATES = _SNAPSHOT_FN + r"""
-() => {
-  const area = document.querySelector('#wrap') || document.body;
+(scope) => {
+  const area = (scope === 'body' ? null : document.querySelector('#wrap')) || document.body;
   const out = [];
   const all = area.querySelectorAll('*');
   let idx = 0;
@@ -134,8 +134,8 @@ CANDIDATES = _SNAPSHOT_FN + r"""
 
 # Resolve a candidate (by its document-order index from CANDIDATES) to an element.
 ELEMENT_BY_INDEX = r"""
-(idx) => {
-  const area = document.querySelector('#wrap') || document.body;
+([idx, scope]) => {
+  const area = (scope === 'body' ? null : document.querySelector('#wrap')) || document.body;
   const all = area.querySelectorAll('*');
   return all[idx - 1] || null;
 }
@@ -146,10 +146,14 @@ def snapshot_by_bid(page, bid: str) -> dict | None:
     return page.evaluate(SNAPSHOT_BY_BID, bid)
 
 
-def candidates(page) -> list[dict]:
-    return page.evaluate(CANDIDATES)
+def candidates(page, scope: str = "wrap") -> list[dict]:
+    """Visible candidate elements inside the task area ("wrap") or the whole page ("body")."""
+    out = page.evaluate(CANDIDATES, scope)
+    for c in out:
+        c["__scope"] = scope
+    return out
 
 
-def element_by_index(page, idx: int):
-    h = page.evaluate_handle(ELEMENT_BY_INDEX, idx)
+def element_by_index(page, idx: int, scope: str = "wrap"):
+    h = page.evaluate_handle(ELEMENT_BY_INDEX, [idx, scope])
     return h.as_element()

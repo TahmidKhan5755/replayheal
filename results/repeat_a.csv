@@ -1,0 +1,2 @@
+policy,task,drift,run,seed,outcome,reward,tokens,llm_calls,dollars,max_tier,n_healed,script_steps,seconds
+static,choose-list,overlay-severe,0,8000,success,1.0,1246,3,0.0031139999999999996,2,1,2,7.86

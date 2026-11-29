@@ -1,0 +1,4 @@
+policy,task,drift,run,seed,outcome,reward,tokens,llm_calls,dollars,max_tier,n_healed,script_steps,seconds
+patch_rerecord,choose-list,overlay-severe,0,8000,success,1.0,1246,3,0.0031139999999999996,2,1,2,7.98
+patch_rerecord,choose-list,overlay-severe,1,8001,success,1.0,0,0,0.0,-1,0,3,1.93
+patch_rerecord,choose-list,overlay-severe,2,8002,success,1.0,0,0,0.0,-1,0,3,1.88

@@ -7,6 +7,7 @@ Outcomes (per run):
 """
 from __future__ import annotations
 
+import json
 import re
 import time
 from dataclasses import asdict, dataclass, field
@@ -36,18 +37,22 @@ def resolve_locator(page, loc: dict, slots: dict[str, str], cands: list[dict] | 
         return [h for h in page.query_selector_all(loc["css"]) if h.is_visible()]
     if by == "xpath":
         return [h for h in page.query_selector_all("xpath=" + loc["xpath"]) if h.is_visible()]
-    cands = cands if cands is not None else dom.candidates(page)
-    if by == "role":
-        name = fill_slots(loc["name"], slots)
-        hits = [c for c in cands if c["role"] == loc["role"] and c["acc_name"] == name]
-    elif by == "label":
-        hits = [c for c in cands if c["label"] == loc["label"] and c["tag"] in ("input", "select", "textarea")]
-    elif by == "text":
-        text = fill_slots(loc["text"], slots)
-        hits = [c for c in cands if c["own_text"] == text]
-    else:
-        hits = []
-    return [dom.element_by_index(page, c["__index"]) for c in hits]
+    def match(cs):
+        if by == "role":
+            name = fill_slots(loc["name"], slots)
+            return [c for c in cs if c["role"] == loc["role"] and c["acc_name"] == name]
+        if by == "label":
+            return [c for c in cs if c["label"] == loc["label"] and c["tag"] in ("input", "select", "textarea")]
+        if by == "text":
+            text = fill_slots(loc["text"], slots)
+            return [c for c in cs if c["own_text"] == text]
+        return []
+
+    hits = match(cands if cands is not None else dom.candidates(page))
+    if not hits and cands is None:
+        # not in the task area: look at the whole page (e.g. a dialog attached to <body>)
+        hits = match(dom.candidates(page, "body"))
+    return [dom.element_by_index(page, c["__index"], c.get("__scope", "wrap")) for c in hits]
 
 
 def primary_handle(page, step: Step, slots):
@@ -120,6 +125,7 @@ class ReplayResult:
     max_tier: int = -1
     goal_parsed: bool = True
     verifier: dict | None = None
+    features: dict | None = None
 
     def as_row(self) -> dict:
         d = asdict(self)
@@ -128,6 +134,7 @@ class ReplayResult:
         d["n_failed"] = sum(s.status == "failed" for s in self.steps)
         d["first_fail_reason"] = next((s.reason for s in self.steps if s.status != "ok"), "")
         d["heal_tiers"] = ",".join(str(s.tier) for s in self.steps if s.status in ("healed", "failed") and s.tier is not None)
+        d["features"] = json.dumps(d.pop("features")) if self.features is not None else ""
         v = d.pop("verifier") or {}
         d["verifier_approve"] = v.get("approve")
         d["verifier_reason"] = v.get("reason", "")
@@ -135,11 +142,13 @@ class ReplayResult:
 
 
 class Replayer:
-    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False):
+    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False, probe=None):
         self.healer = healer
         self.verifier = verifier
         # if True, a "no" verdict before the final step hands control to Tier 2 instead of committing
         self.act_on_verifier = act_on_verifier
+        # optional no-LLM consistency probe, run before the final step (see probe.py)
+        self.probe = probe
 
     def run(self, script: Script, ep) -> ReplayResult:
         t0 = time.time()
@@ -152,11 +161,18 @@ class Replayer:
         if self.healer is not None and hasattr(self.healer, "start"):
             self.healer.start(script)
         last = len(script.steps) - 1
+        acted = {}  # step index -> element handle the step acted on (None after a Tier-2 takeover)
         for i, step in enumerate(script.steps):
             if ep.reward is not None:  # the episode already ended early
                 res.steps.append(StepLog(i, "skipped", "episode_ended"))
                 continue
             value = step_value(step, slots)
+            if self.probe is not None and i == last and res.features is None:
+                try:
+                    res.features = self.probe(ep, script, slots, acted, last,
+                                              sum(s.status == "healed" for s in res.steps), res.max_tier)
+                except Exception:  # noqa: BLE001
+                    res.features = None
             if self.verifier is not None and i == last and res.verifier is None:
                 res.verifier = self.verifier.check(ep, fill_slots(step.intent, slots))
                 res.tokens += res.verifier["tokens"]
@@ -174,8 +190,10 @@ class Replayer:
                                              t2.tokens, time.time() - th))
                     aborted = not t2.ok
                     break
-            ok, reason = try_step(ep.page, primary_handle(ep.page, step, slots), step, value)
+            handle = primary_handle(ep.page, step, slots)
+            ok, reason = try_step(ep.page, handle, step, value)
             if ok:
+                acted[i] = handle
                 res.steps.append(StepLog(i, "ok"))
                 continue
             if self.healer is None:
@@ -190,6 +208,7 @@ class Replayer:
             res.max_tier = max(res.max_tier, heal.tier if heal.tier is not None else -1)
             res.steps.append(StepLog(i, "healed" if heal.ok else "failed", reason, heal.tier, heal.tokens,
                                      time.time() - th))
+            acted[i] = getattr(self.healer, "last_handle", None) if not heal.takeover else None
             if not heal.ok:
                 aborted = True
                 break
