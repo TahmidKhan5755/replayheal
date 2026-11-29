@@ -135,9 +135,11 @@ class ReplayResult:
 
 
 class Replayer:
-    def __init__(self, healer=None, verifier=None):
+    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False):
         self.healer = healer
         self.verifier = verifier
+        # if True, a "no" verdict before the final step hands control to Tier 2 instead of committing
+        self.act_on_verifier = act_on_verifier
 
     def run(self, script: Script, ep) -> ReplayResult:
         t0 = time.time()
@@ -160,6 +162,18 @@ class Replayer:
                 res.tokens += res.verifier["tokens"]
                 res.llm_calls += res.verifier["llm_calls"]
                 res.dollars += res.verifier["dollars"]
+                if (self.act_on_verifier and not res.verifier["approve"] and self.healer is not None
+                        and getattr(self.healer, "explore_llm", None) is not None):
+                    th = time.time()
+                    t2 = self.healer.takeover(script, i, ep, slots, res.verifier.get("reason", ""))
+                    res.tokens += t2.tokens
+                    res.llm_calls += t2.llm_calls
+                    res.dollars += t2.dollars
+                    res.max_tier = max(res.max_tier, 2)
+                    res.steps.append(StepLog(i, "healed" if t2.ok else "failed", "verifier_rejected", 2,
+                                             t2.tokens, time.time() - th))
+                    aborted = not t2.ok
+                    break
             ok, reason = try_step(ep.page, primary_handle(ep.page, step, slots), step, value)
             if ok:
                 res.steps.append(StepLog(i, "ok"))

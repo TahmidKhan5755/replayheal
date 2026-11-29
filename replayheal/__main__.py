@@ -45,7 +45,7 @@ def cmd_replay(a):
     from .runner import load_matchers, run_grid
 
     conds = a.conditions.split(",")
-    needs_llm = any(c in ("t01", "full", "llm_every_run") for c in conds)
+    needs_llm = any(c not in ("naive", "t0_hand", "t0_learned") for c in conds)
     cheap = make_llm("cheap") if needs_llm else None
     strong = make_llm("strong") if needs_llm else None
     models = load_matchers(ROOT / "models" / "matcher_loto.pkl")

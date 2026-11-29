@@ -29,10 +29,11 @@ SERIES = ["#2a78d6", "#e8743b", "#1a9e77", "#8f5cc2", "#c9a227", "#d6457a"]
 BLUE_RAMP = ["#f1f6fd", "#cfe0f7", "#9fc2ef", "#6aa0e4", "#2a78d6", "#1d5aa6", "#123d72"]
 OUTCOME_COLORS = {"success": "#1a9e77", "silent_failure": "#d6457a", "loud_failure": "#9ca3af"}
 
-COND_ORDER = ["naive", "t0_hand", "t0_learned", "t01", "full", "llm_every_run"]
+COND_ORDER = ["naive", "t0_hand", "t0_learned", "t01", "t01_strong", "t2_only", "full", "full_act", "llm_every_run"]
 COND_LABEL = {
     "naive": "Naive replay", "t0_hand": "T0 hand weights", "t0_learned": "T0 learned",
-    "t01": "T0 + T1 (1 LLM call)", "full": "T0-T2 + verifier", "llm_every_run": "LLM every run",
+    "t01": "T0 + T1 (lite)", "t01_strong": "T0 + T1 (strong)", "t2_only": "T2 only (no cheap tiers)",
+    "full": "T0-T2 + verifier", "full_act": "T0-T2 + acting verifier", "llm_every_run": "LLM every run",
 }
 
 
@@ -158,7 +159,7 @@ def fig_frontier(df, out):
 
 def fig_outcomes(df, out):
     conds = _conds(df)
-    best = next((c for c in ("full", "t01", "t0_learned", "t0_hand", "naive") if c in conds), conds[-1])
+    best = next((c for c in ("full_act", "full", "t01", "t0_learned", "t0_hand", "naive") if c in conds), conds[-1])
     d, order = _drift_rows(df[df.condition == best])
     order = [r for r in order if r in set(d.row)]
     fig, ax = plt.subplots(figsize=(5.6, 0.28 * len(order) + 1.2), facecolor=SURFACE)

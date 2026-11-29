@@ -29,6 +29,15 @@ PRICES = {
     "default": (0.50, 2.00),
 }
 
+# Hard spending cap across all LLM objects in this process (list-price dollars, uncached calls only).
+BUDGET_USD = float(os.environ.get("RH_BUDGET_USD", "inf"))
+_SPENT = {"usd": 0.0}
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
 CACHE_DIR = pathlib.Path(os.environ.get("RH_CACHE_DIR", pathlib.Path(__file__).resolve().parents[1] / ".llm_cache"))
 
 
@@ -70,7 +79,10 @@ class LLM:
             u = Usage(calls=1, cached_calls=1, input_tokens=d["in"], output_tokens=d["out"], dollars=self._price(d["in"], d["out"]))
             self.usage.add(u)
             return d["text"], u
+        if _SPENT["usd"] >= BUDGET_USD:
+            raise BudgetExceeded(f"spent ${_SPENT['usd']:.2f} of RH_BUDGET_USD=${BUDGET_USD:.2f}")
         text, tin, tout = self._call_with_retries(prompt, system)
+        _SPENT["usd"] += self._price(tin, tout)
         if self.use_cache:
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"text": text, "in": tin, "out": tout, "model": self.model}))

@@ -140,16 +140,21 @@ class Healer:
 
         # ---------------- Tier 2
         if 2 in self.tiers and self.explore_llm is not None and ep.reward is None:
-            out.tier = 2
-            done = "; ".join(fill_slots(s.intent, slots) for s in script.steps[:i]) or "nothing yet"
-            todo = "; ".join(fill_slots(s.intent, slots) for s in script.steps[i:])
-            note = (f"Already done: {done}. Remaining plan (the page may have changed, "
-                    f"e.g. close a popup first): {todo}.")
-            r = explore(ep, self.explore_llm, max_steps=self.explore_steps, note=note)
-            out.tokens += r.usage.tokens
-            out.llm_calls += r.usage.calls
-            out.dollars += r.usage.dollars
-            out.takeover = True
-            out.ok = r.success
-            out.detail = f"t2 steps={r.steps} reward={r.reward}"
+            t2 = self.takeover(script, i, ep, slots)
+            out.tier, out.takeover, out.ok, out.detail = 2, True, t2.ok, t2.detail
+            out.tokens += t2.tokens
+            out.llm_calls += t2.llm_calls
+            out.dollars += t2.dollars
         return out
+
+    def takeover(self, script, i: int, ep, slots, reason: str = "") -> HealOutcome:
+        """Tier 2: the LLM explorer finishes the task from step ``i`` on."""
+        done = "; ".join(fill_slots(s.intent, slots) for s in script.steps[:i]) or "nothing yet"
+        todo = "; ".join(fill_slots(s.intent, slots) for s in script.steps[i:])
+        note = (f"Already done: {done}. Remaining plan (the page may have changed, "
+                f"e.g. close a popup first): {todo}.")
+        if reason:
+            note += f" A checker flagged a problem before submitting: {reason} Fix the form before submitting."
+        r = explore(ep, self.explore_llm, max_steps=self.explore_steps, note=note)
+        return HealOutcome(ok=r.success, tier=2, tokens=r.usage.tokens, llm_calls=r.usage.calls,
+                           dollars=r.usage.dollars, takeover=True, detail=f"t2 steps={r.steps} reward={r.reward}")

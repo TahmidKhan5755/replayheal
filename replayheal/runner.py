@@ -5,7 +5,10 @@ Conditions
   t0_hand        + Tier 0 with Similo-style hand weights
   t0_learned     + Tier 0 with the learned (leave-one-task-out) matcher
   t01            + Tier 1 (one cheap LLM call) after learned Tier 0
-  full           + Tier 2 (explorer takeover) and the pre-commit verifier
+  full           + Tier 2 (explorer takeover) and the pre-commit verifier (verdict logged only)
+  full_act       full, but a "no" verdict hands the final step to Tier 2 instead of committing
+  t01_strong     Tier 0 + Tier 1 with the strong model (does a better repair model help?)
+  t2_only        no cheap tiers: any broken step goes straight to the explorer (cascade ablation)
   llm_every_run  no script: the LLM explorer solves every instance from scratch
 """
 from __future__ import annotations
@@ -106,11 +109,16 @@ def make_condition(cond: str, task: str, models: dict, cheap=None, strong_explor
         return Replayer(Healer(tiers=(0,), matcher=learned(), threshold=0.5))
     if cond == "t01":
         return Replayer(Healer(tiers=(0, 1), matcher=learned(), threshold=0.5, repair_llm=cheap))
-    if cond == "full":
+    if cond == "t01_strong":
+        return Replayer(Healer(tiers=(0, 1), matcher=learned(), threshold=0.5, repair_llm=strong_explore))
+    if cond == "t2_only":
+        return Replayer(Healer(tiers=(2,), explore_llm=strong_explore))
+    if cond in ("full", "full_act"):
         from .verifier import Verifier
 
         return Replayer(Healer(tiers=(0, 1, 2), matcher=learned(), threshold=0.5, repair_llm=cheap,
-                               explore_llm=strong_explore), verifier=Verifier(cheap))
+                               explore_llm=strong_explore), verifier=Verifier(cheap),
+                        act_on_verifier=(cond == "full_act"))
     raise ValueError(cond)
 
 
