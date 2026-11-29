@@ -95,6 +95,10 @@ def try_step(page, handle, step: Step, value) -> tuple[bool, str]:
         perform(handle, step, value)
     except Exception as e:  # noqa: BLE001
         return False, f"action_error:{type(e).__name__}"
+    try:
+        page.wait_for_load_state("domcontentloaded", timeout=5000)  # a click may navigate (multi-page sites)
+    except Exception:  # noqa: BLE001
+        pass
     if not check_post(page, handle, step, value, before):
         return False, "postcondition_failed"
     return True, "ok"
@@ -141,14 +145,25 @@ class ReplayResult:
         return d
 
 
+def _capture(ep, pages: dict, limit: int = 4000):
+    try:
+        text = ep.page.inner_text("body")[:limit]
+        pages.setdefault((ep.page.url, hash(text)), f"URL: {ep.page.url}\n{text}")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 class Replayer:
-    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False, probe=None):
+    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False, probe=None, reader=None):
         self.healer = healer
         self.verifier = verifier
         # if True, a "no" verdict before the final step hands control to Tier 2 instead of committing
         self.act_on_verifier = act_on_verifier
         # optional no-LLM consistency probe, run before the final step (see probe.py)
         self.probe = probe
+        # question-answering tasks: reader(goal, page_texts) -> (answer, usage) for the final "answer" step;
+        # without a reader the recorded answer is replayed verbatim (an answer cache)
+        self.reader = reader
 
     def run(self, script: Script, ep) -> ReplayResult:
         t0 = time.time()
@@ -162,11 +177,35 @@ class Replayer:
             self.healer.start(script)
         last = len(script.steps) - 1
         acted = {}  # step index -> element handle the step acted on (None after a Tier-2 takeover)
+        pages = {}  # (url, text) of pages seen, for the reader
+        qa = getattr(ep, "qa", False)
         for i, step in enumerate(script.steps):
             if ep.reward is not None:  # the episode already ended early
                 res.steps.append(StepLog(i, "skipped", "episode_ended"))
                 continue
+            if qa:
+                _capture(ep, pages)
             value = step_value(step, slots)
+            if step.action == "go_back":
+                try:
+                    ep.page.go_back(wait_until="domcontentloaded", timeout=5000)
+                    res.steps.append(StepLog(i, "ok"))
+                    continue
+                except Exception as e:  # noqa: BLE001
+                    res.steps.append(StepLog(i, "failed", f"action_error:{type(e).__name__}"))
+                    aborted = True
+                    break
+            if step.action == "answer":
+                if self.reader is not None:
+                    text, u = self.reader(ep.goal, list(pages.values()))
+                    res.tokens += u.tokens
+                    res.llm_calls += u.calls
+                    res.dollars += u.dollars
+                else:
+                    text = step.value or ""
+                ep.send_answer(text)
+                res.steps.append(StepLog(i, "ok"))
+                continue
             if self.probe is not None and i == last and res.features is None:
                 try:
                     res.features = self.probe(ep, script, slots, acted, last,

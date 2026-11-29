@@ -25,15 +25,33 @@ Thought: <one or two sentences>
 Action: <one action>"""
 
 
-def build_prompt(goal: str, axtree: str, history: list[dict], note: str = "") -> str:
+QA_ACTIONS_HELP = """Available actions (use the element ids from the tree):
+  click('12')                     click an element (links, buttons, tabs)
+  fill('14', 'some text')         type text into an input (replaces its content)
+  select_option('13', 'Option')   choose an option in a dropdown
+  go_back()                       return to the previous page
+  send_msg_to_user('answer')      give your final answer (ends the task; be concise and include units)
+Reply in exactly this format:
+Thought: <one or two sentences>
+Action: <one action>"""
+
+QA_SYSTEM = (
+    "You are a web agent answering a question by browsing an online shop. You see the page as an "
+    "accessibility tree; each element has a numeric id in [brackets]. Act one step at a time; to search, "
+    "fill the search box and then click the search button."
+)
+
+
+def build_prompt(goal: str, axtree: str, history: list[dict], note: str = "", qa: bool = False,
+                 limit: int = 6000) -> str:
     hist = ""
     for h in history[-8:]:
         hist += f"- {h['action']}" + (f"  (error: {h['error'][:120]})" if h.get("error") else "") + "\n"
     return (
         f"GOAL: {goal}\n"
         + (f"NOTE: {note}\n" if note else "")
-        + f"\nPAGE:\n{axtree[:6000]}\n\n"
-        + f"PREVIOUS ACTIONS:\n{hist or '(none)'}\n\n{ACTIONS_HELP}"
+        + f"\nPAGE:\n{axtree[:limit]}\n\n"
+        + f"PREVIOUS ACTIONS:\n{hist or '(none)'}\n\n{QA_ACTIONS_HELP if qa else ACTIONS_HELP}"
     )
 
 
@@ -67,8 +85,10 @@ def explore(ep, llm: LLM, recorder=None, max_steps: int = 8, note: str = "") -> 
     for steps in range(1, max_steps + 1):
         if ep.reward is not None:
             break
-        prompt = build_prompt(ep.goal, ep.axtree_text(), history, note)
-        text, u = llm.complete(prompt, SYSTEM)
+        qa = getattr(ep, "qa", False)
+        prompt = build_prompt(ep.goal, ep.axtree_text(), history, note, qa=qa,
+                              limit=getattr(ep, "axtree_limit", 6000))
+        text, u = llm.complete(prompt, QA_SYSTEM if qa else SYSTEM)
         usage.add(u)
         thought, action = parse_reply(text)
         if recorder is not None:

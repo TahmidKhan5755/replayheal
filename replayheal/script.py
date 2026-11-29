@@ -19,6 +19,7 @@ from dataclasses import asdict, dataclass, field
 from . import dom
 
 ACTION_RE = re.compile(r"^\s*(click|fill|select_option)\(\s*(['\"])(.*?)\2\s*(?:,\s*(.*))?\)\s*$", re.S)
+NAV_RE = re.compile(r"^\s*(go_back|send_msg_to_user)\(\s*(.*?)\s*\)\s*$", re.S)
 INTERACTIVE_ROLES = {"button", "link", "textbox", "checkbox", "radio", "combobox", "option", "tab", "slider", "menuitem"}
 
 VISIBLE_COUNT_JS = """() => Array.from((document.querySelector('#area') || document.body).querySelectorAll('*'))
@@ -81,6 +82,21 @@ class Recorder:
         self.actions: list[RecordedAction] = []
 
     def act(self, action: str, thought: str = ""):
+        nav = NAV_RE.match(action)
+        if nav:  # element-free actions (question-answering tasks): go_back(), send_msg_to_user('...')
+            kind = "go_back" if nav.group(1) == "go_back" else "answer"
+            value = None
+            if kind == "answer":
+                raw = nav.group(2)
+                try:
+                    value = json.loads(raw) if raw.startswith('"') else raw.strip("'")
+                except json.JSONDecodeError:
+                    value = raw.strip("'\"")
+            obs, reward, done = self.ep.step(action)
+            error = obs.get("last_action_error", "") if obs else ""
+            if not error:
+                self.actions.append(RecordedAction(kind, "", value, {}, {"kind": "none"}, thought))
+            return obs, reward, done, error
         m = ACTION_RE.match(action)
         snap = None
         before = None
@@ -167,6 +183,10 @@ def _locators(snap: dict, name_slot: str | None) -> list[dict]:
 
 
 def _intent(kind: str, snap: dict, value_slot: str | None, value: str | None) -> str:
+    if kind == "go_back":
+        return "Go back to the previous page"
+    if kind == "answer":
+        return "Answer the question from the pages visited"
     what = snap.get("role") or snap.get("tag")
     name = snap.get("acc_name") or snap.get("label") or snap.get("placeholder") or ""
     target = f'the {what} "{name}"' if name else f"the {what}"
@@ -183,6 +203,8 @@ def compile_script(task: str, seed: int, goal: str, actions: list[RecordedAction
                    explorer: str = "scripted", explore_tokens: int = 0) -> Script:
     candidates = []
     for a in actions:
+        if a.kind == "answer":
+            continue  # the answer is read from the page at replay time, never a goal slot
         if a.value:
             candidates.append(a.value)
         nm = a.snapshot.get("acc_name") or ""
@@ -197,7 +219,7 @@ def compile_script(task: str, seed: int, goal: str, actions: list[RecordedAction
         name_slot = names.get(nm) if a.kind == "click" else None
         steps.append(Step(
             action=a.kind, value=a.value, value_slot=value_slot, name_slot=name_slot,
-            snapshot=a.snapshot, locators=_locators(a.snapshot, name_slot),
+            snapshot=a.snapshot, locators=_locators(a.snapshot, name_slot) if a.snapshot else [],
             intent=_intent(a.kind, a.snapshot, value_slot, a.value), post=a.post, thought=a.thought,
         ))
     return Script(task=task, seed=seed, goal=goal, goal_regex=regex, steps=steps,

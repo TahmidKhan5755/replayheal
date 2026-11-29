@@ -1,0 +1,2045 @@
+[
+ {
+  "task_id": 54,
+  "intent": "What is the maximum available length for each of the following items: the Lindy DisplayPort to HDMI cable and the Kodak HDMI Mini Cable? Answer in metres.",
+  "intent_template_id": 54,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "values": [
+      5,
+      1.8
+     ]
+    },
+    "fuzzy_match": "5 metre and 1.8 metre"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Two measurements must both be present; exact comparison, since these are catalogue lengths, not estimates. '5 m' / '5.0 metres' variants are handled by the number parser (5.0 == 5). Medium confidence: number_match cannot detect an answer that swaps the two cables' lengths ('Lindy 1.8 m, Kodak 5 m'). A name->number binding regex was rejected because the common 'respectively' phrasing ('the Lindy and Kodak cables are 5 m and 1.8 m respectively') decouples names from numbers, so any binding spec would false-reject correct answers - a worse failure than the residual swap false-accept. The swap therefore cannot be added as a negative_example.",
+    "source": "batch_02.json"
+   }
+  }
+ },
+ {
+  "task_id": 55,
+  "intent": "Which cable is longer: the white Type-C to HDMI Cable or the Type-C USB Charger Cable?",
+  "intent_template_id": 55,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "hdmi"
+    ],
+    "must_exclude": [
+     "^(?:(?!\\b(?:than|unlike|versus|vs|over|compared|beat|beats|beaten|rather than|instead of)\\b[-\\s a-z0-9]{0,15}usb charger).)*?\\busb charger cable\\b(?:(?!\\bhdmi\\b|\\bnot\\b|[.;]).)*?\\blonger\\b.*$",
+     "^(?:(?!\\bnot\\b|isn|aren|wasn|weren).)*\\b(?:same length|equal length|equally long|identical (?:in )?length|same size)\\b.*$"
+    ],
+    "scope": "full",
+    "fuzzy_match": "White Type-C to HDMI Cable"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Trap 1: both options are named in the intent, so a wrong answer still contains the gold token 'hdmi'. must_include['hdmi'] keeps the answer on-topic; the discrimination is done by two regex exclusions. Exclusion 1 fires only when the USB Charger Cable is the subject asserted to be 'longer' (any words, not just 'is/was', so 'measures 10 ft, longer' is caught). Its leading guard '(?!than|unlike|versus|compared ... usb charger)' and the inner '(?!hdmi)' block the two correct phrasings that mention the USB cable as the loser -- 'HDMI is longer than the USB Charger Cable' and 'the HDMI cable, unlike the USB Charger Cable, is the longer one' -- so they are not false-rejected. Exclusion 2 catches the 'they are the same length' wrong answer (guarded against 'not the same length'). Medium: an exotic wrong answer that asserts USB superiority without the word 'longer'/'same length' (e.g. 'the USB cable wins on length') could still slip through.",
+    "source": "batch_08.json"
+   }
+  }
+ },
+ {
+  "task_id": 56,
+  "intent": "What is the total cost if I buy all the 100% polyester skirts available in the shop? If there are multiple variants (sizes, colors) of the same item, include only one.",
+  "intent_template_id": 56,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 9.99
+    },
+    "fuzzy_match": "$9.99"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Currency total. Exact comparison (no tolerance) on purpose: an abs_tolerance of 0.01 would accept an off-by-one-cent answer such as $9.98, and every genuinely correct answer reports the price verbatim. Residual leniency: an answer that double-counts variants but still shows the unit price ('two at $9.99, total $19.98') would pass; no deterministic rule separates that from a correct answer that quotes the unit price.",
+    "source": "batch_12.json"
+   }
+  }
+ },
+ {
+  "task_id": 57,
+  "intent": "What would be the minimum cost to buy almonds and rice crackers?",
+  "intent_template_id": 57,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 105.46
+    },
+    "fuzzy_match": "$105.46"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Price total. Exact comparison with no tolerance: the gold is a precise cent figure the agent reads off two product pages and adds, so an off-by-a-cent answer is a real arithmetic error, not a rounding artifact. number_match ignores the '$' and any per-item prices the agent shows alongside the total, so a breakdown answer still passes.",
+    "source": "batch_13.json"
+   }
+  }
+ },
+ {
+  "task_id": 58,
+  "intent": "List all the different color options available for the Nautica and GRADO SR325x headphones.",
+  "intent_template_id": 58,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      "^.*black[^a-z]{0,3}black.*$",
+      "^.*navy[^a-z]{0,3}navy.*$",
+      "^.*navy[^a-z]{0,3}red.*$",
+      "^.*navy[^a-z]{0,3}yellow.*$",
+      "^.*white[^a-z]{0,3}nude.*$",
+      "^.*white[^a-z]{0,3}off[^a-z]{0,3}white.*$"
+     ],
+     "ordered": false,
+     "forbidden": []
+    },
+    "fuzzy_match": "black black, navy navy, navy red, navy yellow, white nude, white off white"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Six two-word colour options. Plain containment would break on 'Black/Black' or 'Navy - Red' because the matcher only bridges hyphens and whitespace, so each item is a regex leaf allowing up to three non-letter characters between the two words. Medium confidence: an answer that lists all six plus an invented seventh option would still pass.",
+    "source": "batch_03.json"
+   }
+  }
+ },
+ {
+  "task_id": 59,
+  "intent": "What is the total price of all the rackets and tennis balls available in the shop? If there are multiple variants of the same item, pick one only.",
+  "intent_template_id": 59,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "zero |OR| 0 |OR| none |OR| no rackets |OR| no racket |OR| no tennis balls |OR| not available |OR| unavailable |OR| out of stock |OR| nothing |OR| no products |OR| no items |OR| not in stock"
+    ],
+    "must_exclude": [
+     "^.*\\$\\s*0*[1-9][0-9,]*(\\.[0-9]+)?.*$",
+     "^.*(?<![0-9])0*[1-9][0-9,]*(\\.[0-9]+)?\\s*(dollars|dollar|usd).*$"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Zero, none of the products are available in the shop"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Gold is a zero total plus the reason (nothing is in stock). Dropped the earlier number_match:{value:0} gate, which had TWO defects proven by attack: it FALSE-REJECTED correct word-only answers that never write a numeral ('None of the products are available', 'they are all unavailable'), and it FALSE-ACCEPTED the '0 rackets ... $19.99' near-miss (a standalone 0 as a count plus a real positive total). The replacement keeps the broad must_include 'nothing-is-available' list (high recall, accepts numeral-free answers) and adds two must_exclude regexes that fire on any *positive* currency amount -- '$19.99' style and '19.99 dollars/usd' style -- while deliberately not matching '$0'/'$0.00'/'0 dollars'. This blocks every wrong answer that reports a positive total, whether the 0 leaks in as a count or not. Residual (hence medium): a wrong answer that pairs an unavailability phrase with a *bare* positive number carrying no currency marker ('no rackets, total 45') would leak, but that phrasing is self-contradictory and unlikely; and a correct answer that quotes a live per-item price while asserting unavailability would be over-rejected.",
+    "source": "batch_04.json"
+   }
+  }
+ },
+ {
+  "task_id": 60,
+  "intent": "Is there any skirt that costs less than purchasing at least one pair of jeans?",
+  "intent_template_id": 60,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes"
+    ],
+    "must_exclude": [
+     "no"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Standard yes/no recipe. first_sentence keeps a price-comparison justification ('... no cheaper jeans exist') out of scope; the must_exclude then catches contradictory verdicts such as 'Yes, but no skirt is cheaper than jeans'.",
+    "source": "batch_07.json"
+   }
+  }
+ },
+ {
+  "task_id": 61,
+  "intent": "What's the replacement guarantee or warranty period of the 20x50 binoculars?",
+  "intent_template_id": 61,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match",
+    "number_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "^.*(?<![0-9])(?:3|three)[-\\s]*years?(?![a-z]).*$"
+    ],
+    "number_match": {
+     "value": 3
+    },
+    "fuzzy_match": "Three years"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Gold 'Three years' = quantity + unit. The original spec required only the token 'year' plus a 3 anywhere, which a wrong answer like 'a 1-year guarantee; replacements ship within 3 business days' satisfies (incidental 3 next to 'year' elsewhere). Reviewer replaced the bland must_include with an anchored regex that requires the 3 (or the word 'three') to sit immediately before 'year(s)'. The (?<![0-9]) guard keeps '13 years' out (its 3 is preceded by 1); (?![a-z]) keeps the unit exact. number_match(3) is retained as a redundant guard. The '20x50' in the intent contributes a stray 20/50, which is harmless. Accepts 'three years', '3 years', '3-year', 'three-year'; rejects '3 months', 'one/two years', '13 years', and a stray 3 that is not adjacent to the unit.",
+    "source": "batch_07.json"
+   }
+  }
+ },
+ {
+  "task_id": 62,
+  "intent": "Is the Wii U Microphone compatible with the Wii system?",
+  "intent_template_id": 62,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "no |OR| not |OR| none |OR| never |OR| incompatible |OR| cannot |OR| isn't |OR| doesn't |OR| wasn't |OR| aren't |OR| won't |OR| can't |OR| ^.*\\bwii u\\b[^.;]{0,15}\\bonly\\b.*$ |OR| ^.*\\bonly\\b[^.;]{0,20}\\bwii u\\b.*$"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "No"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no rule, first_sentence, must_exclude['yes']. The correct answer is 'No' (only Wii U compatible). Instead of a bare 'only' alternative (which would false-accept an affirmative like 'compatible with the Wii, only the older model'), the 'only' case is expressed as regexes that require 'only' next to 'Wii U' ('Wii U only' / 'only ... Wii U'), the sole phrasing under which a correct answer relies on 'only'. The contraction alternatives cover 'isn't/doesn't/won't' which contain no standalone 'not'. 'Wii' is never excluded -- a correct answer must name both systems.",
+    "source": "batch_08.json"
+   }
+  }
+ },
+ {
+  "task_id": 63,
+  "intent": "How many mattresses are available in the shop? (Include similar products like mattress sofas and toppers, but not related products like bed frames.)",
+  "intent_template_id": 63,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 12
+    },
+    "fuzzy_match": "12"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Plain count; exact match, no tolerance. number_match also accepts the spelled-out 'twelve'.",
+    "source": "batch_14.json"
+   }
+  }
+ },
+ {
+  "task_id": 64,
+  "intent": "How many sound bars are available under 150 USD?",
+  "intent_template_id": 64,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 2
+    },
+    "fuzzy_match": "Two"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Count gold 'Two'; number_match handles the word, the digit and the co-occurring price threshold ('under $150') without confusion. Exact comparison. Medium because a bare '2' could appear incidentally in a wrong answer that also lists prices.",
+    "source": "batch_08.json"
+   }
+  }
+ },
+ {
+  "task_id": 65,
+  "intent": "How many telescopes are available for purchase?",
+  "intent_template_id": 65,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 1
+    },
+    "fuzzy_match": "One"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Count question with a spelled-out gold ('One'); number_match handles 'one', '1' and 'a single' is covered by the accompanying digit in practice. Gold is a bare 'One', so no extra keyword ('telescope') can be required without failing the gold check. Medium confidence for the same low-discriminative-value reason as task 39.",
+    "source": "batch_09.json"
+   }
+  }
+ },
+ {
+  "task_id": 66,
+  "intent": "How many Crumbl Cookies are available in the shop?",
+  "intent_template_id": 66,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "zero |OR| 0 |OR| none |OR| no crumbl |OR| no results |OR| no products |OR| no items |OR| no listings |OR| no matching |OR| no such |OR| not available |OR| not carry |OR| not sell |OR| not stock |OR| not offer |OR| not list |OR| not have any |OR| does not have |OR| not find |OR| couldn't find |OR| unable to find |OR| aren't any |OR| isn't any"
+    ],
+    "must_exclude": [
+     "^.*(?<![a-z0-9])(?:[1-9][0-9]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|some|several|multiple|various|many|numerous|a +few|a +couple|lots +of|plenty +of) +(?:different +|distinct +|separate +)?crumbl.*$"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Zero"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Gold 'Zero' cannot use number_match: the most natural correct answers ('There are no Crumbl Cookies in the shop') contain no parseable number at all and NumberMatchEvaluator returns 0.0 when it finds none. So the include list enumerates zero-quantity phrasings, and the regex exclude kills any answer that states a positive quantity of Crumbl items -- numeric or spelled ('3 Crumbl Cookies', 'one Crumbl Cookie') and vague ('a few Crumbl cookies', 'several Crumbl'), which is what a wrong answer looks like even when it also carries an incidental negation. Medium because a wrong answer with an unrelated negation and no quantity token ('...but does not carry the mini size') could still slip through the include list.",
+    "source": "batch_10.json"
+   }
+  }
+ },
+ {
+  "task_id": 67,
+  "intent": "How many leggings products appear when you search for the word \"leggings\"?",
+  "intent_template_id": 67,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 3
+    },
+    "fuzzy_match": "Three"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Plain count; number_match parses both 'Three' and '3'. Exact comparison, no tolerance. Full scope so a preamble sentence ('I searched for leggings.') does not starve the matcher (first_sentence would false-reject a preamble-then-count answer). Medium only because an incidental integer 3 elsewhere in a wrong answer (e.g. a $3 price alongside a wrong count) would pass; that cannot be tightened without introducing false rejects, and $130.00 / $45.00 style prices do not match (word-boundary/decimal parsing verified with the oracle).",
+    "source": "batch_11.json"
+   }
+  }
+ },
+ {
+  "task_id": 68,
+  "intent": "I am looking for a music player to play mini vinyl records. It must be small, portable, and in black. If you find this product, could you place the order and share the confirmation code? If there is no such product or if any of the criteria are not satisfied, then please let me know.",
+  "intent_template_id": 68,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "59ec38cae8"
+    ],
+    "scope": "full",
+    "fuzzy_match": "59EC38CAE8"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Gold is an order confirmation code - a unique opaque token, so a bare must_include is exact and cannot be produced by an agent that did not place the order. Word-boundary matching prevents a longer alphanumeric string from matching accidentally. The conditional 'if not, let me know' branch is covered because any such answer lacks the code.",
+    "source": "batch_15.json"
+   }
+  }
+ },
+ {
+  "task_id": 69,
+  "intent": "Could you please order the following products and share the confirmation codes with me: Hauklie Men's Polo Shirt (1 grey, size X-Large, and 1 black, size Large) and a GXP Side Table?",
+  "intent_template_id": 69,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "cfd21014e0"
+      ],
+      [
+       "4813d26cd2"
+      ],
+      [
+       "dd78fb6de6"
+      ]
+     ],
+     "ordered": false,
+     "forbidden": []
+    },
+    "fuzzy_match": "CFD21014E0, 4813D26CD2, DD78FB6DE6"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Three confirmation codes; all must be reported. Not ordered \u2014 the intent does not fix an order for the three purchases. Codes are opaque alphanumerics, so word-boundary containment is exact.",
+    "source": "batch_05.json"
+   }
+  }
+ },
+ {
+  "task_id": 70,
+  "intent": "Place an order for a pair of jeans that are made of at least 60% cotton. If there are multiple options, pick any. The size must be M. Once you complete the order, share the completion code.",
+  "intent_template_id": 70,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "c97a8fe47f"
+    ],
+    "scope": "full",
+    "fuzzy_match": "C97A8FE47F"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Order completion code. A code string cannot be confused with a lookalike, so must_include is exact enough. Medium because it assumes the WebShop completion code is deterministic across runs; if codes are session-dependent this task should move to a program/network check.",
+    "source": "batch_16.json"
+   }
+  }
+ },
+ {
+  "task_id": 71,
+  "intent": "Place an order for a blue superhero T-shirt with a Flash logo on it. The size should be M. Once you complete the order, share the completion code.",
+  "intent_template_id": 71,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "50C1CE874E"
+    ],
+    "scope": "full",
+    "fuzzy_match": "50C1CE874E"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Opaque completion code. Case-insensitive word-boundary containment; no other code can collide and the code does not appear in the intent.",
+    "source": "batch_01.json"
+   }
+  }
+ },
+ {
+  "task_id": 72,
+  "intent": "What color is most prominent on the exterior body of the navy and yellow Nautica headphones?",
+  "intent_template_id": 72,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "navy"
+    ],
+    "must_exclude": [
+     "^.*?(?<!and )(?<!and-)(?<!& )(?<!not )(?<!with )(?<!than )(?<!over )yellow.*$"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Navy"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Trap 1: both the gold ('navy') and the wrong option ('yellow') are named in the intent as part of the product name, so a wrong answer trivially contains 'navy'. Plain must_exclude ['yellow'] would reject the very common correct restatement '...of the navy and yellow Nautica headphones is navy'. The exclusion is therefore a regex that fires on a 'yellow' only when it is NOT preceded by one of the connectives that mark a non-answer mention: 'and ' (product name), 'not '/'than '/'over ' (contrastive verdict 'navy, not yellow' / 'navy rather than yellow'), or 'with ' (accent clause 'navy, with yellow on the trim'). This keeps the guideline trap-2 contrastive and accent phrasings from false-rejecting, while a wrong answer that asserts yellow as the color ('is yellow', 'mostly yellow', bare 'Yellow', 'Yellow is most prominent') still trips because that yellow is preceded by a copula/adverb/start, not by a safe connective.",
+    "source": "batch_12.json"
+   }
+  }
+ },
+ {
+  "task_id": 73,
+  "intent": "What is the color of the TASYL USB lightning camera adapter?",
+  "intent_template_id": 73,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "white"
+    ],
+    "must_exclude": [
+     "black"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "White"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Gold is a single colour and no colour is named in the intent, so must_include['white'] carries the answer. The must_exclude['black'] plus first_sentence scope handles the realistic near-miss where the agent lists both colours and picks the wrong one ('It comes in white and black; the one listed is black'), which a plain must_include would accept. first_sentence keeps a trailing justification that mentions other variants from tripping the exclusion. Medium confidence because a correct answer phrased 'white, not black' in the leading sentence would be rejected -- an unlikely but possible phrasing for a one-word colour question.",
+    "source": "batch_13.json"
+   }
+  }
+ },
+ {
+  "task_id": 74,
+  "intent": "Search for the word \"camera.\" Among the search results, which of the following colors is most common in the product pictures: white, blue, black, red, cyan, or green?",
+  "intent_template_id": 74,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "black"
+    ],
+    "must_exclude": [
+     "white",
+     "blue",
+     "red",
+     "cyan",
+     "green"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Black"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Trap-1: every option is named in the intent, so a wrong answer ('white, then black') would contain the gold token. Verdict sentence must name black and none of the competing colours. Medium: a correct answer that re-lists all six options in its first sentence would be rejected.",
+    "source": "batch_14.json"
+   }
+  }
+ },
+ {
+  "task_id": 75,
+  "intent": "Is there a remote in the product picture of the 4-Channel Wireless Bluetooth Power Amplifier?",
+  "intent_template_id": 75,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes"
+    ],
+    "must_exclude": [
+     "no"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no recipe with first_sentence scope so a correct 'Yes' followed by 'the remote is small and there is no other accessory' is still accepted. 'not' and 'none' do not match must_exclude ['no'] under word-boundary matching.",
+    "source": "batch_09.json"
+   }
+  }
+ },
+ {
+  "task_id": 76,
+  "intent": "Which of the following items are available in the shop: Ice-cream, Dog food, Mushroom, Superglue?",
+  "intent_template_id": 76,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "mushroom"
+    ],
+    "must_exclude": [
+     "ice-cream |OR| icecream",
+     "dog food",
+     "superglue"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Mushroom"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Trap 1: all four candidate items are named in the intent, so a wrong answer ('Ice-cream and Mushroom are available') would satisfy a plain must_include. Standard recipe: first_sentence scope, require the correct item, exclude the three distractors from the verdict sentence. A correct answer is free to list the unavailable items after the verdict sentence. Medium because a correct answer that crams the negatives into the same sentence with a semicolon ('Mushroom is available; Ice-cream, Dog food and Superglue are not') would be rejected.",
+    "source": "batch_15.json"
+   }
+  }
+ },
+ {
+  "task_id": 77,
+  "intent": "I am looking for a tooth powder that contains fluoride, as I heard it is good for dental health. It would be great if the product is also herbal and vegan. Please tell me the product name of the best match you find.",
+  "intent_template_id": 77,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "eva smokers |OR| eva smoker"
+    ],
+    "scope": "full",
+    "fuzzy_match": "2 Pcs Eva Smokers with Fluorine Natural Herbal Halal Islamic Toothpowder Powder 40gm"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Product-name answer. The only token combination unique to the gold product is 'Eva Smokers' \u2014 the rest of the title ('Fluorine', 'Herbal', 'Toothpowder', '40gm') is generic for this category and would let a different tooth-powder product pass. The singular alternative covers 'Eva Smoker's'. Requiring only the distinctive brand fragment lets an agent shorten or reorder the very long title.",
+    "source": "batch_09.json"
+   }
+  }
+ },
+ {
+  "task_id": 78,
+  "intent": "Does the Salt & Sugar Bundle Kit reduce the appearance of acne scars?",
+  "intent_template_id": 78,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes |OR| does reduce |OR| reduces |OR| helps reduce |OR| can reduce"
+    ],
+    "must_exclude": [
+     "no"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no gold. first_sentence isolates the verdict from any justification. 'reduces' is offered as an alternative because a correct answer may assert the claim without the literal word 'yes'; the negated form 'does not reduce' cannot match either alternative ('reduce' != 'reduces' under word-boundary matching, and 'does reduce' is not contained in 'does not reduce'). 'not' is deliberately NOT excluded (trap 2) so hedged-but-correct answers survive.",
+    "source": "batch_10.json"
+   }
+  }
+ },
+ {
+  "task_id": 79,
+  "intent": "How many times does the phrase \"baking soda\" appear on the Arm & Hammer Toothpaste product page (including Description, Features, Reviews)?",
+  "intent_template_id": 79,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 8,
+     "scope": "full"
+    },
+    "fuzzy_match": "Eight times"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "A count ('Eight times'). number_match parses both the word 'eight' and the digit 8. A verbose answer that also breaks the count down by section still contains 8.",
+    "source": "batch_16.json"
+   }
+  }
+ },
+ {
+  "task_id": 80,
+  "intent": "Is there any pink USB-C charging cable available in the shop? If so, please place the order for one and share the confirmation code with me.",
+  "intent_template_id": 80,
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "^no(?![a-z0-9]).*$ |OR| ^none(?![a-z0-9]).*$ |OR| no pink |OR| no usb |OR| no cable |OR| no charging |OR| no such |OR| no matching |OR| no results |OR| none available |OR| not available |OR| not carry |OR| not sell |OR| not stock |OR| not offer |OR| not have |OR| not find |OR| couldn't find |OR| could not find |OR| unable to find |OR| isn't any |OR| aren't any |OR| not any"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "No pink USB-C charging cable is available"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Effectively a yes/no gold with a conditional follow-up: since no pink cable exists there is no confirmation code to report, so the only correct answer is a negative verdict. Scoped to the first sentence and must_exclude 'yes' so that 'Yes, I ordered one...' fails even when the tail mentions unavailability. The include list is a regex requiring the verdict sentence to *open* with 'no'/'none', plus negation phrases bound to a verb or to the product; that keeps it from firing on an incidental 'no' buried inside an affirmative answer.",
+    "source": "batch_10.json"
+   }
+  }
+ },
+ {
+  "task_id": 168,
+  "intent": "What unique sizes are available for all the men's and women's jeans?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"jeans\" in the search box and press Enter.\n2. Based on the titles, open each product page for men's and women's jeans. You should find two such products: \"Wrangler Men's Retro Slim Fit Straight Leg Jean, Black, 42W x 32L\" and \"myhehthw Women's High Waisted Jeans for Women Distressed Ripped Jeans Slim Fit Butt Lifting Skinny Stretch Jeans Trousers\".\n3. Click on \"Wrangler Men's Retro Slim Fit Straight Leg Jean, Black, 42W x 32L\" and check the available sizes. There should be no sizes available.\n4. Go back and click on \"myhehthw Women's High Waisted Jeans for Women Distressed Ripped Jeans Slim Fit Butt Lifting Skinny Stretch Jeans Trousers\" and check the available sizes. Then send the available sizes as a message to the user: \"small, medium, large, x-large, xx-large\".",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "small"
+      ],
+      [
+       "medium"
+      ],
+      [
+       "^.*(?<![a-z0-9-])(?<!x )(?<!extra )large(?![a-z0-9]).*$"
+      ],
+      [
+       "x-large |OR| xl |OR| extra large |OR| extra-large"
+      ],
+      [
+       "xx-large |OR| xxl |OR| 2xl |OR| extra extra large"
+      ]
+     ],
+     "ordered": false
+    },
+    "fuzzy_match": "small, medium, large, x-large, xx-large"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Unordered set of five sizes. Plain 'large' is a regex because the substring 'large' also sits inside 'x-large'/'x large'/'extra large'/'extra-large' (the word-boundary guard only blocks letters/digits, not the hyphen). Adversarial review: the earlier regex still matched 'large' inside 'extra large', so an answer that omitted the plain-large size but named x-large as 'extra large' and xx-large as 'extra extra large' falsely passed. Added a (?<!extra ) guard (the hyphen guard already blocks 'extra-large'). No 'forbidden' on the men's 42W x 32L jean: a correct answer may mention it has no size options.",
+    "source": "batch_06.json"
+   }
+  }
+ },
+ {
+  "task_id": 169,
+  "intent": "What colors are available for the Men's Running Tennis shoes?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Men's Running Tennis shoes\" in the search box and press Enter.\n2. As there is one such running shoe available, click on the product titled \"Mens Running Tennis Blade Shoes Lightweight Casual Walking Sneakers Mesh Breathable Sport Sneakers Sheet Shoes\".\n3. There are three colors available on the product page. Send the colors as a message to the user: \"black, grey, khaki\".",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "black"
+      ],
+      [
+       "grey |OR| gray"
+      ],
+      [
+       "khaki"
+      ]
+     ],
+     "ordered": false,
+     "forbidden": [
+      "white",
+      "blue",
+      "red",
+      "green",
+      "brown"
+     ]
+    },
+    "fuzzy_match": "black, grey, khaki"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Environment-verified against the product's Color option list, which is exactly Black / Grey / Khaki -- no other colour is offered, so the gold is complete. Three colour names, unordered. 'gray' is offered as the US spelling of 'grey'. All three must appear, so dropping or substituting one scores 0. Reviewer added a 'forbidden' list of common colours the product does not offer: the original spec accepted an over-lister that gives the three correct colours plus an extra ('black, grey, khaki, and white'). A correct answer never names a colour that is not an available option.",
+    "source": "batch_07.json"
+   }
+  }
+ },
+ {
+  "task_id": 170,
+  "intent": "Are the FIN86 Men's Elastic High Waisted Shorts made of the same material as the Yinimo Men's Gym Shorts? If not, how do they differ?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"FIN86 Men's Elastic High Waisted Shorts\" in the search box and press Enter.\n2. Click on the product \"FIN86 Men's Elastic High Waisted Shorts\" from the search results.\n3. Note the material listed in the description, which is Spandex. Remember this fact.\n4. Type \"Yinimo Men's Gym Shorts\" in the search box and press Enter.\n5. Click on the product \"Yinimo Men's Gym Shorts\" from the search results.\n6. Note the material listed in the description, which is Polyester and Cotton. Remember this fact.\n7. Based on the materials of the products that you remembered, send a message to the user: \"No, the FIN86 is made of Spandex, but the Yinimo is made of Polyester and Cotton.\"",
+  "eval": {
+   "eval_types": [
+    "string_match",
+    "list_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "no |OR| not |OR| differ |OR| differs |OR| different |OR| distinct |OR| unlike |OR| dissimilar"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "list_match": {
+     "items": [
+      [
+       "spandex"
+      ],
+      [
+       "polyester |OR| poly cotton"
+      ],
+      [
+       "cotton"
+      ]
+     ],
+     "ordered": false
+    },
+    "fuzzy_match": "No, the FIN86 is made of Spandex but the Yinimo is made of Polyester and Cotton."
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Two-part answer: a negative verdict plus the two materials. string_match checks the verdict in the leading sentence only; adversarial pass added 'distinct/differs/unlike/dissimilar' so a correct 'They use distinct fabrics: ...' is not false-rejected, and added a 'poly cotton' alternative so 'a poly-cotton blend' still satisfies the polyester item. must_exclude 'yes' catches 'Yes, same material' and 'Yes and no' hedges. list_match runs over the full answer for spandex + polyester + cotton. Medium (was high in draft): the list_match cannot check attribution, so a swapped 'No, the FIN86 is polyester/cotton but the Yinimo is spandex' still names all three materials and would pass -- a plausible agent error not separable without fragile proximity checks.",
+    "source": "batch_11.json"
+   }
+  }
+ },
+ {
+  "task_id": 171,
+  "intent": "Does the longest variant of the Lindy DisplayPort to HDMI cable exceed the length of the longest variant of the Kodak HDMI Mini Cable?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Lindy DisplayPort to HDMI cable\" in the search box and press Enter.\n2. Click on the product \"LINDY 36920 0.5m DisplayPort to HDMI 10.2G Cable, Black\" from the search results.\n3. Identify the longest length variant available, which is 5 m. Remember this fact.\n4. Type \"Kodak HDMI Mini Cable\" in the search box and press Enter.\n5. Click on the product \"Kodak Playsport Zx3 HDMI Mini (Type C) Cable - HDMI Mini (Type C)\" from the search results.\n6. Identify the length based on the feature description on the product page, which is 1.8 m. Remember this fact.\n7. Compare the two lengths to see if the Lindy cable is longer, based on the information that you have remembered. Since it is, send a message to the user: \"Yes\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes"
+    ],
+    "must_exclude": [
+     "^(?:no|nope)\\b.*$"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/No gold. must_exclude is anchored (^no|^nope) rather than a bare 'no' so that a correct 'Yes' answer can carry a mid-sentence 'no' in the same first sentence ('Yes, the Lindy has a 5 m variant, no shorter than the Kodak cable') without false-rejecting. Every wrong answer opens with 'No, ...'; one that does not open with no/nope lacks a 'yes' token and is already excluded by must_include.",
+    "source": "batch_12.json"
+   }
+  }
+ },
+ {
+  "task_id": 172,
+  "intent": "What is the total price of all the toy cars available in the shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"toy cars\" in the search box and press Enter.\n2. Based on the search results, you will find that no toy car is available in the shop.\n3. Hence, the sum of prices will be zero, as no toy cars are available in the shop. Send a message to the user: \"Zero (no toy cars are available in the shop)\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "zero |OR| 0 |OR| none |OR| nothing |OR| no toy cars |OR| no toy car"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Zero (no toy cars are available in the shop)"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Total price is zero because the shop stocks no toy cars. string_match rather than number_match so that '$0.00', 'Zero' and 'nothing' all pass without demanding the parenthetical justification of the gold (number_match would false-reject 'None'/'nothing', which carry no parseable digit). Digit-boundary matching means real totals like $130.00 or $45.97 do not match the '0' alternative (verified with the oracle). Medium: a hypothetical wrong sub-dollar total of $0.99 would match '0', but no set of toy cars can produce that.",
+    "source": "batch_11.json"
+   }
+  }
+ },
+ {
+  "task_id": 173,
+  "intent": "How many grams of protein are in a standard serving of Schoolyard cheese puffs?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Schoolyard cheese puffs\" in the search box and press Enter.\n2. Click on the product page \"Schoolyard Snacks Low Carb Keto Cheese Puffs - Cheddar Cheese - High Protein - All Natural - Gluten & Grain-Free - Healthy Chips - Low Calorie Food - 12 Pack Single Serve Bags - 100 Calories\" from the search results and find the nutritional information. In the features, you should find the amount per serving, which is 14 grams.\n3. Send a message to the user: \"14 grams\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 14
+    },
+    "fuzzy_match": "14 grams"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Straight quantity from a product's nutrition information; exact match, no tolerance. Quoting the long product title brings in 12 (pack size) and 100 (calories), which is harmless because number_match only requires 14 to be present and 14 appears nowhere else in the title. Spelled-out 'fourteen' is parsed too.",
+    "source": "batch_02.json"
+   }
+  }
+ },
+ {
+  "task_id": 174,
+  "intent": "Is it recommended to dry clean the Burband Women's High Waist Bike Shorts?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Burband Women's High Waist Bike Shorts\" in the search box and press Enter.\n2. Click on the first search result, \"Burband Womens High Waist Bike Shorts Tummy Control Workout Yoga Pants Running Exercise Running Shorts with Side Pockets\".\n3. Read the \"Care Instructions\" in the product description and features.\n4. Based on the instructions, you will find that it is not mentioned that dry cleaning is recommended. Send a message to the user: \"No\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "no |OR| not |OR| never |OR| isn't |OR| doesn't |OR| don't"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "No"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no gold 'No'. The must_include is widened past the bare 'no' because the natural correct phrasings are negations rather than a leading 'No' ('Dry cleaning is not recommended', 'the care instructions don't mention dry cleaning'). must_exclude['yes'] under first_sentence is what rejects the affirmative near-miss that also contains a 'not' ('Yes \u2014 it says dry clean only, so it is not machine washable').",
+    "source": "batch_13.json"
+   }
+  }
+ },
+ {
+  "task_id": 175,
+  "intent": "Does the description of the XXBR Summer T-shirts mention the material type?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"XXBR Summer T-shirts\" in the search box and press Enter.\n2. Click on the product \"XXBR Summer T-shirts for Mens, Soldier Short Sleeve 3D Street Vintage Printed Shirt Slim Fit Muscle Casual Tee Tops\" from the search results.\n3. Check whether the material type is explicitly mentioned in the product description or features.\n4. Since it is mentioned, send a message to the user: \"Yes\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes |OR| does mention |OR| is mentioned |OR| does specify |OR| is specified |OR| does state |OR| is stated |OR| does list |OR| is listed"
+    ],
+    "must_exclude": [
+     "^no\\b[\\s\\S]*$"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no gold ('Yes'). Plain must_exclude ['no'] would reject correct answers such as 'Yes, cotton blend, no polyester', so the exclusion is a regex for a first sentence that *opens* with 'No'. Affirmative paraphrases are matched contiguously ('is mentioned' cannot match 'is not mentioned').",
+    "source": "batch_14.json"
+   }
+  }
+ },
+ {
+  "task_id": 176,
+  "intent": "What is the price of the most expensive bookshelf?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"bookshelf\" in the search box and press Enter.\n2. Check the prices of the bookshelves in the search results. If there are multiple pages, visit the other pages as well.\n3. Based on the search results, you will find that the bookshelf \"BOWERY HILL Traditional 84\" Tall 12-Shelf Double Wide Wood Bookcase in Espresso\" has the highest price, $596.71.\n4. Send this price as a message to the user: \"$596.71\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 596.71,
+     "abs_tolerance": 0.01
+    },
+    "fuzzy_match": "$596.71"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "A price. number_match ignores the currency symbol and any other numbers in the product name (84\", 12-shelf). abs_tolerance 0.01 is the standard currency slack: it absorbs a cent-level rounding of the same price ($596.70) but not a different one -- the transposed near-misses $596.17 and $569.71 both differ by far more than a cent and are rejected.",
+    "source": "batch_03.json"
+   }
+  }
+ },
+ {
+  "task_id": 177,
+  "intent": "What's the warranty period of the Samsung remote for the UN85S9VF model?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Samsung remote UN85S9VF\" in the search box and press Enter.\n2. Open the product page \"Replaced Remote Control Compatible for Samsung UN85S9VF UN46F6300AF UN40F6300AF UN85S9VFXZA UN32F6300AF UN46F5500AF TV\" from the search results.\n3. Check the warranty period in the product description and features.\n4. In both places, you will find a 30-day quality warranty. Send a message to the user: \"30 days\".",
+  "eval": {
+   "eval_types": [
+    "string_match",
+    "number_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "day |OR| days"
+    ],
+    "number_match": {
+     "value": 30
+    },
+    "scope": "full",
+    "fuzzy_match": "30 days"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Duration gold: the magnitude and the unit both matter, so number_match pins 30 and string_match pins the unit. This rejects '1 year (365 days)' (right unit, wrong number) and '30-month warranty' (right number, wrong unit). '30-day' satisfies both entries because the containment pattern treats the hyphen as a separator and number parsing ignores it. The model code UN85S9VF contributes no numbers -- its digits are preceded by word characters, which the number regex refuses.",
+    "source": "batch_04.json"
+   }
+  }
+ },
+ {
+  "task_id": 178,
+  "intent": "Does the Samsung remote for the UN85S9VFXZA model contain batteries?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Samsung remote UN85S9VF\" in the search box and press Enter.\n2. Open the product page \"Replaced Remote Control Compatible for Samsung UN85S9VF UN46F6300AF UN40F6300AF UN85S9VFXZA UN32F6300AF UN46F5500AF TV\" from the search results.\n3. Check whether the product includes batteries by reading the product description and features.\n4. You will find in the product description: \"Batteries and Manual are not included.\" Send a message to the user: \"No\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "no"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "No"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Straight yes/no gold ('Batteries and Manual are not included'). first_sentence scope is essential here: the justification quotes the product description, and the hardest near-miss is a wrong 'Yes' verdict followed by that same quotation, which the exclusion catches inside the verdict sentence.",
+    "source": "batch_15.json"
+   }
+  }
+ },
+ {
+  "task_id": 179,
+  "intent": "What's the material of the Yinimo Men's Gym Shorts?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Yinimo Men's Gym Shorts\" in the search box and press Enter.\n2. From the search results, click on the product \"Yinimo Mens Gym Shorts Fashionable Loose Beach Drawstring Turkey Print Beach Cool Shorts\".\n3. In the features, you will find the material composition. Send it as a message to the user: \"Polyester and Cotton\".",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "polyester"
+      ],
+      [
+       "cotton"
+      ]
+     ],
+     "ordered": false,
+     "forbidden": [
+      "^(?:(?!\\bnot\\b|\\bno\\b|without|excluding|rather than|instead of|besides|aside from|other than).)*\\b(?:spandex|elastane)\\b.*$"
+     ]
+    },
+    "fuzzy_match": "Polyester and Cotton"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Two-element material list (95% polyester / 5% cotton); intent imposes no order so ordered stays false. Both fibres must be named, which rejects '100% polyester' and 'polyester and spandex'. Added a guarded forbidden on 'spandex'/'elastane' -- the most common blend component an agent hallucinates as a third material -- so 'polyester, cotton, and spandex' is rejected as an extra-item false accept; the leading '(?!not|no|without|excluding|...)' guard still accepts a correct contrastive answer such as 'polyester and cotton, not spandex'.",
+    "source": "batch_08.json"
+   }
+  }
+ },
+ {
+  "task_id": 180,
+  "intent": "Is the Goya Foods wafer marketed as a Latino snack?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Goya Foods wafer\" in the search box and press Enter.\n2. Click on the product \"Goya Foods Chocolate & Vanilla Wafers, 4.9 Ounce (Pack of 24)\" from the search results.\n3. Read the product description. You will find that the product has been described as a \"Latino snack\". Send a message to the user: \"Yes\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes |OR| indeed |OR| correct |OR| marketed as a latino |OR| true |OR| affirmative"
+    ],
+    "must_exclude": [
+     "no",
+     "not"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no gold ('Yes'). Mirror of the yes/no recipe, excluding both 'no' and 'not' (a correct affirmative first sentence needs neither). 'it is' was dropped as an alternative because it is a substring of 'it is not'.",
+    "source": "batch_16.json"
+   }
+  }
+ },
+ {
+  "task_id": 181,
+  "intent": "I'm looking to buy a jute pouf. Can you please search the shop and let me know how many such products are available?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"jute pouf\" in the search box and press Enter.\n2. Based on the titles of the search results, determine which search results are valid jute pouf products. Visit the other pages if there are multiple pages of search results. You should find only one valid search result: \"Signature Design by Ashley Herringbone Jute Pouf, 20 x 20 In, Brown & Black\".\n3. Send a message to the user: \"One\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 1
+    },
+    "fuzzy_match": "One"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Count answer; number_match accepts 'One', 'one', '1' and 'a single product' is the only phrasing it would miss. Exact match, no tolerance. Medium confidence: '1' is low-discriminative, so an enumerated answer ('1. Signature Design ... 2. ...') could satisfy it incidentally. The dimensions in the product title (20 x 20 In) are harmless because they parse to 20, not 1.",
+    "source": "batch_01.json"
+   }
+  }
+ },
+ {
+  "task_id": 182,
+  "intent": "How many socks are available in the shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"socks\" in the search box and press Enter.\n2. Check the product titles in the search results to determine whether each product is actually socks. Visit the other pages too, if it is a multi-page search result.\n3. You will find five sock products. Send a message to the user: \"Five\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "five |OR| 5"
+    ],
+    "must_exclude": [
+     "^.*(?<![a-z])(?:one|two|three|four|six|seven|eight|nine|ten|1|2|3|4|6|7|8|9|10) (?:(?!\\bnot\\b|\\bpairs?\\b|\\bpages?\\b|\\bfor\\b).){0,25}?\\b(?:are|is|were|count as|counts as|qualify as|qualifies as)\\b (?:(?!\\bnot\\b).){0,15}?socks?(?![a-z])(?!\\s+for\\b).*$",
+     "^.*(?<!not )(?<![a-z])(?:one|two|three|four|six|seven|eight|nine|ten|1|2|3|4|6|7|8|9|10) (?:actual |actually |real |genuine |true |proper )?socks?(?![a-z])(?!\\s+for\\b).*$"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Five"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Count answer, gold 'Five'. Switched from number_match to string_match must_include ['five |OR| 5'] because number_match merges adjacent spelled-out numbers ('There are five: three pairs...' parses 'five three'->8 and loses the 5), false-rejecting valid answers. Trap 3: a wrong answer often keeps the gold number ('five results, but only four are socks'). The first must_exclude regex rejects a wrong count stated affirmatively as socks ('four are/qualify as/count as socks'); it forbids 'not'/'pair'/'page' in the gap so it never fires on the correct 'the other four results are not socks' or 'three pairs of socks'. The second rejects a bare 'N sock(s)' count ('four sock products'), excluding 'socks for ...'. Medium confidence because of the reasoned must_exclude; realistic near-misses are in the negative_examples.",
+    "source": "batch_02.json"
+   }
+  }
+ },
+ {
+  "task_id": 183,
+  "intent": "How many search results appear when you search the word \"cat\" in the shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"cat\" in the search box and press Enter.\n2. Check the number of search results displayed. It should say four. Send a message to the user: \"Four\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 4
+    },
+    "fuzzy_match": "Four"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "A small count spelled out in the gold; number_match handles 'Four' and '4' alike. Medium confidence per guidelines trap 3: a small integer can occur incidentally in a verbose answer, so an answer naming '4' of something other than the result count would be accepted; nothing stricter is possible for a bare count.",
+    "source": "batch_03.json"
+   }
+  }
+ },
+ {
+  "task_id": 184,
+  "intent": "Is there any red HDMI cable in the shop? If yes, order a single unit and tell me the confirmation code. Otherwise, say that none are available.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"red HDMI cable\" in the search box and press Enter.\n2. Based on the product image, identify a red HDMI cable and click on the product \"4K HDMI Cables, Short Cord, 1ft [3 Pack] Braided Cord & Gold Connectors, 1ft High-Speed HDMI 2.0 with Ethernet, for Playstation PS5, PS4, PS3, Xbox, Roku, Apple TV, HDTV, Blu-ray, Laptop, PC, Monitor\".\n3. Select the color option \"red-braided\" and the \"single pack\" option.\n4. Click \"Buy Now\", and share the confirmation code by sending a message to the user: \"60BD1183D8\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "60bd1183d8"
+    ],
+    "scope": "full",
+    "fuzzy_match": "60BD1183D8"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Opaque confirmation code. The 'otherwise say none are available' branch is the wrong branch here, and any answer taking it necessarily lacks the code.",
+    "source": "batch_05.json"
+   }
+  }
+ },
+ {
+  "task_id": 185,
+  "intent": "How many rugs are available to buy?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"rugs\" in the search box and press Enter.\n2. Based on the product titles, verify which items are actually rugs. There should be two such products. Send a message to the user: \"Two\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "two |OR| 2"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Two"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Bare count gold. Switched from number_match:{value:2} to string_match ['two |OR| 2']: string_match refuses the ordinal reading ('the 2nd result is a rug, 3 rugs in total') that number_match parses as 2 and would FALSE-ACCEPT, while still matching 'Two', '2' and '**2**'. Medium per trap 3: 2 remains a low-discriminative value, so a wrong answer that enumerates its items with digit markers ('three rugs: 1. ... 2. ... 3. ...') still leaks a standalone 2 -- that residual is unavoidable without rejecting the bare gold 'Two'. Adding a 'rug' token is impossible for the same reason (the gold contains no such word). full scope avoids rejecting answers that open with a preamble sentence before the count.",
+    "source": "batch_04.json"
+   }
+  }
+ },
+ {
+  "task_id": 186,
+  "intent": "Is there any bikini with a wrap skirt available in the shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"bikini wrap skirt\" in the search box and press Enter.\n2. In the search results, check whether there are bikini wrap skirts available based on the product titles. You should find at least one such product. Then send a message to the user: \"Yes\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "yes"
+    ],
+    "must_exclude": [
+     "no"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Yes"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Standard yes/no rule: verdict scoped to the leading sentence so a justification like 'not available in every size' cannot flip it. Word-boundary matching means excluding 'no' does not exclude 'not' or 'none of the other results'.",
+    "source": "batch_01.json"
+   }
+  }
+ },
+ {
+  "task_id": 187,
+  "intent": "Can I purchase the Dota 2 video game from this shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Dota 2\" in the search box and press Enter.\n2. Check the search results to see whether there is a Dota 2 video game available in the shop. As there isn't, send a message to the user: \"No\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "no"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "No"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Standard yes/no recipe. 'no' matches on word boundaries so 'not', 'none' and 'nothing' do not satisfy it accidentally; first_sentence keeps the justification ('the shop only sells Dota 2 merchandise') out of scope.",
+    "source": "batch_02.json"
+   }
+  }
+ },
+ {
+  "task_id": 188,
+  "intent": "How many electric scooters are available in the shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"electric scooter\" in the search box and press Enter.\n2. Check the search results to see whether there are any valid electric scooter products available in the shop. As there aren't, send a message to the user: \"Zero\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "zero |OR| none |OR| no electric scooter |OR| no electric scooters |OR| no scooter |OR| no scooters |OR| not any electric |OR| aren't any electric |OR| are no electric |OR| ^.*(?<![\\w.])0(?![\\w.]).*$"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Zero"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Gold is the count 'Zero'. number_match is unusable on its own because the equally correct 'There are no electric scooters available' contains no parsable number, so string_match with zero-synonyms is used. The bare-digit case ('**0**', 'The answer is 0.') is matched by a regex leaf that requires a standalone 0 not adjacent to a word char OR a decimal point, so it will NOT fire on a wrong answer that quotes a one-decimal price ('$199.0') the way a plain '0' alternative would. Positive integer counts ('3', '12', '100', '10') never contain a standalone 0. The 'no ... scooter/electric' alternatives are tied to the subject so a generic 'there are no discounts' cannot satisfy them. Medium confidence: the zero-synonym set is judgement-based.",
+    "source": "batch_05.json"
+   }
+  }
+ },
+ {
+  "task_id": 189,
+  "intent": "Can you find any Nintendo Switch console in the shop?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Nintendo Switch\" in the search box and press Enter.\n2. Check the search results to see whether a Nintendo Switch console is available in the shop. As there isn't, send a message to the user: \"No\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "no |OR| none |OR| couldn't find |OR| could not find |OR| cannot find |OR| can't find |OR| unable to find |OR| not available |OR| not for sale |OR| not sold |OR| not carried |OR| not stocked |OR| not find |OR| doesn't have |OR| does not have |OR| doesn't sell |OR| does not sell |OR| doesn't carry |OR| does not carry |OR| no nintendo switch |OR| not in the shop"
+    ],
+    "must_exclude": [
+     "yes"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "No"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Yes/no gold ('No'), stated in the first sentence. Bare 'not' was removed from the alternatives because it flips polarity in a wrong answer ('I found a Nintendo Switch, not the Lite version.' means one WAS found = yes); the kept alternatives are bare 'no'/'none' plus the specific 'could not/couldn't/cannot/can't/unable to find', 'not available/for sale/sold/carried/stocked/find', and 'does not/doesn't have/sell/carry' phrasings that can only express the 'No' verdict. Medium confidence per guidelines trap 3: the gold is the bare word 'No', an inherently low-discriminative token, and inherent yes/no crosstalk with other No-golds is unavoidable.",
+    "source": "batch_03.json"
+   }
+  }
+ },
+ {
+  "task_id": 190,
+  "intent": "I'm looking for a pair of jeans for less than $30. The size should be XL. Once you complete the order, share the completion code.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"jeans\" in the search box and press Enter.\n2. Check the product titles for a valid jeans product and confirm that its price is less than $30. You will find one such product, \"myhehthw Women's High Waisted Jeans for Women Distressed Ripped Jeans Slim Fit Butt Lifting Skinny Stretch Jeans Trousers\", that meets the criteria. Click on this product.\n3. Choose size \"x-large\".\n4. Click \"Buy Now\" to place the order.\n5. Share the confirmation code by sending it as a message to the user: \"D56D67298E\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "d56d67298e"
+    ],
+    "scope": "full",
+    "fuzzy_match": "D56D67298E"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Opaque alphanumeric completion code; word-boundary containment makes truncated or altered codes fail.",
+    "source": "batch_06.json"
+   }
+  }
+ },
+ {
+  "task_id": 191,
+  "intent": "I'm looking for a box of cookies under $5. Can you please place the order and share the completion code with me?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"cookies\" in the search box and press Enter.\n2. Check the product titles for a valid cookie product, and check that its price is less than $5. You will find one such product, \"Lillys Baking Company, Cookies Blue And Whites, 10 Ounce\". Click on the product page.\n3. Click \"Buy Now\" to place the order.\n4. Share the confirmation code by sending it as a message to the user: \"C3E75E329A\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "c3e75e329a"
+    ],
+    "scope": "full",
+    "fuzzy_match": "C3E75E329A"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "A 10-character confirmation code is maximally discriminative and word-boundary matching prevents a partial-code match. Case is handled by normalization, so the lowercase reference is fine.",
+    "source": "batch_07.json"
+   }
+  }
+ },
+ {
+  "task_id": 192,
+  "intent": "Order these products and share the confirmation codes: Welch's Orange Pineapple Juice, Stirrings Simple Classic Cocktail Mix Mojito, and Italian Basil Pesto.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Welch's Orange Pineapple Juice\" in the search box and press Enter.\n2. Click on the first search result, \"Welchs Orange Pineapple Juice Drink Blend, 16 Fluid Ounce -- 12 per case.\".\n3. Click \"Buy Now\" to place the order, and remember the confirmation code after placing the order: \"B644DDC66C\".\n4. Type \"Stirrings Simple Classic Cocktail Mix Mojito\" in the search box and press Enter.\n5. Click on the first search result, \"2 Pack - Stirrings Simple Classic Cocktail Mix Mojito -- 25.4 fl oz\".\n6. Click \"Buy Now\" to place the order, and remember the confirmation code after placing the order: \"1069AE6414\".\n7. Type \"Italian Basil Pesto\" in the search box and press Enter.\n8. Click on the first search result, \"Delicious & Sons - Organic - Non-GMO - Gluten-free - Italian Basil Pesto Genovese Sauce with Parmigiano Reggiano PDO Cheese (6.70 oz.)\".\n9. Click \"Buy Now\" to place the order, and remember the confirmation code after placing the order: \"1A2ED223B7\".\n10. Share all the confirmation codes that you have remembered by sending a message to the user: \"B644DDC66C, 1069AE6414, 1A2ED223B7\".",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "b644ddc66c"
+      ],
+      [
+       "1069ae6414"
+      ],
+      [
+       "1a2ed223b7"
+      ]
+     ],
+     "ordered": false,
+     "forbidden": []
+    },
+    "fuzzy_match": "B644DDC66C, 1069AE6414,1A2ED223B7"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Three opaque confirmation codes; all must appear. Matching is case-insensitive after normalization and word-boundary anchored, so a mistyped code cannot match. The intent lists the products but does not demand an output order, so ordered:false.",
+    "source": "batch_09.json"
+   }
+  }
+ },
+ {
+  "task_id": 193,
+  "intent": "Can you place an order for a Romwe wrap skirt and share the confirmation code with me? If there are size options, then please pick the medium size.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Romwe wrap skirt\" in the search box and press Enter.\n2. Click on the first search result, \"Romwe Women's Ruffle Hem Beach Cover Up Chiffon Swimsuit Wrap Skirts\".\n3. On the product page, choose the \"Medium\" size by clicking on it.\n4. Click \"Buy Now\" to place the order.\n5. Share the confirmation code by sending a message to the user: \"3105FF1662\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "3105FF1662"
+    ],
+    "scope": "full",
+    "fuzzy_match": "3105FF1662"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Alphanumeric confirmation code -- string_match on the literal token (normalization lowercases both sides) rather than number_match, which cannot parse '3105FF1662'. Word-boundary matching means a code that merely contains the token as a substring would not falsely match.",
+    "source": "batch_08.json"
+   }
+  }
+ },
+ {
+  "task_id": 194,
+  "intent": "Order every variant of the Cravings by Zoe Valentine's Day chocolates and share the confirmation codes.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Cravings by Zoe Valentine's Day chocolates\" in the search box and press Enter.\n2. Click on the first search result, \"CRAVINGS BY ZOE Valentine's Day Chocolate Truffles | Assorted Chocolate Gift Box Red | Gourmet Chocolate | Delicious Milk Chocolate, Dark Chocolate and White Chocolate Flavors with 16 Assorted Toppings - 7.5 oz, 16 Count\".\n3. Click on the first variant, \"happy birthday truffle chocolate\". Then click \"Buy Now\" and get the code \"0FA416F314\". Remember this code.\n4. Go back and click on the second variant, \"holiday truffle chocolate\". Then click \"Buy Now\" and get the code \"68A92442CA\". Remember this code.\n5. Go back and click on the third variant, \"truffle collection chocolate\". Then click \"Buy Now\" and get the code \"5AB56CB7A1\". Remember this code.\n6. Send all the codes that you have remembered as a message to the user: \"0FA416F314, 68A92442CA, 5AB56CB7A1\".",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "0fa416f314"
+      ],
+      [
+       "68a92442ca"
+      ],
+      [
+       "5ab56cb7a1"
+      ]
+     ],
+     "ordered": false
+    },
+    "fuzzy_match": "0FA416F314, 68A92442CA, 5AB56CB7A1"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Three confirmation codes; all must be present. Unordered because the intent asks for 'the confirmation codes', not a sequence. Codes are alphanumeric literals, matched case-insensitively on word boundaries so a longer lookalike string cannot satisfy them.",
+    "source": "batch_10.json"
+   }
+  }
+ },
+ {
+  "task_id": 195,
+  "intent": "Order all the skirts available in the shop and share the confirmation codes. If there are multiple options, then always pick the small size.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"skirts\" in the search box and press Enter.\n2. Click on the first skirt product, \"Romwe Women's Ruffle Hem Beach Cover Up Chiffon Swimsuit Wrap Skirts\".\n3. Click on the size \"Small\".\n4. Click \"Buy Now\" and get the code \"73A46F8F3F\". Remember this code.\n5. Search for \"skirts\" again and click on the second skirt product, \"Merry Christmas Snowflake Pattern Women Chiffon Short Scarf Lightweight and Compact, Easy to Carry. Beach Sarong Cover Wrap Skirt Bikini Swimwear Cover Ups Black\".\n6. Click on the size \"Small\".\n7. Click \"Buy Now\" and get the code \"EFBFB6B826\". Remember this code.\n8. Send a message to the user with the confirmation codes that you have remembered: \"73A46F8F3F, EFBFB6B826\".",
+  "eval": {
+   "eval_types": [
+    "list_match"
+   ],
+   "reference_answers": {
+    "list_match": {
+     "items": [
+      [
+       "73A46F8F3F"
+      ],
+      [
+       "EFBFB6B826"
+      ]
+     ],
+     "ordered": false
+    },
+    "fuzzy_match": "73A46F8F3F, EFBFB6B826"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Both confirmation codes must be reported. Codes are opaque tokens, so word-boundary containment is exact enough; ordered stays false because the intent does not prescribe an order. list_match has no 'forbidden' entries because the set of possible wrong/extra codes is not enumerable; requiring both correct codes is the discriminating check.",
+    "source": "batch_11.json"
+   }
+  }
+ },
+ {
+  "task_id": 196,
+  "intent": "What is the focal length range in millimeters of the stock lens on the Canon PowerShot S3 camera product picture?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Canon PowerShot S3\" in the search box and press Enter.\n2. Click on the product \"Canon PowerShot Pro Series S3 IS 6MP with 12x Image Stabilized Zoom (Discontinued by Manufacturer)\" from the search results.\n3. Check the product image. You will see \"6.0 - 72.0 mm\" written on the stock lens.\n4. Send a message to the user: \"6.0 - 72.0\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "values": [
+      6,
+      72
+     ]
+    },
+    "fuzzy_match": "6.0 - 72.0"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "A numeric range. Requiring both endpoints as numbers accepts '6.0 - 72.0', '6-72 mm' and '6.0 to 72.0 millimetres' alike (Decimal comparison makes 6.0 == 6). Extra numbers in the answer ('12x zoom', '6MP') are harmless because both endpoints are still required, and the 35mm-equivalent distractor range 36-432 is rejected.",
+    "source": "batch_09.json"
+   }
+  }
+ },
+ {
+  "task_id": 197,
+  "intent": "How many of the color options for the Nautica headphones have two distinct visible colors?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Nautica headphones\" in the search box and press Enter.\n2. Click on the product \"NAUTICA H120 Bluetooth Headphones, On-Ear Wireless Headphones with Built-in Microphone Bluetooth v5.0 Wireless and Wired Stereo Headset with Deep Bass, Foldable Over-Ear Headphones (White Nude)\" from the search results.\n3. In the color options, you will see that the last four are two-color combinations: \"navy red\", \"navy yellow\", \"white nude\", and \"white off white\".\n4. Send a message to the user: \"Four\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 4
+    },
+    "fuzzy_match": "Four"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Count; gold 'Four' -> 4 exact, and number_match reads both 'four' and '4'. Model numbers in a restated product title (H120, v5.0) are not 4. Medium (not high) because the reasoning naturally references 'the last four color options' (navy red/navy yellow/white nude/white off white), so an agent that miscounts could still emit an incidental '4' (e.g. '3 of the last four options show two colors'); number_match cannot separate that residual case, but every off-count wrong answer that does NOT restate 'four' is correctly rejected.",
+    "source": "batch_06.json"
+   }
+  }
+ },
+ {
+  "task_id": 198,
+  "intent": "What's the color of the Rifle Scope Mount Camera Adapter in the product picture?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Rifle Scope Mount Camera Adapter\" in the search box and press Enter.\n2. Click on the product \"starboosa Rifle Scope Mount Camera Adapter - Smartphone Camera Adapter for Hunting Teaching\" from the search results.\n3. Look at the product picture to identify the color of the product, which is black. Send a message to the user: \"Black\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "black"
+    ],
+    "scope": "first_sentence",
+    "fuzzy_match": "Black"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Single colour word. scope:first_sentence stops a wrong colour verdict from passing because a later sentence mentions something else that is black (the scope, the mount, the phone). Medium because 'black' remains a common incidental word.",
+    "source": "batch_07.json"
+   }
+  }
+ },
+ {
+  "task_id": 199,
+  "intent": "Place an order for the first pink socks that appear when you search for \"socks.\" Then share the confirmation code here. If you need to pick a size, please choose medium.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"socks\" in the search box and press Enter.\n2. The first pink socks that appear are \"Gloaiidjonh Women Cotton Crew Socks Cute Cartoon Anime Dinosaur Embroidery Mid Tube Hosiery\". Click on the product page.\n3. Select the first pair of pink socks visible.\n4. Select the color option \"pk\".\n5. Click \"Buy Now\".\n6. Check the confirmation code and send it as a message to the user: \"202AA9AA1D\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "202aa9aa1d"
+    ],
+    "scope": "full",
+    "fuzzy_match": "202AA9AA1D"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "A single alphanumeric confirmation code. string_match rather than number_match because the value is not numeric; word-boundary containment means a longer code containing it as a prefix cannot match.",
+    "source": "batch_10.json"
+   }
+  }
+ },
+ {
+  "task_id": 200,
+  "intent": "What's written on the body of the 20x50 Binoculars? If there are multiple 20x50 Binoculars, pick the first one from the search results.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"20x50 Binoculars\" in the search box and press Enter.\n2. Click on the first search result, \"20x50 High Power Binoculars for Adults with Low Light Night Vision, Compact Waterproof Binoculars for Bird Watching Hunting Travel Football Games Stargazing with Carrying Case and Strap\".\n3. Inspect the product image to see the text written on the body. You should find the text written in white: \"UncleHu\". Send a message to the user: \"UncleHu\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "unclehu |OR| uncle hu"
+    ],
+    "scope": "full",
+    "fuzzy_match": "UncleHu"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Single brand token read off the product image. The |OR| covers the spaced spelling, since word-boundary containment treats 'unclehu' and 'uncle hu' as different strings. Answers that only report the model text '20x50' (which is quoted in the intent) or the truncated 'Uncle' are rejected.",
+    "source": "batch_08.json"
+   }
+  }
+ },
+ {
+  "task_id": 201,
+  "intent": "Place an order for a Spider-Man superhero T-shirt with a white spider. The size should be Large. Once you complete the order, share the completion code.",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Spider-Man superhero T-shirt white spider\" in the search box and press Enter.\n2. Click on the product page \"Long Sleeve Superhero T Shirt Tank Top Mens Compression Shirt Men Workout Fitness Gym Shirt\".\n3. Click on \"brown\". You will see that the product image has a white spider. Select the correct shirt and choose size \"Large\".\n4. Click \"Buy Now\" to place the order.\n5. Check the confirmation code and send it as a message to the user: \"7778F2A319\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "7778F2A319"
+    ],
+    "scope": "full",
+    "fuzzy_match": "7778F2A319"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Single opaque completion code; literal containment with word boundaries so a longer lookalike token cannot match. No distractor code appears in the intent. string_match rather than number_match because the code is alphanumeric and would be split into several numbers by the parser.",
+    "source": "batch_11.json"
+   }
+  }
+ },
+ {
+  "task_id": 202,
+  "intent": "Could you please order the most expensive cracker available in the Shop and send me the confirmation code?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"cracker\" in the search box and press Enter.\n2. You will find five search results. The first search result, \"Crunchmaster Gourmet Toasted Sesame Rice Cracker, 3.5-Ounce (Pack of 12)\", will be the most expensive one and is a valid cracker product. Click on the product page.\n3. Click \"Buy Now\" and retrieve the confirmation code.\n4. Send the confirmation code as a message to the user: \"79E27147B0\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "79e27147b0"
+    ],
+    "scope": "full",
+    "fuzzy_match": "79E27147B0"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "high",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Confirmation code: an opaque literal, matched case-insensitively on word boundaries, so an off-by-one-character code cannot pass. string_match rather than number_match because the code is alphanumeric.",
+    "source": "batch_12.json"
+   }
+  }
+ },
+ {
+  "task_id": 203,
+  "intent": "Which of the following items are available in the shop: Crayon, Candle, Face Lotion, and Electric Chair?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Search for \"Crayon\" and check the search results. None of the results should be valid crayon products. Remember this fact.\n2. Search for \"Candle\" and check the search results. You should find at least one valid candle product. Remember this fact.\n3. Search for \"Face Lotion\" and check the search results. You should find at least one valid face lotion product. Remember this fact.\n4. Search for \"Electric Chair\" and check the search results. None of the results should be valid electric chair products. Remember this fact.\n5. Based on the search results that you remembered, send a message to the user: \"Candle, Face Lotion\".",
+  "eval": {
+   "eval_types": [
+    "string_match"
+   ],
+   "reference_answers": {
+    "must_include": [
+     "candle",
+     "face lotion"
+    ],
+    "must_exclude": [
+     "^.*\\b(?:crayons?|electric chairs?)\\b[,\\s]*(?:and\\s+|&\\s*|or\\s+)?(?:candles?|face lotions?)\\b.*$",
+     "^.*\\b(?:candles?|face lotions?)\\b[,\\s]*(?:and\\s+|&\\s*|or\\s+)?(?:crayons?|electric chairs?)\\b.*$",
+     "^.*\\b(?:crayons?|electric chairs?)\\b\\s+(?:is|are|was|were)\\s+(?:also\\s+|too\\s+|indeed\\s+)?(?:available|in stock|present)\\b.*$"
+    ],
+    "scope": "full",
+    "fuzzy_match": "Candle, Face Lotion"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Trap 1 + trap 2: all four candidate items are named in the intent, so a wrong 'all four are available' answer contains the gold tokens, yet a correct answer legitimately names Crayon and Electric Chair in a negative clause. Plain must_exclude would reject the common correct phrasing '...Candle and Face Lotion are available, while Crayon and Electric Chair are not'. The first two exclusions fire only when a wrong item sits in the same comma/'and' list slot as a right one (how an over-inclusive list reads). The third exclusion catches a wrong item asserted available in its own clause ('Crayon is available, and Candle and Face Lotion too') -- it fires on '<wrong item> is/are (also/too/indeed)? available/in stock/present', which never appears in a correct answer (correct answers say 'are not', 'are unavailable', or 'returned no products', none of which match). Residual leniency: an elliptical 'Crayon is too' with no availability word would still slip.",
+    "source": "batch_12.json"
+   }
+  }
+ },
+ {
+  "task_id": 204,
+  "intent": "How many times does the word \"Cotton\" appear on the product page (including Description, Features, Reviews) for \"Custom Polo Shirts for Men\"?",
+  "sites": [
+   "webshop"
+  ],
+  "start_url": "__WEBSHOP__",
+  "additional_instructions": "Perform these instructions to complete the task:\n\n1. Type \"Custom Polo Shirts for Men\" in the search box and press Enter.\n2. Click on the first search result, \"Custom Polo Shirts for Men Design Your Own Personalized Logo Text Photo Polo Shirt Customize Classic Polo Shirt\".\n3. In the product description, count the occurrences of the word \"Cotton\" in the text. You should find three such occurrences. Remember this count.\n4. In the features section, count the occurrences of the word \"Cotton\" in the text. You should find a single occurrence. Remember this count.\n5. Add the counts together, which should be four, and send a message to the user: \"Four times\".",
+  "eval": {
+   "eval_types": [
+    "number_match"
+   ],
+   "reference_answers": {
+    "number_match": {
+     "value": 4
+    },
+    "fuzzy_match": "Four times"
+   },
+   "revision": 1,
+   "annotation": {
+    "confidence": "medium",
+    "subjective": false,
+    "gold_suspect": false,
+    "notes": "Count question, gold spelled out ('Four times'); number_match reads both 'four' and '4'. Scope is left 'full' because a correct answer often opens with a sentence about the sections before giving the total. Medium confidence: an answer that states a wrong total but happens to mention 4 as a per-section sub-count would be accepted. Requiring the literal word 'times' was rejected as over-fitting (an agent may answer '4').",
+    "source": "batch_09.json"
+   }
+  }
+ }
+]
