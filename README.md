@@ -46,6 +46,33 @@ Full table: [`results/summary.md`](results/summary.md); write-up: [`report/main.
 
 ![success by drift](results/fig_fragility.png)
 
+### Real UI drift: TimeWarp Shop
+
+Scripts compiled from TimeWarp's published GPT-5 runs on its 2000-era shop, replayed on the
+2005 / 2010 / 2015 / 2025 / classic redesigns (37 tasks x 5 versions = 185 runs per condition;
+Flash-Lite for every LLM role). Full table: [`results/tw_summary.md`](results/tw_summary.md).
+
+| Policy | Success | Silent | Tokens/run | $ / 1k runs |
+|---|---|---|---|---|
+| Naive replay + reader | 2.2% | 1.6% | 30 | 0.01 |
+| Tier 0, learned matcher (rank only; trained on MiniWoB++) | 20.0% | 15.7% | 1,375 | 0.36 |
+| Tiers 0-2 | 29.7% | 14.1% | 5,194 | 1.58 |
+| **Tiers 0-2, escalate when the reader answers "N/A"** | **40.5%** | 14.1% | 7,707 | 2.35 |
+| LLM on every run (same model and harness) | 22.2% | 0% | 22,217 | 6.46 |
+
+The learned matcher's scores are miscalibrated on the new site but its ranking transfers; the reader's
+"N/A" is a free signal to escalate.
+
+Setup (one-off): clone `sparklabutah/timewarp` into `third_party/timewarp`, download the shop data from
+its Hugging Face dataset, build the Lucene index (`env/webshop/search_engine`), and download the GPT-5
+traces into `third_party/tw_traces`. Then:
+
+```bash
+python -m replayheal.timewarp.run compile                    # re-execute GPT-5 traces on version 1 and compile
+python -m replayheal.timewarp.run replay --out results/tw_runs_a.csv
+python scripts/tw_analysis.py
+```
+
 ## How it works
 
 ```

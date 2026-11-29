@@ -1,0 +1,14 @@
+condition,task,version,reward,outcome,tokens,llm_calls,dollars,seconds,max_tier,n_healed,n_failed,first_fail_reason,heal_tiers,answer
+llm_every_run,168,5,0.0,loud_failure,46822,15,0.12252299999999998,71.2,-1,,,,,
+llm_every_run,169,5,0.0,loud_failure,40169,15,0.11159849999999999,66.5,-1,,,,,
+llm_every_run,170,5,0.0,loud_failure,62051,15,0.1710315,92.6,-1,,,,,
+llm_every_run,171,5,0.0,loud_failure,58181,15,0.17569650000000003,87.7,-1,,,,,
+llm_every_run,172,5,0.0,loud_failure,50663,15,0.143712,76.0,-1,,,,,
+llm_every_run,173,5,0.0,loud_failure,78028,15,0.24476700000000004,110.6,-1,,,,,
+llm_every_run,174,5,0.0,loud_failure,61156,15,0.159354,76.9,-1,,,,,
+llm_every_run,175,5,0.0,loud_failure,53593,15,0.1443795,75.5,-1,,,,,
+llm_every_run,176,5,0.0,loud_failure,44551,15,0.17982150000000002,99.6,-1,,,,,
+llm_every_run,177,5,0.0,loud_failure,43184,15,0.122901,68.4,-1,,,,,
+llm_every_run,178,5,0.0,loud_failure,42602,15,0.1295805,79.0,-1,,,,,
+llm_every_run,179,5,0.0,loud_failure,46957,15,0.12401550000000001,67.5,-1,,,,,
+llm_every_run,180,5,1.0,success,54953,11,0.17846700000000004,82.3,-1,,,,,"Yes, Goya Foods wafers are marketed as a Latino snack."

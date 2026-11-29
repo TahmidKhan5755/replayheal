@@ -156,7 +156,8 @@ def _capture(ep, pages: dict, limit: int = 4000):
 
 
 class Replayer:
-    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False, probe=None, reader=None):
+    def __init__(self, healer=None, verifier=None, act_on_verifier: bool = False, probe=None, reader=None,
+                 escalate_on_na: bool = False):
         self.healer = healer
         self.verifier = verifier
         # if True, a "no" verdict before the final step hands control to Tier 2 instead of committing
@@ -166,6 +167,8 @@ class Replayer:
         # question-answering tasks: reader(goal, page_texts) -> (answer, usage) for the final "answer" step;
         # without a reader the recorded answer is replayed verbatim (an answer cache)
         self.reader = reader
+        # question answering: when the reader finds no answer in the replayed pages, hand over to Tier 2
+        self.escalate_on_na = escalate_on_na
 
     def run(self, script: Script, ep) -> ReplayResult:
         t0 = time.time()
@@ -203,6 +206,20 @@ class Replayer:
                     res.tokens += u.tokens
                     res.llm_calls += u.calls
                     res.dollars += u.dollars
+                    if (self.escalate_on_na and text.strip().upper().startswith("N/A") and self.healer is not None
+                            and getattr(self.healer, "explore_llm", None) is not None):
+                        # the replayed pages do not contain the answer: a free, explicit failure signal
+                        th = time.time()
+                        t2 = self.healer.takeover(script, i, ep, slots,
+                                                  "The pages visited so far do not contain the answer.")
+                        res.tokens += t2.tokens
+                        res.llm_calls += t2.llm_calls
+                        res.dollars += t2.dollars
+                        res.max_tier = max(res.max_tier, 2)
+                        res.steps.append(StepLog(i, "healed" if t2.ok else "failed", "reader_na", 2, t2.tokens,
+                                                 time.time() - th))
+                        aborted = not t2.ok
+                        break
                 else:
                     text = step.value or ""
                 ep.send_answer(text)

@@ -1,0 +1,223 @@
+condition,task,version,reward,outcome,tokens,llm_calls,dollars,seconds,max_tier,n_healed,n_failed,first_fail_reason,heal_tiers,answer
+t012_na,168,1,0.0,loud_failure,20752,11,0.005799250000000001,31.9,2,0,1,reader_na,2,
+t012_na,168,2,0.0,loud_failure,26568,14,0.007499499999999999,22.8,2,4,1,not_found,"1,1,0,1,2",
+t012_na,168,3,1.0,success,4019,5,0.0012585,9.3,1,4,0,not_found,"1,1,1,1","The unique sizes available are 42W x 32L for the men's jeans and small, medium, large, x-large, and xx-large for the women's jeans."
+t012_na,168,4,0.0,loud_failure,18386,13,0.0052915,33.5,2,4,1,not_found,"1,1,0,0,2",
+t012_na,168,5,0.0,loud_failure,13403,14,0.0041245000000000006,25.7,2,3,1,not_found,"1,1,1,2",
+t012_na,168,6,0.0,loud_failure,6473,13,0.0023495,19.1,2,2,1,not_found,"1,1,2",
+t012_na,169,1,1.0,success,1582,1,0.0004205,6.0,-1,0,0,,,"Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+t012_na,169,2,1.0,success,14987,9,0.00419425,19.0,2,4,0,not_found,"1,1,0,2","The available colors for the Men's Running Tennis shoes are black, grey, and khaki."
+t012_na,169,3,1.0,success,2990,4,0.0009,7.6,1,3,0,not_found,"1,1,1","Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+t012_na,169,4,1.0,success,6182,6,0.00182425,12.6,2,4,0,not_found,"1,1,0,2","The available colors for the Men's Running Tennis shoes are black, grey, and khaki."
+t012_na,169,5,1.0,success,3763,4,0.0010995,7.7,1,3,0,not_found,"1,1,1","The available colors for the Men's Running Tennis Blade Shoes are black, grey, and khaki."
+t012_na,169,6,1.0,success,4981,7,0.00163275,16.2,2,2,0,not_found,"1,2","The available colors for the Men's Running Tennis shoes are black, grey, and khaki."
+t012_na,170,1,0.0,loud_failure,35685,11,0.009727500000000002,39.5,2,0,1,reader_na,2,
+t012_na,170,2,0.0,loud_failure,17317,11,0.005015500000000001,21.0,2,7,1,not_found,"1,1,0,0,1,1,0,2","Yes, both the FIN86 Men's Elastic High Waisted Shorts and the Yinimo Men's Gym Shorts are made of the same material, which is polyester."
+t012_na,170,3,0.0,loud_failure,27838,21,0.00827575,40.6,2,10,1,not_found,"1,1,1,1,1,1,1,1,1,1,2",
+t012_na,170,4,0.0,loud_failure,16985,13,0.0051199999999999996,31.3,2,3,1,not_found,"1,1,0,2",
+t012_na,170,5,0.0,loud_failure,19637,15,0.005888000000000001,28.9,2,4,1,not_found,"1,1,1,1,2",
+t012_na,170,6,0.0,loud_failure,9425,11,0.0029475,17.3,2,0,1,not_found,2,
+t012_na,171,1,0.0,silent_failure,3457,1,0.00091175,10.6,-1,0,0,,,"No, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which is shorter than the 6 ft (1.8 m) Kodak HDMI Mini Cable."
+t012_na,171,2,1.0,success,15544,9,0.004561,14.9,2,4,0,not_found,"1,1,0,2","Yes, the longest variant of the Lindy DisplayPort to HDMI cable (3 meters) exceeds the length of the longest variant of the Kodak HDMI Mini Cable (1.8 meters)."
+t012_na,171,3,0.0,silent_failure,6170,7,0.0018875,11.2,1,6,0,not_found,"1,1,1,1,1,1","No, the longest variant of the Lindy DisplayPort to HDMI cable is 5 meters (approximately 16.4 feet), which is shorter than the 6-foot (1.8-meter) Kodak HDMI Mini Cable."
+t012_na,171,4,0.0,loud_failure,17057,15,0.005255500000000001,34.0,2,6,1,not_found,"1,1,0,1,1,0,2",
+t012_na,171,5,0.0,loud_failure,20872,17,0.0062942499999999995,38.1,2,6,1,not_found,"1,1,1,1,1,1,2",
+t012_na,171,6,1.0,success,4970,7,0.0017250000000000002,13.5,2,2,0,not_found,"1,2","Yes, the longest variant of the Lindy DisplayPort to HDMI cable (2 meters) exceeds the length of the longest variant of the Kodak HDMI Mini Cable (1.8 meters)."
+t012_na,172,1,0.0,loud_failure,23263,11,0.006538250000000001,27.4,2,0,1,reader_na,2,
+t012_na,172,2,0.0,loud_failure,22228,13,0.006359500000000001,28.7,2,2,1,not_found,"1,1,2",
+t012_na,172,3,0.0,loud_failure,17447,13,0.0051555,29.5,2,2,1,not_found,"1,1,2",
+t012_na,172,4,0.0,loud_failure,23310,13,0.00681125,29.1,2,2,1,not_found,"1,1,2",
+t012_na,172,5,0.0,loud_failure,15397,13,0.004973,30.5,2,2,1,not_found,"1,1,2",
+t012_na,172,6,0.0,loud_failure,8810,11,0.0029175,27.3,2,0,1,reader_na,2,
+t012_na,173,1,1.0,success,2093,1,0.000552,6.9,-1,0,0,,,"14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t012_na,173,2,0.0,loud_failure,23824,13,0.0066384999999999994,30.9,2,3,1,not_found,"1,1,0,2",
+t012_na,173,3,1.0,success,3518,4,0.00104075,8.2,1,3,0,not_found,"1,1,1","14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t012_na,173,4,0.0,loud_failure,14122,13,0.004373,31.1,2,3,1,not_found,"1,1,0,2",
+t012_na,173,5,0.0,loud_failure,18464,15,0.00545475,37.6,2,4,1,not_found,"1,1,1,1,2",
+t012_na,173,6,1.0,success,3284,4,0.00104725,7.9,2,1,0,not_found,2,There are 14 grams of protein in a standard serving of Schoolyard cheese puffs.
+t012_na,174,1,1.0,success,2211,1,0.0005915,6.8,-1,0,0,,,"No, it is not recommended to dry clean them because the product description states they are easy to care for by machine washing in cold water or hand washing."
+t012_na,174,2,1.0,success,3692,4,0.00110425,8.9,2,4,0,not_found,"1,1,0,2",The product description does not provide information regarding whether the Burband Women's High Waist Bike Shorts should be dry cleaned.
+t012_na,174,3,1.0,success,5016,5,0.00150275,9.6,2,4,0,not_found,"1,1,1,2","No, it is not recommended to dry clean the Burband Women's High Waist Bike Shorts. The product description states they are easy to care for and can be machine washed in cold water or hand washed."
+t012_na,174,4,0.0,loud_failure,13117,13,0.004234249999999999,31.3,2,3,1,not_found,"1,1,0,2",
+t012_na,174,5,1.0,success,6666,6,0.0019665,11.2,2,5,0,not_found,"1,1,1,1,2","No, it is not recommended to dry clean the Burband Women's High Waist Bike Shorts. The product description states they are easy to care for and should be machine washed in cold water or hand washed."
+t012_na,174,6,1.0,success,3644,4,0.0011610000000000001,7.9,2,1,0,not_found,2,"No, it is not recommended to dry clean them; the description states they are easy to care for and can be machine washed in cold water or hand washed."
+t012_na,175,1,1.0,success,2426,1,0.00063275,7.0,-1,0,0,,,"Yes, the description specifies that the material is 90% Polyester and 10% Cotton."
+t012_na,175,2,1.0,success,3762,4,0.00109175,8.4,2,4,0,not_found,"1,1,0,2","Yes, the description mentions that the material is high-quality cotton, polyester, and spandex."
+t012_na,175,3,1.0,success,3837,4,0.0011105,8.3,1,3,0,not_found,"1,1,1","Yes, the description states the material is 90% Polyester and 10% Cotton."
+t012_na,175,4,0.0,loud_failure,13257,13,0.004073,30.9,2,3,1,not_found,"1,1,0,2",
+t012_na,175,5,1.0,success,5587,5,0.0015905,9.8,1,4,0,not_found,"1,1,1,1","Yes, the description states that the material is 90% Polyester and 10% Cotton."
+t012_na,175,6,0.0,silent_failure,1825,2,0.000545,6.6,1,1,0,not_found,1,"No, the description for the XXBR Summer T-shirts does not mention the material type."
+t012_na,176,1,1.0,success,1784,1,0.00050475,6.9,-1,0,0,,,"$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+t012_na,176,2,0.0,loud_failure,2389,4,0.00086225,7.4,2,2,1,not_found,"1,1,2",The most expensive bookshelf is $179.82.
+t012_na,176,3,1.0,success,3762,5,0.00119425,9.1,1,4,0,not_found,"1,1,1,1","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive bookshelf listed."
+t012_na,176,4,0.0,loud_failure,4863,5,0.00164075,9.3,2,2,1,not_found,"1,1,2","The most expensive bookshelf on the page is the YITAHOME 5 Tier Bookshelf, priced at $159.99."
+t012_na,176,5,1.0,success,4314,5,0.00129475,9.5,1,4,0,not_found,"1,1,1,1","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive bookshelf listed."
+t012_na,176,6,0.0,loud_failure,1806,3,0.00067025,6.3,2,1,1,not_found,"1,2",The price of the most expensive bookshelf is $179.82.
+t012_na,177,1,1.0,success,2319,1,0.000596,9.0,-1,0,0,,,30 days is the quality warranty period for the replacement remote.
+t012_na,177,2,1.0,success,12579,9,0.003546,14.8,2,5,0,not_found,"1,1,0,1,2",The warranty period for the Samsung remote for the UN85S9VF model is 30 days.
+t012_na,177,3,1.0,success,4199,5,0.00126475,10.4,1,4,0,not_found,"1,1,1,1",30 days is the quality warranty period for the replacement remote.
+t012_na,177,4,0.0,loud_failure,11864,13,0.0036922500000000002,32.3,2,3,1,not_found,"1,1,0,2",
+t012_na,177,5,1.0,success,3392,6,0.00115675,9.7,2,5,0,not_found,"1,1,1,1,2",The warranty period for the Samsung remote for the UN85S9VF model is 30 days.
+t012_na,177,6,1.0,success,3063,4,0.00103575,7.8,2,1,0,not_found,2,The warranty period for the Samsung remote for the UN85S9VF model is 30 days.
+t012_na,178,1,1.0,success,2098,1,0.0005495,6.9,-1,0,0,,,"No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+t012_na,178,2,1.0,success,14477,9,0.00407675,21.3,2,4,0,not_found,"1,1,0,2","No, the Samsung remote for the UN85S9VFXZA model does not contain batteries."
+t012_na,178,3,1.0,success,3505,4,0.0010374999999999998,8.7,1,3,0,not_found,"1,1,1","No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+t012_na,178,4,0.0,loud_failure,12087,13,0.003710499999999999,30.5,2,3,1,not_found,"1,1,0,2",
+t012_na,178,5,1.0,success,4706,5,0.0013927499999999999,10.1,1,4,0,not_found,"1,1,1,1","No, the remote does not contain batteries, as the product description explicitly states that batteries and the manual are not included."
+t012_na,178,6,1.0,success,2972,4,0.0009655,7.9,2,1,0,not_found,2,"No, the Samsung remote for the UN85S9VFXZA model does not contain batteries."
+t012_na,179,1,1.0,success,2116,1,0.000559,6.7,-1,0,0,,,75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+t012_na,179,2,0.0,loud_failure,4083,4,0.00116575,8.1,2,3,1,not_found,"1,1,0,2",The Yinimo Men's Gym Shorts are made from premium and super soft polyester.
+t012_na,179,3,1.0,success,3555,4,0.0010575,8.8,1,3,0,not_found,"1,1,1","75% Polyester and 25% Cotton is the material of the Yinimo Men's Gym Shorts, as stated in the product features."
+t012_na,179,4,0.0,loud_failure,3197,5,0.0012205,13.8,2,3,1,not_found,"1,1,0,2",The Yinimo Men's Gym Shorts are made of 95% Polyester and 5% Spandex.
+t012_na,179,5,0.0,silent_failure,5776,5,0.00163275,9.9,1,4,0,not_found,"1,1,1,1","Polyester is the material of the Yinimo Men's Gym Shorts, as stated in the product information section."
+t012_na,179,6,1.0,success,4426,5,0.00142525,8.4,2,1,0,not_found,2,The Yinimo Men's Gym Shorts are made of 75% Polyester and 25% Cotton.
+t012_na,180,1,1.0,success,1892,1,0.0005005,6.6,-1,0,0,,,"Yes, the product description explicitly suggests looking to Goya Chocolate & Vanilla Wafers for a Latino snack."
+t012_na,180,2,1.0,success,14254,9,0.003997250000000001,19.9,2,4,0,not_found,"1,1,0,2","Yes, the Goya Foods wafers are marketed as a Latino snack, as stated in the product features."
+t012_na,180,3,1.0,success,3267,4,0.0009655,8.3,1,3,0,not_found,"1,1,1","Yes, the product description explicitly mentions that the Goya Chocolate & Vanilla Wafers are for a Latino snack."
+t012_na,180,4,0.0,loud_failure,1875,4,0.00072875,9.8,2,3,1,not_found,"1,1,0,2","The search for ""Goya Foods wafer"" did not return the product page; instead, it led to a computer desk. Therefore, I cannot confirm if the wafer is marketed as a Latino snack."
+t012_na,180,5,1.0,success,4524,5,0.0013085,9.9,1,4,0,not_found,"1,1,1,1","Yes, the product description explicitly mentions them as an option for a Latino snack."
+t012_na,180,6,1.0,success,2835,4,0.0009512500000000001,7.5,2,1,0,not_found,2,"Yes, the Goya Foods wafer is marketed as a Latino snack, as stated in the product description."
+t012_na,181,1,1.0,success,928,1,0.000262,4.6,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t012_na,181,2,1.0,success,1341,3,0.00045400000000000003,5.0,1,2,0,not_found,"1,1","1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t012_na,181,3,1.0,success,1667,3,0.000523,5.6,1,2,0,not_found,"1,1","1 jute pouf is available, as indicated by the search results showing only one product matching that description."
+t012_na,181,4,1.0,success,1519,3,0.0005009999999999999,5.9,1,2,0,not_found,"1,1","1 jute pouf is available, as the search results for ""jute pouf"" only include one item matching that description."
+t012_na,181,5,1.0,success,2200,3,0.0006724999999999999,6.5,1,2,0,not_found,"1,1","1 jute pouf is available, as indicated by the search results for ""jute pouf"" which show only one matching product."
+t012_na,181,6,1.0,success,364,1,0.000121,4.8,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t012_na,182,1,0.0,silent_failure,1256,1,0.000339,4.8,-1,0,0,,,"10 results are shown for the search term ""socks,"" though not all items listed are socks."
+t012_na,182,2,0.0,loud_failure,3273,4,0.0009495,6.1,2,2,1,not_found,"1,1,2",There are 10 socks available in the shop.
+t012_na,182,3,0.0,loud_failure,17277,13,0.0051855,29.6,2,2,1,not_found,"1,1,2",
+t012_na,182,4,0.0,silent_failure,1743,3,0.0005295,6.0,1,2,0,not_found,"1,1",10 results are shown for socks in the shop.
+t012_na,182,5,0.0,silent_failure,2533,3,0.00072075,6.5,1,2,0,not_found,"1,1","10 results are shown for socks in the shop, according to the search results page."
+t012_na,182,6,0.0,silent_failure,626,1,0.00017525,4.3,-1,0,0,,,"10 results are displayed on the page for the search term ""socks""."
+t012_na,183,1,1.0,success,870,1,0.00025625,4.6,-1,0,0,,,"4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t012_na,183,2,1.0,success,1292,3,0.0004505,5.0,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the total results count on the search results page."
+t012_na,183,3,1.0,success,1632,3,0.0005217500000000001,6.2,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+t012_na,183,4,1.0,success,1429,3,0.00048475,6.2,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t012_na,183,5,1.0,success,2196,3,0.00068275,6.5,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+t012_na,183,6,1.0,success,326,1,0.0001015,4.9,-1,0,0,,,"4 results appear because the search page explicitly states ""Total results: 4""."
+t012_na,184,1,0.0,loud_failure,25747,11,0.007049249999999999,25.0,2,1,1,not_found,"0,2",
+t012_na,184,2,0.0,loud_failure,3602,5,0.0011755,10.3,2,2,1,not_found,"1,1,2","Yes, a red HDMI cable is available. The order has been placed, and the confirmation code is 0A4B22C573."
+t012_na,184,3,0.0,silent_failure,5106,7,0.0015752499999999998,11.0,1,6,0,not_found,"1,1,1,1,1,1","Yes, a red HDMI cable is available, and the confirmation code for your order is 0A4B22C573."
+t012_na,184,4,1.0,success,8029,8,0.0024185,12.1,2,3,0,not_found,"1,1,2","Yes, a red HDMI cable is available. The order has been placed, and the confirmation code is 60BD1183D8."
+t012_na,184,5,0.0,silent_failure,6115,7,0.0018450000000000003,11.7,1,6,0,not_found,"1,1,1,1,1,1","Yes, a red HDMI cable is available, and the confirmation code for your order is 0A4B22C573."
+t012_na,184,6,0.0,loud_failure,12893,11,0.0037932499999999997,22.7,2,0,1,not_found,2,
+t012_na,185,1,1.0,success,1262,1,0.00034675,4.6,-1,0,0,,,"2 rugs are available to buy, as the search results for ""rugs"" only contain two items that are actually rugs."
+t012_na,185,2,0.0,silent_failure,1545,3,0.0005287499999999999,5.4,1,2,0,not_found,"1,1","8 rugs are listed in the search results, although the list includes items that are not rugs, such as tablets and phone cases."
+t012_na,185,3,0.0,silent_failure,1954,3,0.00059475,5.9,1,2,0,not_found,"1,1","8 rugs are available to buy, as indicated by the search results page showing 8 results for the term ""rugs."""
+t012_na,185,4,0.0,silent_failure,1701,3,0.0005415,6.1,1,2,0,not_found,"1,1","8 rugs are shown in the search results, although the list includes items that are not actually rugs."
+t012_na,185,5,0.0,silent_failure,2454,3,0.0007185,6.8,1,2,0,not_found,"1,1","8 rugs are available to buy, as indicated by the search results page."
+t012_na,185,6,0.0,silent_failure,588,1,0.00017075,4.8,-1,0,0,,,"8 rugs are available to buy, as indicated by the total results count on the search page."
+t012_na,186,1,0.0,silent_failure,1263,1,0.0003545,5.1,-1,0,0,,,"No, the shop does not list a bikini that includes a wrap skirt, as the search results only show separate wrap skirts intended as swimwear cover-ups."
+t012_na,186,2,0.0,silent_failure,1562,3,0.0005005000000000001,5.3,1,2,0,not_found,"1,1","No, the shop only lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t012_na,186,3,0.0,silent_failure,2040,3,0.00063375,6.7,1,2,0,not_found,"1,1","No, the shop does not list a bikini that includes a wrap skirt, as the items found are either separate cover-up skirts or bikinis without skirts."
+t012_na,186,4,0.0,silent_failure,1835,3,0.0005775,6.5,1,2,0,not_found,"1,1","No, the shop only lists wrap skirts as beach cover-ups to be worn with swimwear, not as part of a bikini set."
+t012_na,186,5,0.0,silent_failure,2605,3,0.00078,6.4,1,2,0,not_found,"1,1","No, the shop lists wrap skirts as beach sarong cover-ups for bikinis, but does not offer a bikini that includes a wrap skirt as part of the set."
+t012_na,186,6,0.0,silent_failure,613,1,0.0001795,4.9,-1,0,0,,,"No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t012_na,187,1,1.0,success,3639,2,0.0010135,5.6,2,1,0,reader_na,2,"No, you cannot purchase the Dota 2 video game from this shop as it is not available in the search results."
+t012_na,187,2,1.0,success,3799,4,0.001131,6.1,2,3,0,not_found,"1,1,2","No, you cannot purchase the Dota 2 video game from this shop as it is not available in the search results."
+t012_na,187,3,1.0,success,3663,4,0.00107075,7.0,2,3,0,not_found,"1,1,2","No, Dota 2 is not available for purchase in this shop."
+t012_na,187,4,1.0,success,2000,3,0.0006125,5.6,1,2,0,not_found,"1,1","No, the search results for ""dota 2"" do not include the video game."
+t012_na,187,5,1.0,success,3871,4,0.001144,7.6,2,3,0,not_found,"1,1,2","No, you cannot purchase the Dota 2 video game from this shop as it does not appear in the search results."
+t012_na,187,6,1.0,success,4308,4,0.0013195,12.1,2,1,0,reader_na,2,"No, the Dota 2 video game is not available for purchase in this shop."
+t012_na,188,1,1.0,success,1364,1,0.00037225,4.6,-1,0,0,,,"0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+t012_na,188,2,1.0,success,1632,3,0.00051425,4.9,1,2,0,not_found,"1,1","0, as the search results for ""electric scooter"" do not contain any electric scooters."
+t012_na,188,3,0.0,loud_failure,17613,13,0.0054582499999999996,32.8,2,2,1,not_found,"1,1,2",
+t012_na,188,4,1.0,success,1892,3,0.0005967500000000001,6.5,1,2,0,not_found,"1,1","0 electric scooters are available, as the search results for ""electric scooter"" return only unrelated items like electric blankets, brushes, and heaters."
+t012_na,188,5,0.0,loud_failure,7924,7,0.002921,18.2,2,2,1,not_found,"1,1,2",I am unable to find the specific count of electric scooters on the current page. Please provide more information or check if the search results are fully loaded.
+t012_na,188,6,1.0,success,698,1,0.00020325,4.6,-1,0,0,,,"0 electric scooters are available, as the search results for ""electric scooter"" contain only other types of electric products."
+t012_na,189,1,0.0,loud_failure,22223,11,0.0063145,28.6,2,0,1,reader_na,2,
+t012_na,189,2,0.0,loud_failure,25639,13,0.007207250000000001,30.0,2,2,1,not_found,"1,1,2",
+t012_na,189,3,1.0,success,2093,3,0.000627,6.0,1,2,0,not_found,"1,1","No, the shop does not list a Nintendo Switch console, only a travel case for the console."
+t012_na,189,4,1.0,success,12574,8,0.00361225,17.2,2,3,0,not_found,"1,1,2",I could not find any Nintendo Switch console in the shop; the search results only returned accessories and unrelated items.
+t012_na,189,5,1.0,success,2588,3,0.0007682499999999999,6.4,1,2,0,not_found,"1,1","No, the shop does not contain a Nintendo Switch console, only a travel case for the console."
+t012_na,189,6,1.0,success,684,1,0.00019475,4.4,-1,0,0,,,"No, the shop only lists a Nintendo Switch travel case and various unrelated electronic and home items."
+t012_na,190,1,1.0,success,3759,3,0.0010985,10.9,2,1,0,postcondition_failed,2,The order is complete and the completion code is D56D67298E.
+t012_na,190,2,0.0,loud_failure,3208,5,0.001042,9.1,2,3,1,not_found,"1,1,0,2",The order is complete and the completion code is 8B9D2EFD8C.
+t012_na,190,3,0.0,silent_failure,4202,6,0.0013605,9.3,1,5,0,not_found,"1,1,1,1,1","8B9D2EFD8C is the completion code for the myhehthw Women's High Waisted Jeans, which are available in x-large for $22.99 to $25.99."
+t012_na,190,4,0.0,loud_failure,8592,9,0.002653,20.8,2,3,1,not_found,"1,1,0,2",The order is complete and the completion code is BD201CD5AF.
+t012_na,190,5,0.0,silent_failure,5126,6,0.0015415,10.5,1,5,0,not_found,"1,1,1,1,1","8B9D2EFD8C is the completion code for the myhehthw Women's High Waisted Jeans, which are available in x-large for $22.99 to $25.99."
+t012_na,190,6,0.0,loud_failure,7972,11,0.0027629999999999994,18.9,2,0,1,not_found,2,
+t012_na,191,1,1.0,success,2777,2,0.000763,8.4,2,1,0,reader_na,2,The order has been placed successfully. Your completion code is C3E75E329A.
+t012_na,191,2,1.0,success,2941,5,0.00099525,8.0,2,4,0,not_found,"1,1,0,2",The order for the cookies has been placed successfully. Your completion code is C3E75E329A.
+t012_na,191,3,1.0,success,3611,5,0.0011515,8.2,1,4,0,not_found,"1,1,1,1","C3E75E329A is the completion code for your order of Lillys Baking Company Cookies, which are priced at $4.99."
+t012_na,191,4,0.0,loud_failure,2844,4,0.0008835,9.4,2,3,1,not_found,"1,1,0,2",The order has been placed successfully. Your completion code is 591412E8BA.
+t012_na,191,5,1.0,success,4179,5,0.0012935,8.6,1,4,0,not_found,"1,1,1,1","C3E75E329A is the completion code for your order of Lillys Baking Company Cookies, which are priced at $4.99."
+t012_na,191,6,1.0,success,2636,4,0.00092525,8.2,2,1,0,not_found,2,The order is complete. Your completion code is C3E75E329A.
+t012_na,192,1,1.0,success,3411,1,0.000929,18.8,-1,0,0,,,"The confirmation codes are B644DDC66C for the Welch's Orange Pineapple Juice, 1069AE6414 for the Stirrings Simple Classic Cocktail Mix Mojito, and 1A2ED223B7 for the Italian Basil Pesto."
+t012_na,192,2,0.0,loud_failure,24437,13,0.006828000000000002,21.8,2,3,1,not_found,"1,1,0,2",
+t012_na,192,3,0.0,loud_failure,10290,15,0.00347875,21.7,2,4,1,not_found,"1,1,1,1,2",
+t012_na,192,4,0.0,loud_failure,16951,13,0.00502525,32.0,2,3,1,not_found,"1,1,0,2",
+t012_na,192,5,0.0,loud_failure,8699,15,0.0030684999999999996,24.1,2,4,1,not_found,"1,1,1,1,2",
+t012_na,192,6,0.0,loud_failure,3669,5,0.00128725,9.8,2,0,1,not_found,2,"The confirmation codes for your orders are: Welch's Orange Pineapple Juice (B644DDC66C), Stirrings Simple Classic Cocktail Mix Mojito (8888888888), and Italian Basil Pesto (9999999999)."
+t012_na,193,1,1.0,success,3674,3,0.0010685,12.3,2,1,0,postcondition_failed,2,The order for the Romwe wrap skirt (medium) has been placed successfully. Your confirmation code is 3105FF1662.
+t012_na,193,2,0.0,loud_failure,3388,6,0.00113575,9.0,2,4,1,not_found,"1,1,1,0,2",The order for the Romwe wrap skirt has been placed successfully. Your confirmation code is EFBFB6B826.
+t012_na,193,3,0.0,loud_failure,5148,8,0.00164825,11.9,2,6,1,not_found,"1,1,1,1,1,1,2",The order for the Romwe wrap skirt has been placed successfully. Your confirmation code is 9DFBE64865.
+t012_na,193,4,1.0,success,7986,10,0.0025852500000000003,21.7,2,5,0,not_found,"1,1,1,0,2",The order for the Romwe wrap skirt in medium has been placed. Your confirmation code is 3105FF1662.
+t012_na,193,5,0.0,silent_failure,5089,7,0.0015972500000000001,12.2,1,6,0,not_found,"1,1,1,1,1,1",9DFBE64865 is the confirmation code for your order of the Romwe Women's Ruffle Hem Beach Cover Up Chiffon Swimsuit Wrap Skirt in size medium.
+t012_na,193,6,0.0,loud_failure,6395,8,0.00208125,15.9,2,0,1,not_found,2,The order for the Romwe wrap skirt has been placed successfully. Your confirmation code is 9DFBE64865.
+t012_na,194,1,0.0,loud_failure,25845,11,0.0071275,25.4,2,0,1,postcondition_failed,2,
+t012_na,194,2,0.0,loud_failure,13526,12,0.004126500000000001,20.6,2,3,1,not_found,"1,1,0,2","The confirmation codes for the Cravings by Zoe Valentine's Day chocolate variants are: happy birthday truffle chocolate (Order #12345), holiday truffle chocolate (Order #67890), and truffle collection"
+t012_na,194,3,0.0,loud_failure,7294,11,0.0023959999999999997,19.7,2,9,1,not_found,"1,1,1,1,1,1,1,1,1,2","The confirmation codes for the Cravings by Zoe Valentine's Day chocolate variants are: happy birthday truffle chocolate (62B82A8A31), holiday truffle chocolate (72C83B9B41), and truffle collection cho"
+t012_na,194,4,0.0,loud_failure,12523,13,0.00391825,30.9,2,3,1,not_found,"1,1,0,2",
+t012_na,194,5,0.0,loud_failure,19057,17,0.0059492500000000005,43.3,2,6,1,not_found,"1,1,1,1,1,1,2",
+t012_na,194,6,0.0,loud_failure,10238,12,0.0031819999999999995,23.4,2,1,1,not_found,"1,2",
+t012_na,195,1,0.0,loud_failure,3611,3,0.00107275,11.1,2,0,1,postcondition_failed,2,The confirmation code for the skirt is 73A46F8F3F.
+t012_na,195,2,0.0,loud_failure,14301,10,0.004059,15.8,2,3,1,not_found,"1,1,0,2",The confirmation code for the skirt is 9DFBE64865.
+t012_na,195,3,0.0,loud_failure,4056,8,0.00140525,10.4,2,5,1,not_found,"1,1,1,1,1,2","The order for the skirt is complete, and the confirmation code is 9DFBE64865."
+t012_na,195,4,0.0,loud_failure,7548,9,0.00236575,20.9,2,3,1,not_found,"1,1,0,2",The confirmation code for the skirt order is 73A46F8F3F.
+t012_na,195,5,0.0,loud_failure,3175,7,0.0011725,10.4,2,5,1,not_found,"1,1,1,1,1,2",The order for the skirt is complete. The confirmation code is 9DFBE64865.
+t012_na,195,6,0.0,loud_failure,9563,12,0.0030269999999999997,23.4,2,1,1,not_found,"1,2",
+t012_na,196,1,0.0,loud_failure,17781,11,0.00501525,28.8,2,0,1,reader_na,2,
+t012_na,196,2,0.0,loud_failure,24154,13,0.0067685,29.9,2,3,1,not_found,"1,1,0,2",
+t012_na,196,3,0.0,loud_failure,16999,14,0.0050272500000000005,30.3,2,3,1,not_found,"1,1,1,2",
+t012_na,196,4,0.0,loud_failure,12466,13,0.0037890000000000007,29.6,2,3,1,not_found,"1,1,0,2",
+t012_na,196,5,0.0,silent_failure,3991,4,0.00116525,8.0,1,3,0,not_found,"1,1,1","36 to 432mm is the focal length range of the stock lens on the Canon PowerShot S3 IS, as stated in the product description."
+t012_na,196,6,0.0,loud_failure,8468,12,0.002862,29.0,2,1,1,not_found,"1,2",
+t012_na,197,1,0.0,silent_failure,1752,1,0.0004705,5.7,-1,0,0,,,"3 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, and white nude."
+t012_na,197,2,0.0,silent_failure,2061,3,0.0006315,6.1,1,3,0,not_found,"1,1,0","1, as the only Nautica headphone product listed is the ""White Nude"" color option, which contains two distinct color names."
+t012_na,197,3,1.0,success,4895,5,0.0015125,8.4,2,4,0,not_found,"1,1,1,2","There are 4 color options for the Nautica headphones that have two distinct visible colors: navy red, navy yellow, white nude, and white off white."
+t012_na,197,4,1.0,success,6632,6,0.001988,14.4,2,4,0,not_found,"1,1,0,2",4
+t012_na,197,5,1.0,success,3708,4,0.00108325,8.6,1,3,0,not_found,"1,1,1","4 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, white nude, and white off white."
+t012_na,197,6,1.0,success,4924,7,0.00165225,16.8,2,2,0,not_found,"1,2",4
+t012_na,198,1,0.0,loud_failure,18961,11,0.00543525,31.5,2,0,1,reader_na,2,
+t012_na,198,2,1.0,success,15523,10,0.00445825,21.8,2,4,0,not_found,"1,1,0,2",The Rifle Scope Mount Camera Adapter is black.
+t012_na,198,3,1.0,success,12949,11,0.0037897499999999997,22.3,2,4,0,not_found,"1,1,1,2",The Rifle Scope Mount Camera Adapter is black.
+t012_na,198,4,0.0,loud_failure,13276,13,0.00411525,31.5,2,3,1,not_found,"1,1,0,2",
+t012_na,198,5,1.0,success,4833,5,0.00139825,8.9,2,4,0,not_found,"1,1,1,2",The Rifle Scope Mount Camera Adapter is black.
+t012_na,198,6,1.0,success,2409,3,0.000786,6.1,2,1,0,not_found,2,The Rifle Scope Mount Camera Adapter is black.
+t012_na,199,1,1.0,success,3573,3,0.001037,11.4,2,1,0,postcondition_failed,2,202AA9AA1D
+t012_na,199,2,0.0,loud_failure,3184,5,0.0010497500000000001,8.8,2,3,1,not_found,"1,1,0,2",A6AB31749B
+t012_na,199,3,0.0,loud_failure,16962,13,0.00544675,20.5,2,2,1,not_found,"1,1,2",
+t012_na,199,4,0.0,loud_failure,6250,8,0.0020725,19.4,2,3,1,not_found,"1,1,0,2",D97F998209
+t012_na,199,5,0.0,silent_failure,5061,6,0.0015552500000000002,10.0,1,5,0,not_found,"1,1,1,1,1",A6AB31749B is the confirmation code for the order of the pink socks.
+t012_na,199,6,0.0,loud_failure,2915,4,0.0010675,8.2,2,0,1,not_found,2,D97F998209
+t012_na,200,1,0.0,loud_failure,13654,9,0.0038872500000000005,24.2,2,0,1,reader_na,2,The body of the 20x50 Binoculars has a rubber finish.
+t012_na,200,2,0.0,loud_failure,14037,13,0.0043605,31.0,2,3,1,not_found,"1,1,0,2",
+t012_na,200,3,0.0,loud_failure,15286,14,0.0046715,32.4,2,3,1,not_found,"1,1,1,2",
+t012_na,200,4,0.0,loud_failure,12388,13,0.0037495000000000002,32.6,2,3,1,not_found,"1,1,0,2",
+t012_na,200,5,0.0,loud_failure,8100,8,0.0027324999999999997,17.3,2,3,1,not_found,"1,1,1,2",The product page does not explicitly state what is written on the body of the 20x50 Binoculars.
+t012_na,200,6,0.0,loud_failure,7335,12,0.00247,29.0,2,1,1,not_found,"1,2",
+t012_na,201,1,0.0,loud_failure,26023,11,0.0070607499999999985,24.4,2,1,1,not_found,"0,2",
+t012_na,201,2,0.0,loud_failure,3702,5,0.0011917499999999999,10.0,2,2,1,not_found,"1,1,2",The order has been placed successfully. The completion code is 63C268154D.
+t012_na,201,3,0.0,silent_failure,4954,7,0.0015485,10.2,1,6,0,not_found,"1,1,1,1,1,1",63C268154D is the completion code for the order of the Spider-Man superhero T-shirt in size Large.
+t012_na,201,4,0.0,loud_failure,6741,7,0.0020065,10.7,2,2,1,not_found,"1,1,2",0B40C43A6E
+t012_na,201,5,0.0,silent_failure,5502,7,0.0016755,11.5,1,6,0,not_found,"1,1,1,1,1,1",63C268154D is the completion code for your order of the Spider-Man superhero T-shirt.
+t012_na,201,6,0.0,loud_failure,14460,11,0.004275,22.3,2,0,1,not_found,2,
+t012_na,202,1,1.0,success,1498,1,0.00042325,6.7,0,1,0,not_found,0,"Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and the confirmation code is 79E27147B0."
+t012_na,202,2,1.0,success,3025,5,0.0010525,7.8,2,3,0,not_found,"1,1,2",The order for the Crunchmaster Gourmet Toasted Sesame Rice Cracker has been placed successfully. Your confirmation code is 79E27147B0.
+t012_na,202,3,1.0,success,3341,5,0.0010890000000000001,8.0,1,4,0,not_found,"1,1,1,1","The confirmation code for the Crunchmaster Gourmet Toasted Sesame Rice Cracker is 79E27147B0, which is the most expensive cracker available at $100.0."
+t012_na,202,4,1.0,success,2756,4,0.000869,8.7,1,3,0,not_found,"1,1,1","Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and your confirmation code is 79E27147B0."
+t012_na,202,5,1.0,success,4020,5,0.0012599999999999998,8.8,1,4,0,not_found,"1,1,1,1","The confirmation code for the Crunchmaster Gourmet Toasted Sesame Rice Cracker, which is the most expensive cracker at $100.00, is 79E27147B0."
+t012_na,202,6,1.0,success,2771,4,0.000974,7.9,2,1,0,not_found,2,"The most expensive cracker has been ordered, and your confirmation code is 79E27147B0."
+t012_na,203,1,0.0,loud_failure,11643,6,0.0033170000000000005,15.5,2,0,1,postcondition_failed,2,"None of the requested items (Crayon, Candle, Face Lotion, and Electric Chair) are available in the shop."
+t012_na,203,2,0.0,loud_failure,27045,12,0.007465,20.2,2,2,1,not_found,"1,1,2",
+t012_na,203,3,0.0,loud_failure,9135,9,0.0028075,13.9,2,3,1,not_found,"1,1,1,2","Crayon, Candle, and Face Lotion are available in the shop, but Electric Chair is not."
+t012_na,203,4,0.0,loud_failure,16012,9,0.004513,20.3,2,1,1,not_found,"1,2","Crayon, Candle, and Face Lotion are available in the shop; Electric Chair is not available."
+t012_na,203,5,0.0,loud_failure,16915,6,0.0050375,14.3,2,1,1,not_found,"1,2","I cannot find a search button on the page to execute the search for ""Candle""."
+t012_na,203,6,0.0,loud_failure,6623,11,0.00221575,18.1,2,0,1,not_found,2,
+t012_na,204,1,0.0,silent_failure,2366,1,0.00062275,17.9,-1,0,0,,,"5 times, as it appears once in the Description title, twice in the Description text, and twice in the Features text."
+t012_na,204,2,0.0,loud_failure,13138,9,0.00378575,14.5,2,4,1,not_found,"1,1,0,1,2","The word ""Cotton"" appears 3 times on the product page."
+t012_na,204,3,1.0,success,6400,9,0.0019775,19.4,1,8,0,not_found,"1,1,1,1,1,1,1,1","6 times, as the word ""Cotton"" appears once in the Description page (Page 4) and five times in the Features page (Page 5)."
+t012_na,204,4,0.0,loud_failure,12595,13,0.00385,31.1,2,3,1,not_found,"1,1,0,2",
+t012_na,204,5,0.0,loud_failure,6515,8,0.0021925,13.4,2,4,1,not_found,"1,1,1,1,2","The word ""Cotton"" appears 3 times on the product page."
+t012_na,204,6,0.0,loud_failure,3596,4,0.00117525,7.7,2,0,1,not_found,2,3

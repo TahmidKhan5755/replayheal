@@ -1,0 +1,1333 @@
+condition,task,version,reward,outcome,tokens,llm_calls,dollars,seconds,max_tier,n_healed,n_failed,first_fail_reason,heal_tiers,answer
+answer_cache,168,1,1.0,success,0,0,0.0,8.5,-1,0,0,,,"small, medium, large, x-large, xx-large"
+naive,168,1,0.0,silent_failure,1901,1,0.000479,9.3,-1,0,0,,,N/A
+t0_hand,168,1,0.0,silent_failure,1901,1,0.000479,7.9,-1,0,0,,,N/A
+t0_learned,168,1,0.0,silent_failure,1901,1,0.000479,8.0,-1,0,0,,,N/A
+t0_learned_rank,168,1,0.0,silent_failure,1901,1,0.000479,7.8,-1,0,0,,,N/A
+t01,168,1,0.0,silent_failure,1901,1,0.000479,7.9,-1,0,0,,,N/A
+answer_cache,168,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,168,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,168,2,0.0,loud_failure,0,0,0.0,6.8,0,4,1,not_found,"0,0,0,0,0",
+t0_learned,168,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,168,2,0.0,loud_failure,0,0,0.0,7.7,0,4,1,not_found,"0,0,0,0,0",
+t01,168,2,0.0,loud_failure,1431,4,0.0005690000000000001,11.0,1,4,1,not_found,"1,1,0,1,1",
+answer_cache,168,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,168,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,168,3,0.0,loud_failure,0,0,0.0,4.7,0,2,1,not_found,"0,0,0",
+t0_learned,168,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,168,3,0.0,silent_failure,2129,1,0.000536,9.8,0,4,0,not_found,"0,0,0,0",N/A
+t01,168,3,1.0,success,4016,5,0.0012565,14.1,1,4,0,not_found,"1,1,1,1","The available sizes are 42W x 32L for the men's jeans and small, medium, large, x-large, and xx-large for the women's jeans."
+answer_cache,168,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,168,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,168,4,0.0,silent_failure,3228,1,0.00081075,9.1,0,4,0,not_found,"0,0,0,0",N/A
+t0_learned,168,4,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,168,4,0.0,silent_failure,3066,1,0.00077025,9.3,0,4,0,not_found,"0,0,0,0",N/A
+t01,168,4,0.0,silent_failure,3468,3,0.0009482500000000001,11.8,1,4,0,not_found,"1,1,0,0",N/A
+answer_cache,168,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,168,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,168,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,168,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,168,5,0.0,loud_failure,0,0,0.0,8.5,0,4,1,not_found,"0,0,0,0,0",
+t01,168,5,0.0,loud_failure,1605,4,0.000625,10.8,1,3,1,not_found,"1,1,1,1",
+answer_cache,168,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,168,6,0.0,loud_failure,0,0,0.0,4.0,-1,0,1,not_found,,
+t0_hand,168,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,168,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,168,6,0.0,loud_failure,0,0,0.0,7.3,0,2,1,not_found,"0,0,0",
+t01,168,6,0.0,loud_failure,1193,3,0.00044824999999999997,9.4,1,2,1,not_found,"1,1,1",
+answer_cache,169,1,1.0,success,0,0,0.0,5.5,-1,0,0,,,"black, grey, khaki"
+naive,169,1,1.0,success,1582,1,0.0004205,6.3,-1,0,0,,,"Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+t0_hand,169,1,1.0,success,1582,1,0.0004205,5.5,-1,0,0,,,"Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+t0_learned,169,1,1.0,success,1582,1,0.0004205,5.5,-1,0,0,,,"Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+t0_learned_rank,169,1,1.0,success,1582,1,0.0004205,5.5,-1,0,0,,,"Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+t01,169,1,1.0,success,1582,1,0.0004205,5.6,-1,0,0,,,"Black, grey, and khaki are the available colors for the Men's Running Tennis Blade Shoes."
+answer_cache,169,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,169,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,169,2,0.0,silent_failure,1273,1,0.000322,6.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,169,2,0.0,loud_failure,0,0,0.0,1.9,0,0,1,not_found,0,
+t0_learned_rank,169,2,0.0,silent_failure,1273,1,0.000322,5.7,0,3,0,not_found,"0,0,0",N/A
+t01,169,2,0.0,silent_failure,1768,3,0.00053575,8.2,1,3,0,not_found,"1,1,0",N/A
+answer_cache,169,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,169,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,169,3,0.0,loud_failure,0,0,0.0,4.5,0,2,1,not_found,"0,0,0",
+t0_learned,169,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,169,3,1.0,success,1856,1,0.000489,7.2,0,3,0,not_found,"0,0,0","The available colors for the Men's Running Tennis Blade Shoes are black, grey, and khaki."
+t01,169,3,1.0,success,2978,4,0.000897,10.4,1,3,0,not_found,"1,1,1","The available colors for the Men's Running Tennis Blade Shoes are black, grey, and khaki."
+answer_cache,169,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,169,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,169,4,0.0,silent_failure,1781,1,0.000449,7.1,0,3,0,not_found,"0,0,0",N/A
+t0_learned,169,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,169,4,0.0,silent_failure,1610,1,0.00040625,7.1,0,3,0,not_found,"0,0,0",N/A
+t01,169,4,0.0,silent_failure,2180,3,0.00063875,10.3,1,3,0,not_found,"1,1,0",N/A
+answer_cache,169,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,169,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,169,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,169,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,169,5,1.0,success,2606,1,0.0006765,7.9,0,3,0,not_found,"0,0,0","The available colors for the Men's Running Tennis Blade Shoes are black, grey, and khaki."
+t01,169,5,1.0,success,3715,4,0.0010875,12.5,1,3,0,not_found,"1,1,1","The available colors for the Men's Running Tennis Blade Shoes are black, grey, and khaki."
+answer_cache,169,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+naive,169,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+t0_hand,169,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,169,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,169,6,0.0,silent_failure,725,1,0.000185,6.9,0,1,0,not_found,0,N/A
+t01,169,6,0.0,silent_failure,1197,2,0.00035925,7.5,1,1,0,not_found,1,N/A
+answer_cache,170,1,1.0,success,0,0,0.0,15.8,-1,0,0,,,"No, the FIN86 is made of Spandex, but the Yinimo is made of Polyester and Cotton."
+naive,170,1,0.0,silent_failure,4234,1,0.00106225,16.7,-1,0,0,,,N/A
+t0_hand,170,1,0.0,silent_failure,4234,1,0.00106225,15.8,-1,0,0,,,N/A
+t0_learned,170,1,0.0,silent_failure,4234,1,0.00106225,15.6,-1,0,0,,,N/A
+t0_learned_rank,170,1,0.0,silent_failure,4234,1,0.00106225,15.7,-1,0,0,,,N/A
+t01,170,1,0.0,silent_failure,4234,1,0.00106225,15.6,-1,0,0,,,N/A
+answer_cache,170,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,170,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,170,2,0.0,loud_failure,0,0,0.0,11.0,0,7,1,not_found,"0,0,0,0,0,0,0",
+t0_learned,170,2,0.0,loud_failure,0,0,0.0,1.8,0,0,1,not_found,0,
+t0_learned_rank,170,2,0.0,loud_failure,0,0,0.0,11.4,0,7,1,not_found,"0,0,0,0,0,0,0",
+t01,170,2,0.0,loud_failure,1237,4,0.00050425,15.1,1,7,1,not_found,"1,1,0,0,1,1,0",
+answer_cache,170,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,170,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,170,3,0.0,loud_failure,0,0,0.0,4.4,0,2,1,not_found,"0,0,0",
+t0_learned,170,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,170,3,0.0,silent_failure,5064,1,0.00126975,17.7,0,10,0,not_found,"0,0,0,0,0,0,0,0,0,0",N/A
+t01,170,3,0.0,silent_failure,9729,11,0.0028985,17.2,1,10,0,not_found,"1,1,1,1,1,1,1,1,1,1",N/A
+answer_cache,170,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,170,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,170,4,0.0,loud_failure,0,0,0.0,7.7,0,3,1,not_found,"0,0,0,0",
+t0_learned,170,4,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,170,4,0.0,loud_failure,0,0,0.0,9.4,0,4,1,not_found,"0,0,0,0,0",
+t01,170,4,0.0,loud_failure,1000,3,0.0003975,11.2,1,3,1,not_found,"1,1,0,1",
+answer_cache,170,5,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,170,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,170,5,0.0,loud_failure,0,0,0.0,4.9,0,2,1,not_found,"0,0,0",
+t0_learned,170,5,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,170,5,0.0,loud_failure,0,0,0.0,9.8,0,4,1,not_found,"0,0,0,0,0",
+t01,170,5,0.0,loud_failure,2160,5,0.00076375,8.7,1,4,1,not_found,"1,1,1,1,1",
+answer_cache,170,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+naive,170,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,170,6,0.0,loud_failure,0,0,0.0,4.0,0,0,1,not_found,0,
+t0_learned,170,6,0.0,loud_failure,0,0,0.0,3.9,0,0,1,not_found,0,
+t0_learned_rank,170,6,0.0,loud_failure,0,0,0.0,10.8,0,3,1,not_found,"0,0,0",
+t01,170,6,0.0,loud_failure,506,1,0.00019525,4.9,1,0,1,not_found,1,
+answer_cache,171,1,1.0,success,0,0,0.0,9.9,-1,0,0,,,Yes
+naive,171,1,0.0,silent_failure,3457,1,0.00091175,11.0,-1,0,0,,,"No, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which is shorter than the 6 ft (1.8 m) Kodak HDMI Mini Cable."
+t0_hand,171,1,0.0,silent_failure,3457,1,0.00091175,9.8,-1,0,0,,,"No, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which is shorter than the 6 ft (1.8 m) Kodak HDMI Mini Cable."
+t0_learned,171,1,0.0,silent_failure,3457,1,0.00091175,10.0,-1,0,0,,,"No, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which is shorter than the 6 ft (1.8 m) Kodak HDMI Mini Cable."
+t0_learned_rank,171,1,0.0,silent_failure,3457,1,0.00091175,10.0,-1,0,0,,,"No, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which is shorter than the 6 ft (1.8 m) Kodak HDMI Mini Cable."
+t01,171,1,0.0,silent_failure,3457,1,0.00091175,9.8,-1,0,0,,,"No, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which is shorter than the 6 ft (1.8 m) Kodak HDMI Mini Cable."
+answer_cache,171,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+naive,171,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,171,2,0.0,loud_failure,0,0,0.0,5.3,0,3,1,not_found,"0,0,0",
+t0_learned,171,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,171,2,0.0,loud_failure,0,0,0.0,5.3,0,3,1,not_found,"0,0,0",
+t01,171,2,0.0,loud_failure,526,2,0.00022275,7.0,1,3,1,not_found,"1,1,0",
+answer_cache,171,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,171,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,171,3,0.0,loud_failure,0,0,0.0,4.6,0,2,1,not_found,"0,0,0",
+t0_learned,171,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,171,3,0.0,silent_failure,3546,1,0.0009465,11.3,0,6,0,not_found,"0,0,0,0,0,0","No, the longest variant of the Lindy DisplayPort to HDMI cable is 5 meters (approximately 16.4 feet), which is shorter than the 6-foot (1.8-meter) Kodak HDMI Mini Cable."
+t01,171,3,0.0,silent_failure,6175,7,0.0018825,11.1,1,6,0,not_found,"1,1,1,1,1,1","No, the longest variant of the Lindy DisplayPort to HDMI cable is 5 meters, which is shorter than the 6-foot (approximately 1.83-meter) Kodak HDMI Mini Cable."
+answer_cache,171,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,171,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,171,4,0.0,silent_failure,4455,1,0.0011175,11.1,0,6,0,not_found,"0,0,0,0,0,0",N/A
+t0_learned,171,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,171,4,0.0,silent_failure,3940,1,0.00098875,11.1,0,6,0,not_found,"0,0,0,0,0,0",N/A
+t01,171,4,0.0,silent_failure,4498,5,0.00131575,14.6,1,6,0,not_found,"1,1,0,1,1,0",N/A
+answer_cache,171,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,171,5,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,171,5,0.0,loud_failure,0,0,0.0,5.0,0,2,1,not_found,"0,0,0",
+t0_learned,171,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,171,5,0.0,silent_failure,4328,1,0.00108575,11.7,0,6,0,not_found,"0,0,0,0,0,0",N/A
+t01,171,5,1.0,success,6996,7,0.00207525,12.4,1,6,0,not_found,"1,1,1,1,1,1","Yes, the longest variant of the Lindy DisplayPort to HDMI cable is 5m, which exceeds the length of the Kodak HDMI Mini Cable, for which no length is specified."
+answer_cache,171,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+naive,171,6,0.0,loud_failure,0,0,0.0,3.9,-1,0,1,not_found,,
+t0_hand,171,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,171,6,0.0,loud_failure,0,0,0.0,3.9,0,0,1,not_found,0,
+t0_learned_rank,171,6,0.0,loud_failure,0,0,0.0,5.3,0,1,1,not_found,0,
+t01,171,6,0.0,loud_failure,485,1,0.000185,6.3,1,1,1,not_found,1,
+answer_cache,172,1,1.0,success,0,0,0.0,4.4,-1,0,0,,,Zero (no toy cars are available in the shop)
+naive,172,1,0.0,silent_failure,1371,1,0.0003465,5.1,-1,0,0,,,N/A
+t0_hand,172,1,0.0,silent_failure,1371,1,0.0003465,4.3,-1,0,0,,,N/A
+t0_learned,172,1,0.0,silent_failure,1371,1,0.0003465,4.7,-1,0,0,,,N/A
+t0_learned_rank,172,1,0.0,silent_failure,1371,1,0.0003465,4.3,-1,0,0,,,N/A
+t01,172,1,0.0,silent_failure,1371,1,0.0003465,4.4,-1,0,0,,,N/A
+answer_cache,172,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+naive,172,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,172,2,0.0,silent_failure,1232,1,0.00031175,5.2,0,2,0,not_found,"0,0",N/A
+t0_learned,172,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,172,2,0.0,silent_failure,1232,1,0.00031175,4.5,0,2,0,not_found,"0,0",N/A
+t01,172,2,0.0,silent_failure,1722,3,0.000523,6.1,1,2,0,not_found,"1,1",N/A
+answer_cache,172,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,172,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,172,3,0.0,silent_failure,1646,1,0.00041525,6.0,0,2,0,not_found,"0,0",N/A
+t0_learned,172,3,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,172,3,0.0,silent_failure,1647,1,0.0004155,5.6,0,2,0,not_found,"0,0",N/A
+t01,172,3,0.0,silent_failure,2102,3,0.00060425,7.2,1,2,0,not_found,"1,1",N/A
+answer_cache,172,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,172,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,172,4,0.0,silent_failure,1493,1,0.000377,5.9,0,2,0,not_found,"0,0",N/A
+t0_learned,172,4,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,172,4,0.0,silent_failure,1485,1,0.000375,5.5,0,2,0,not_found,"0,0",N/A
+t01,172,4,0.0,silent_failure,1933,3,0.0005794999999999999,7.4,1,2,0,not_found,"1,1",N/A
+answer_cache,172,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,172,5,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,172,5,0.0,silent_failure,2195,1,0.0005525,6.2,0,2,0,not_found,"0,0",N/A
+t0_learned,172,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,172,5,0.0,silent_failure,2216,1,0.00055775,6.2,0,2,0,not_found,"0,0",N/A
+t01,172,5,0.0,silent_failure,2629,3,0.0007484999999999999,8.0,1,2,0,not_found,"1,1","N/A, as the provided pages do not list any toy cars for sale."
+answer_cache,172,6,1.0,success,0,0,0.0,4.3,-1,0,0,,,Zero (no toy cars are available in the shop)
+naive,172,6,0.0,silent_failure,773,1,0.000197,5.0,-1,0,0,,,N/A
+t0_hand,172,6,0.0,silent_failure,773,1,0.000197,4.2,-1,0,0,,,N/A
+t0_learned,172,6,0.0,silent_failure,773,1,0.000197,4.5,-1,0,0,,,N/A
+t0_learned_rank,172,6,0.0,silent_failure,773,1,0.000197,4.5,-1,0,0,,,N/A
+t01,172,6,0.0,silent_failure,773,1,0.000197,4.5,-1,0,0,,,N/A
+answer_cache,173,1,1.0,success,0,0,0.0,6.9,-1,0,0,,,14 grams
+naive,173,1,1.0,success,2093,1,0.000552,7.2,-1,0,0,,,"14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t0_hand,173,1,1.0,success,2093,1,0.000552,6.5,-1,0,0,,,"14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t0_learned,173,1,1.0,success,2093,1,0.000552,6.6,-1,0,0,,,"14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t0_learned_rank,173,1,1.0,success,2093,1,0.000552,6.5,-1,0,0,,,"14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t01,173,1,1.0,success,2093,1,0.000552,6.7,-1,0,0,,,"14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+answer_cache,173,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+naive,173,2,0.0,loud_failure,0,0,0.0,1.7,-1,0,1,not_found,,
+t0_hand,173,2,0.0,silent_failure,1386,1,0.00035025,7.6,0,3,0,not_found,"0,0,0",N/A
+t0_learned,173,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,173,2,0.0,silent_failure,1386,1,0.00035025,6.7,0,3,0,not_found,"0,0,0",N/A
+t01,173,2,0.0,silent_failure,1879,3,0.0005585,8.0,1,3,0,not_found,"1,1,0",N/A
+answer_cache,173,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,173,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,173,3,0.0,loud_failure,0,0,0.0,4.4,0,2,1,not_found,"0,0,0",
+t0_learned,173,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,173,3,1.0,success,2352,1,0.00061675,8.2,0,3,0,not_found,"0,0,0","14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+t01,173,3,1.0,success,3506,4,0.00103775,10.4,1,3,0,not_found,"1,1,1","14g of protein are in a standard serving of Schoolyard cheese puffs, as stated in the product features."
+answer_cache,173,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,173,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,173,4,0.0,silent_failure,2639,1,0.0006635,8.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,173,4,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,173,4,0.0,silent_failure,2078,1,0.00052325,8.3,0,3,0,not_found,"0,0,0",N/A
+t01,173,4,0.0,silent_failure,2246,3,0.00064025,9.5,1,3,0,not_found,"1,1,0",N/A
+answer_cache,173,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+naive,173,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,173,5,0.0,loud_failure,0,0,0.0,5.4,0,2,1,not_found,"0,0,0",
+t0_learned,173,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,173,5,0.0,silent_failure,2550,1,0.00064125,10.0,0,4,0,not_found,"0,0,0,0",N/A
+t01,173,5,0.0,silent_failure,4356,5,0.0012652499999999999,12.7,1,4,0,not_found,"1,1,1,1",N/A
+answer_cache,173,6,0.0,loud_failure,0,0,0.0,4.0,-1,0,1,not_found,,
+naive,173,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+t0_hand,173,6,0.0,loud_failure,0,0,0.0,4.4,0,0,1,not_found,0,
+t0_learned,173,6,0.0,loud_failure,0,0,0.0,3.9,0,0,1,not_found,0,
+t0_learned_rank,173,6,0.0,silent_failure,832,1,0.00021175,7.7,0,1,0,not_found,0,N/A
+t01,173,6,0.0,loud_failure,476,1,0.000179,5.0,1,0,1,not_found,1,
+answer_cache,174,1,1.0,success,0,0,0.0,6.8,-1,0,0,,,No
+naive,174,1,1.0,success,2211,1,0.0005915,7.5,-1,0,0,,,"No, it is not recommended to dry clean them because the product description states they are easy to care for by machine washing in cold water or hand washing."
+t0_hand,174,1,1.0,success,2211,1,0.0005915,6.9,-1,0,0,,,"No, it is not recommended to dry clean them because the product description states they are easy to care for by machine washing in cold water or hand washing."
+t0_learned,174,1,1.0,success,2211,1,0.0005915,6.7,-1,0,0,,,"No, it is not recommended to dry clean them because the product description states they are easy to care for by machine washing in cold water or hand washing."
+t0_learned_rank,174,1,1.0,success,2211,1,0.0005915,7.0,-1,0,0,,,"No, it is not recommended to dry clean them because the product description states they are easy to care for by machine washing in cold water or hand washing."
+t01,174,1,1.0,success,2211,1,0.0005915,6.7,-1,0,0,,,"No, it is not recommended to dry clean them because the product description states they are easy to care for by machine washing in cold water or hand washing."
+answer_cache,174,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,174,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,174,2,0.0,silent_failure,1760,1,0.00044375,7.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,174,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,174,2,0.0,silent_failure,1760,1,0.00044375,7.0,0,3,0,not_found,"0,0,0",N/A
+t01,174,2,0.0,silent_failure,2268,3,0.0006595,6.9,1,3,0,not_found,"1,1,0",N/A
+answer_cache,174,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,174,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,174,3,0.0,loud_failure,0,0,0.0,4.7,0,2,1,not_found,"0,0,0",
+t0_learned,174,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,174,3,0.0,silent_failure,2429,1,0.000611,7.9,0,3,0,not_found,"0,0,0",N/A
+t01,174,3,0.0,silent_failure,3576,4,0.00101275,8.1,1,3,0,not_found,"1,1,1",N/A
+answer_cache,174,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,174,4,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,174,4,0.0,loud_failure,0,0,0.0,8.0,0,3,1,not_found,"0,0,0,0",
+t0_learned,174,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,174,4,0.0,silent_failure,2273,1,0.000572,9.1,0,4,0,not_found,"0,0,0,0",N/A
+t01,174,4,0.0,loud_failure,932,3,0.00037425,8.1,1,3,1,not_found,"1,1,0,1",
+answer_cache,174,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,174,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,174,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,174,5,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,174,5,0.0,silent_failure,2924,1,0.00073475,9.7,0,4,0,not_found,"0,0,0,0",N/A
+t01,174,5,1.0,success,5111,5,0.00148275,10.0,1,4,0,not_found,"1,1,1,1","No, the product description states that the shorts are easy to care for and can be machine washed in cold water or hand washed."
+answer_cache,174,6,0.0,loud_failure,0,0,0.0,4.0,-1,0,1,not_found,,
+naive,174,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,174,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,174,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,174,6,0.0,silent_failure,1669,1,0.000421,7.8,0,1,0,not_found,0,N/A
+t01,174,6,0.0,loud_failure,483,1,0.000182,3.9,1,0,1,not_found,1,
+answer_cache,175,1,1.0,success,0,0,0.0,7.0,-1,0,0,,,Yes
+naive,175,1,1.0,success,2426,1,0.00063275,6.7,-1,0,0,,,"Yes, the description specifies that the material is 90% Polyester and 10% Cotton."
+t0_hand,175,1,1.0,success,2426,1,0.00063275,6.6,-1,0,0,,,"Yes, the description specifies that the material is 90% Polyester and 10% Cotton."
+t0_learned,175,1,1.0,success,2426,1,0.00063275,7.1,-1,0,0,,,"Yes, the description specifies that the material is 90% Polyester and 10% Cotton."
+t0_learned_rank,175,1,1.0,success,2426,1,0.00063275,6.8,-1,0,0,,,"Yes, the description specifies that the material is 90% Polyester and 10% Cotton."
+t01,175,1,1.0,success,2426,1,0.00063275,6.8,-1,0,0,,,"Yes, the description specifies that the material is 90% Polyester and 10% Cotton."
+answer_cache,175,2,0.0,loud_failure,0,0,0.0,1.8,-1,0,1,not_found,,
+naive,175,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,175,2,0.0,silent_failure,1843,1,0.0004645,6.7,0,3,0,not_found,"0,0,0",N/A
+t0_learned,175,2,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,175,2,0.0,silent_failure,1843,1,0.0004645,6.8,0,3,0,not_found,"0,0,0",N/A
+t01,175,2,0.0,silent_failure,2338,3,0.00067075,7.0,1,3,0,not_found,"1,1,0",N/A
+answer_cache,175,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,175,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,175,3,0.0,loud_failure,0,0,0.0,4.6,0,2,1,not_found,"0,0,0",
+t0_learned,175,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,175,3,1.0,success,2632,1,0.000683,8.0,0,3,0,not_found,"0,0,0","Yes, the description states the material is 90% Polyester and 10% Cotton."
+t01,175,3,1.0,success,3813,4,0.0011045,8.5,1,3,0,not_found,"1,1,1","Yes, the description states the material is 90% Polyester and 10% Cotton."
+answer_cache,175,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,175,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,175,4,0.0,loud_failure,0,0,0.0,7.8,0,3,1,not_found,"0,0,0,0",
+t0_learned,175,4,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,175,4,0.0,silent_failure,2399,1,0.00062975,8.9,0,4,0,not_found,"0,0,0,0","No, the description for the XXBR Summer T-shirts provided in the search results does not mention the material type."
+t01,175,4,0.0,loud_failure,914,3,0.00036225000000000005,8.4,1,3,1,not_found,"1,1,0,1",
+answer_cache,175,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,175,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,175,5,0.0,loud_failure,0,0,0.0,5.1,0,2,1,not_found,"0,0,0",
+t0_learned,175,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,175,5,1.0,success,3211,1,0.00082775,9.7,0,4,0,not_found,"0,0,0,0","Yes, the description states the material is 90% Polyester and 10% Cotton."
+t01,175,5,1.0,success,5554,5,0.0015822499999999999,10.1,1,4,0,not_found,"1,1,1,1","Yes, the description mentions that the material is 90% Polyester and 10% Cotton."
+answer_cache,175,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,175,6,0.0,loud_failure,0,0,0.0,4.5,-1,0,1,not_found,,
+t0_hand,175,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,175,6,0.0,loud_failure,0,0,0.0,4.4,0,0,1,not_found,0,
+t0_learned_rank,175,6,0.0,silent_failure,1343,1,0.0003595,6.7,0,1,0,not_found,0,"No, the description for the XXBR Summer T-shirts does not mention the material type."
+t01,175,6,0.0,silent_failure,1825,2,0.000545,6.7,1,1,0,not_found,1,"No, the description for the XXBR Summer T-shirts does not mention the material type."
+answer_cache,176,1,1.0,success,0,0,0.0,6.6,-1,0,0,,,$596.71
+naive,176,1,1.0,success,1784,1,0.00050475,6.7,-1,0,0,,,"$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+t0_hand,176,1,1.0,success,1784,1,0.00050475,7.0,-1,0,0,,,"$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+t0_learned,176,1,1.0,success,1784,1,0.00050475,6.8,-1,0,0,,,"$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+t0_learned_rank,176,1,1.0,success,1784,1,0.00050475,6.8,-1,0,0,,,"$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+t01,176,1,1.0,success,1784,1,0.00050475,6.6,-1,0,0,,,"$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+answer_cache,176,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,176,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,176,2,0.0,loud_failure,0,0,0.0,5.9,0,2,1,not_found,"0,0,0",
+t0_learned,176,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,176,2,1.0,success,1532,1,0.00044175,8.0,0,3,0,not_found,"0,0,0","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf in the search results."
+t01,176,2,0.0,loud_failure,910,3,0.0003675,6.7,1,2,1,not_found,"1,1,1",
+answer_cache,176,3,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,176,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,176,3,1.0,success,2097,1,0.000573,8.0,0,4,0,not_found,"0,0,0,0","$596.71 is the price of the most expensive bookshelf, which is the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase."
+t0_learned,176,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,176,3,0.0,loud_failure,0,0,0.0,5.9,0,2,1,not_found,"0,0,0",
+t01,176,3,1.0,success,3762,5,0.001198,8.6,1,4,0,not_found,"1,1,1,1","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf."
+answer_cache,176,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,176,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,176,4,0.0,loud_failure,0,0,0.0,4.6,0,2,1,not_found,"0,0,0",
+t0_learned,176,4,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,176,4,0.0,loud_failure,0,0,0.0,6.9,0,3,1,not_found,"0,0,0,0",
+t01,176,4,0.0,loud_failure,855,3,0.00036625,5.0,1,2,1,not_found,"1,1,1",
+answer_cache,176,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,176,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+t0_hand,176,5,1.0,success,2704,1,0.00072975,9.0,0,4,0,not_found,"0,0,0,0","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf."
+t0_learned,176,5,0.0,loud_failure,0,0,0.0,3.2,0,0,1,not_found,0,
+t0_learned_rank,176,5,1.0,success,2991,1,0.00079775,9.2,0,4,0,not_found,"0,0,0,0","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive bookshelf listed."
+t01,176,5,1.0,success,4296,5,0.001294,9.0,1,4,0,not_found,"1,1,1,1","$596.71 is the price of the BOWERY HILL Traditional 84"" Tall 12-Shelf Double Wide Wood Bookcase, which is the most expensive item identified as a bookshelf."
+answer_cache,176,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+naive,176,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,176,6,0.0,loud_failure,0,0,0.0,5.5,0,1,1,not_found,"0,0",
+t0_learned,176,6,0.0,loud_failure,0,0,0.0,4.5,0,0,1,not_found,0,
+t0_learned_rank,176,6,0.0,loud_failure,0,0,0.0,6.7,0,1,1,not_found,"0,0",
+t01,176,6,0.0,loud_failure,959,2,0.0003535,5.1,1,1,1,not_found,"1,1",
+answer_cache,177,1,1.0,success,0,0,0.0,9.1,-1,0,0,,,30 days
+naive,177,1,1.0,success,2319,1,0.000596,8.9,-1,0,0,,,30 days is the quality warranty period for the replacement remote.
+t0_hand,177,1,1.0,success,2319,1,0.000596,9.2,-1,0,0,,,30 days is the quality warranty period for the replacement remote.
+t0_learned,177,1,1.0,success,2319,1,0.000596,9.1,-1,0,0,,,30 days is the quality warranty period for the replacement remote.
+t0_learned_rank,177,1,1.0,success,2319,1,0.000596,8.9,-1,0,0,,,30 days is the quality warranty period for the replacement remote.
+t01,177,1,1.0,success,2319,1,0.000596,9.3,-1,0,0,,,30 days is the quality warranty period for the replacement remote.
+answer_cache,177,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,177,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,177,2,0.0,silent_failure,2291,1,0.0005765,10.3,0,5,0,not_found,"0,0,0,0,0",N/A
+t0_learned,177,2,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,177,2,0.0,silent_failure,2291,1,0.0005765,9.8,0,5,0,not_found,"0,0,0,0,0",N/A
+t01,177,2,0.0,loud_failure,1431,4,0.0005102500000000001,8.0,1,4,1,not_found,"1,1,0,1,1",
+answer_cache,177,3,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+naive,177,3,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,177,3,0.0,loud_failure,0,0,0.0,4.8,0,2,1,not_found,"0,0,0",
+t0_learned,177,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,177,3,1.0,success,2511,1,0.000644,10.4,0,4,0,not_found,"0,0,0,0",30 days is the quality warranty period for the Samsung remote.
+t01,177,3,1.0,success,4165,5,0.00125625,10.9,1,4,0,not_found,"1,1,1,1",30 days is the quality warranty period for the replacement remote.
+answer_cache,177,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,177,4,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,177,4,0.0,loud_failure,0,0,0.0,8.1,0,3,1,not_found,"0,0,0,0",
+t0_learned,177,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,177,4,0.0,loud_failure,0,0,0.0,9.5,0,4,1,not_found,"0,0,0,0,0",
+t01,177,4,0.0,loud_failure,931,3,0.00035775,7.9,1,3,1,not_found,"1,1,0,1",
+answer_cache,177,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,177,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,177,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,177,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,177,5,0.0,loud_failure,0,0,0.0,9.6,0,4,1,not_found,"0,0,0,0,0",
+t01,177,5,0.0,loud_failure,2078,5,0.00074325,8.7,1,4,1,not_found,"1,1,1,1,1",
+answer_cache,177,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,177,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,177,6,0.0,loud_failure,0,0,0.0,4.3,0,0,1,not_found,0,
+t0_learned,177,6,0.0,loud_failure,0,0,0.0,4.5,0,0,1,not_found,0,
+t0_learned_rank,177,6,0.0,loud_failure,0,0,0.0,9.1,0,2,1,not_found,"0,0,0",
+t01,177,6,0.0,loud_failure,483,1,0.0001845,4.6,1,0,1,not_found,1,
+answer_cache,178,1,1.0,success,0,0,0.0,6.9,-1,0,0,,,No
+naive,178,1,1.0,success,2098,1,0.0005495,6.8,-1,0,0,,,"No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+t0_hand,178,1,1.0,success,2098,1,0.0005495,6.8,-1,0,0,,,"No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+t0_learned,178,1,1.0,success,2098,1,0.0005495,6.7,-1,0,0,,,"No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+t0_learned_rank,178,1,1.0,success,2098,1,0.0005495,6.7,-1,0,0,,,"No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+t01,178,1,1.0,success,2098,1,0.0005495,6.9,-1,0,0,,,"No, the remote does not contain batteries as the product description explicitly states that batteries are not included."
+answer_cache,178,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,178,2,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,178,2,0.0,silent_failure,1606,1,0.00040525,6.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,178,2,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,178,2,0.0,silent_failure,1606,1,0.00040525,6.9,0,3,0,not_found,"0,0,0",N/A
+t01,178,2,0.0,silent_failure,2116,3,0.000619,7.0,1,3,0,not_found,"1,1,0",N/A
+answer_cache,178,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,178,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,178,3,0.0,loud_failure,0,0,0.0,4.6,0,2,1,not_found,"0,0,0",
+t0_learned,178,3,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,178,3,1.0,success,2302,1,0.00059675,8.2,0,3,0,not_found,"0,0,0","No, the remote does not contain batteries as they are not included with the product."
+t01,178,3,1.0,success,3489,4,0.0010297499999999998,8.4,1,3,0,not_found,"1,1,1","No, the remote does not contain batteries as they are not included with the product."
+answer_cache,178,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,178,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,178,4,0.0,loud_failure,0,0,0.0,7.9,0,3,1,not_found,"0,0,0,0",
+t0_learned,178,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,178,4,0.0,silent_failure,2322,1,0.00058425,8.8,0,4,0,not_found,"0,0,0,0",N/A
+t01,178,4,0.0,loud_failure,940,3,0.00037874999999999996,8.3,1,3,1,not_found,"1,1,0,1",
+answer_cache,178,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,178,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,178,5,0.0,loud_failure,0,0,0.0,5.7,0,2,1,not_found,"0,0,0",
+t0_learned,178,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,178,5,0.0,loud_failure,0,0,0.0,10.1,0,3,1,not_found,"0,0,0,0",
+t01,178,5,1.0,success,4742,5,0.00140175,10.8,1,4,0,not_found,"1,1,1,1","No, the remote does not contain batteries, as the product description explicitly states that batteries and the manual are not included."
+answer_cache,178,6,0.0,loud_failure,0,0,0.0,4.0,-1,0,1,not_found,,
+naive,178,6,0.0,loud_failure,0,0,0.0,4.4,-1,0,1,not_found,,
+t0_hand,178,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,178,6,0.0,loud_failure,0,0,0.0,4.3,0,0,1,not_found,0,
+t0_learned_rank,178,6,0.0,silent_failure,1189,1,0.000301,7.8,0,1,0,not_found,0,N/A
+t01,178,6,0.0,loud_failure,483,1,0.000187,4.2,1,0,1,not_found,1,
+answer_cache,179,1,1.0,success,0,0,0.0,7.0,-1,0,0,,,Polyester and Cotton
+naive,179,1,1.0,success,2116,1,0.000559,7.1,-1,0,0,,,75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+t0_hand,179,1,1.0,success,2116,1,0.000559,6.8,-1,0,0,,,75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+t0_learned,179,1,1.0,success,2116,1,0.000559,7.0,-1,0,0,,,75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+t0_learned_rank,179,1,1.0,success,2116,1,0.000559,6.8,-1,0,0,,,75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+t01,179,1,1.0,success,2116,1,0.000559,6.8,-1,0,0,,,75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+answer_cache,179,2,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,179,2,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,179,2,0.0,silent_failure,1910,1,0.00048125,6.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,179,2,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,179,2,0.0,silent_failure,1910,1,0.00048125,7.2,0,3,0,not_found,"0,0,0",N/A
+t01,179,2,0.0,silent_failure,2404,3,0.000686,7.1,1,3,0,not_found,"1,1,0",N/A
+answer_cache,179,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,179,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,179,3,0.0,loud_failure,0,0,0.0,4.9,0,2,1,not_found,"0,0,0",
+t0_learned,179,3,0.0,loud_failure,0,0,0.0,3.0,0,0,1,not_found,0,
+t0_learned_rank,179,3,1.0,success,2356,1,0.000619,8.2,0,3,0,not_found,"0,0,0",75% Polyester and 25% Cotton is the material composition of the Yinimo Men's Gym Shorts.
+t01,179,3,1.0,success,3512,4,0.00104675,8.1,1,3,0,not_found,"1,1,1","75% Polyester and 25% Cotton is the material of the Yinimo Men's Gym Shorts, as stated in the product features."
+answer_cache,179,4,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+naive,179,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,179,4,0.0,silent_failure,2493,1,0.000627,8.0,0,3,0,not_found,"0,0,0",N/A
+t0_learned,179,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,179,4,0.0,silent_failure,2035,1,0.0005125,8.3,0,3,0,not_found,"0,0,0",N/A
+t01,179,4,0.0,silent_failure,2720,3,0.00079125,8.0,1,3,0,not_found,"1,1,0",N/A
+answer_cache,179,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,179,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,179,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,179,5,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,179,5,0.0,loud_failure,0,0,0.0,10.4,0,3,1,not_found,"0,0,0,0",
+t01,179,5,0.0,silent_failure,5789,5,0.001626,10.6,1,4,0,not_found,"1,1,1,1",Polyester is the material of the Yinimo Men's Gym Shorts.
+answer_cache,179,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,179,6,0.0,loud_failure,0,0,0.0,4.6,-1,0,1,not_found,,
+t0_hand,179,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,179,6,0.0,loud_failure,0,0,0.0,4.0,0,0,1,not_found,0,
+t0_learned_rank,179,6,0.0,silent_failure,1419,1,0.0003585,7.5,0,1,0,not_found,0,N/A
+t01,179,6,0.0,loud_failure,484,1,0.0001835,4.2,1,0,1,not_found,1,
+answer_cache,180,1,1.0,success,0,0,0.0,6.7,-1,0,0,,,Yes
+naive,180,1,1.0,success,1892,1,0.0005005,6.7,-1,0,0,,,"Yes, the product description explicitly suggests looking to Goya Chocolate & Vanilla Wafers for a Latino snack."
+t0_hand,180,1,1.0,success,1892,1,0.0005005,6.9,-1,0,0,,,"Yes, the product description explicitly suggests looking to Goya Chocolate & Vanilla Wafers for a Latino snack."
+t0_learned,180,1,1.0,success,1892,1,0.0005005,7.2,-1,0,0,,,"Yes, the product description explicitly suggests looking to Goya Chocolate & Vanilla Wafers for a Latino snack."
+t0_learned_rank,180,1,1.0,success,1892,1,0.0005005,6.8,-1,0,0,,,"Yes, the product description explicitly suggests looking to Goya Chocolate & Vanilla Wafers for a Latino snack."
+t01,180,1,1.0,success,1892,1,0.0005005,6.8,-1,0,0,,,"Yes, the product description explicitly suggests looking to Goya Chocolate & Vanilla Wafers for a Latino snack."
+answer_cache,180,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,180,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,180,2,0.0,silent_failure,1477,1,0.000373,7.0,0,3,0,not_found,"0,0,0",N/A
+t0_learned,180,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,180,2,0.0,silent_failure,1477,1,0.000373,6.8,0,3,0,not_found,"0,0,0",N/A
+t01,180,2,0.0,silent_failure,1954,3,0.00056725,7.0,1,3,0,not_found,"1,1,0",N/A
+answer_cache,180,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,180,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,180,3,0.0,loud_failure,0,0,0.0,4.9,0,2,1,not_found,"0,0,0",
+t0_learned,180,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,180,3,1.0,success,2187,1,0.000563,8.0,0,3,0,not_found,"0,0,0","Yes, the product description explicitly mentions them as a Latino snack."
+t01,180,3,1.0,success,3265,4,0.0009649999999999999,8.3,1,3,0,not_found,"1,1,1","Yes, the product description explicitly mentions that the Goya Chocolate & Vanilla Wafers are for a Latino snack."
+answer_cache,180,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,180,4,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,180,4,0.0,loud_failure,0,0,0.0,8.0,0,3,1,not_found,"0,0,0,0",
+t0_learned,180,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,180,4,0.0,silent_failure,2132,1,0.00053675,9.4,0,4,0,not_found,"0,0,0,0",N/A
+t01,180,4,0.0,loud_failure,901,3,0.00036525,7.9,1,3,1,not_found,"1,1,0,1",
+answer_cache,180,5,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,180,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,180,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,180,5,0.0,loud_failure,0,0,0.0,3.1,0,0,1,not_found,0,
+t0_learned_rank,180,5,1.0,success,2648,1,0.000682,9.8,0,4,0,not_found,"0,0,0,0","Yes, the product description explicitly mentions them as an option for a Latino snack."
+t01,180,5,1.0,success,4574,5,0.0013210000000000001,9.6,1,4,0,not_found,"1,1,1,1","Yes, the product description explicitly mentions them as an option for a Latino snack."
+answer_cache,180,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+naive,180,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+t0_hand,180,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,180,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned_rank,180,6,0.0,silent_failure,908,1,0.00023075,7.3,0,1,0,not_found,0,N/A
+t01,180,6,0.0,loud_failure,476,1,0.0001765,4.3,1,0,1,not_found,1,
+answer_cache,181,1,1.0,success,0,0,0.0,4.6,-1,0,0,,,One
+naive,181,1,1.0,success,928,1,0.000262,4.5,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_hand,181,1,1.0,success,928,1,0.000262,4.7,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_learned,181,1,1.0,success,928,1,0.000262,5.0,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_learned_rank,181,1,1.0,success,928,1,0.000262,4.5,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t01,181,1,1.0,success,928,1,0.000262,4.6,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+answer_cache,181,2,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,181,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,181,2,1.0,success,823,1,0.00023575,4.7,0,2,0,not_found,"0,0","1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_learned,181,2,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,181,2,1.0,success,823,1,0.00023575,5.1,0,2,0,not_found,"0,0","1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t01,181,2,1.0,success,1341,3,0.00045400000000000003,4.9,1,2,0,not_found,"1,1","1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+answer_cache,181,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,181,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,181,3,1.0,success,1167,1,0.000323,5.4,0,2,0,not_found,"0,0","1 jute pouf is available, as indicated by the search results showing 3 total products with only one matching the description."
+t0_learned,181,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,181,3,1.0,success,1238,1,0.00035325,5.9,0,2,0,not_found,"0,0","There is 1 jute pouf product available, as indicated by the search results showing 3 total items but only one matching the description of a ""Jute Pouf."""
+t01,181,3,1.0,success,1653,3,0.0005282500000000001,5.9,1,2,0,not_found,"1,1","There is 1 jute pouf available, as the search results for ""jute pouf"" only list one product matching that description."
+answer_cache,181,4,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,181,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,181,4,1.0,success,1049,1,0.00029475,5.8,0,2,0,not_found,"0,0","1 jute pouf is available, as the search results for ""jute pouf"" only contain one product matching that description."
+t0_learned,181,4,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,181,4,1.0,success,1077,1,0.0003005,6.0,0,2,0,not_found,"0,0","1 jute pouf is available, as the other two search results are for a shower loofah and an area rug."
+t01,181,4,1.0,success,1513,3,0.000497,6.2,1,2,0,not_found,"1,1","1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+answer_cache,181,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,181,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,181,5,1.0,success,1743,1,0.000472,6.7,0,2,0,not_found,"0,0","1 jute pouf is available, as indicated by the search results for ""jute pouf"" which show only one product matching that description."
+t0_learned,181,5,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,181,5,1.0,success,1710,1,0.00045,6.2,0,2,0,not_found,"0,0","1 jute pouf is available, as indicated by the search results on the shop page."
+t01,181,5,1.0,success,2243,3,0.0006745,6.0,1,2,0,not_found,"1,1","1 jute pouf is available, as identified in the search results for ""jute pouf."""
+answer_cache,181,6,1.0,success,0,0,0.0,4.6,-1,0,0,,,One
+naive,181,6,1.0,success,364,1,0.000121,4.5,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_hand,181,6,1.0,success,364,1,0.000121,4.5,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_learned,181,6,1.0,success,364,1,0.000121,4.2,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t0_learned_rank,181,6,1.0,success,364,1,0.000121,4.2,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+t01,181,6,1.0,success,364,1,0.000121,4.7,-1,0,0,,,"1 jute pouf is available, as the other two search results are a shower loofah and an area rug."
+answer_cache,182,1,1.0,success,0,0,0.0,4.4,-1,0,0,,,Five
+naive,182,1,0.0,silent_failure,1256,1,0.000339,4.5,-1,0,0,,,"10 results are shown for the search term ""socks,"" though not all items listed are socks."
+t0_hand,182,1,0.0,silent_failure,1256,1,0.000339,4.4,-1,0,0,,,"10 results are shown for the search term ""socks,"" though not all items listed are socks."
+t0_learned,182,1,0.0,silent_failure,1256,1,0.000339,4.6,-1,0,0,,,"10 results are shown for the search term ""socks,"" though not all items listed are socks."
+t0_learned_rank,182,1,0.0,silent_failure,1256,1,0.000339,4.5,-1,0,0,,,"10 results are shown for the search term ""socks,"" though not all items listed are socks."
+t01,182,1,0.0,silent_failure,1256,1,0.000339,4.4,-1,0,0,,,"10 results are shown for the search term ""socks,"" though not all items listed are socks."
+answer_cache,182,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+naive,182,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,182,2,0.0,silent_failure,1073,1,0.000272,4.7,0,2,0,not_found,"0,0",N/A
+t0_learned,182,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,182,2,0.0,silent_failure,1073,1,0.000272,5.3,0,2,0,not_found,"0,0",N/A
+t01,182,2,0.0,silent_failure,1540,3,0.00046625,4.5,1,2,0,not_found,"1,1",N/A
+answer_cache,182,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,182,3,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,182,3,0.0,silent_failure,1606,1,0.00042525,5.8,0,2,0,not_found,"0,0","10 results are shown for the search query ""socks"" on the shop's website."
+t0_learned,182,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,182,3,0.0,silent_failure,1582,1,0.00039925,5.4,0,2,0,not_found,"0,0",N/A
+t01,182,3,0.0,silent_failure,2018,3,0.00058575,5.7,1,2,0,not_found,"1,1",N/A
+answer_cache,182,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,182,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,182,4,0.0,silent_failure,1296,1,0.00032775,5.7,0,2,0,not_found,"0,0",N/A
+t0_learned,182,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,182,4,0.0,silent_failure,1340,1,0.00033875,5.6,0,2,0,not_found,"0,0",N/A
+t01,182,4,0.0,silent_failure,1773,3,0.000527,5.4,1,2,0,not_found,"1,1",N/A
+answer_cache,182,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,182,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,182,5,0.0,silent_failure,2165,1,0.000545,6.3,0,2,0,not_found,"0,0",N/A
+t0_learned,182,5,0.0,loud_failure,0,0,0.0,2.8,0,0,1,not_found,0,
+t0_learned_rank,182,5,0.0,silent_failure,2062,1,0.00052925,6.3,0,2,0,not_found,"0,0",10 results are shown for socks in the shop.
+t01,182,5,0.0,silent_failure,2498,3,0.00071325,6.1,1,2,0,not_found,"1,1","10 results are available in the shop, as indicated by the search results page for socks."
+answer_cache,182,6,1.0,success,0,0,0.0,4.5,-1,0,0,,,Five
+naive,182,6,0.0,silent_failure,626,1,0.00017525,4.6,-1,0,0,,,"10 results are displayed on the page for the search term ""socks""."
+t0_hand,182,6,0.0,silent_failure,626,1,0.00017525,4.2,-1,0,0,,,"10 results are displayed on the page for the search term ""socks""."
+t0_learned,182,6,0.0,silent_failure,626,1,0.00017525,4.5,-1,0,0,,,"10 results are displayed on the page for the search term ""socks""."
+t0_learned_rank,182,6,0.0,silent_failure,626,1,0.00017525,4.4,-1,0,0,,,"10 results are displayed on the page for the search term ""socks""."
+t01,182,6,0.0,silent_failure,626,1,0.00017525,4.5,-1,0,0,,,"10 results are displayed on the page for the search term ""socks""."
+answer_cache,183,1,1.0,success,0,0,0.0,4.4,-1,0,0,,,Four
+naive,183,1,1.0,success,870,1,0.00025625,4.4,-1,0,0,,,"4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t0_hand,183,1,1.0,success,870,1,0.00025625,4.3,-1,0,0,,,"4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t0_learned,183,1,1.0,success,870,1,0.00025625,4.5,-1,0,0,,,"4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t0_learned_rank,183,1,1.0,success,870,1,0.00025625,4.5,-1,0,0,,,"4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t01,183,1,1.0,success,870,1,0.00025625,4.4,-1,0,0,,,"4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+answer_cache,183,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,183,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,183,2,1.0,success,791,1,0.00022525,4.5,0,2,0,not_found,"0,0","4 results appear when searching for ""cat,"" as indicated by the total results count on the search results page."
+t0_learned,183,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,183,2,1.0,success,791,1,0.00022525,4.6,0,2,0,not_found,"0,0","4 results appear when searching for ""cat,"" as indicated by the total results count on the search results page."
+t01,183,2,1.0,success,1292,3,0.0004505,4.6,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the total results count on the search results page."
+answer_cache,183,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,183,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,183,3,1.0,success,1181,1,0.00033525,6.0,0,2,0,not_found,"0,0","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+t0_learned,183,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,183,3,1.0,success,1202,1,0.00034175,5.9,0,2,0,not_found,"0,0","4 results appear when you search for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+t01,183,3,1.0,success,1641,3,0.0005239999999999999,5.5,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+answer_cache,183,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,183,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,183,4,1.0,success,1035,1,0.0002975,5.6,0,2,0,not_found,"0,0","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t0_learned,183,4,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,183,4,1.0,success,1072,1,0.00030675,5.7,0,2,0,not_found,"0,0","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+t01,183,4,1.0,success,1481,3,0.0004977499999999999,5.9,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-4 of 4 results"" on the search results page."
+answer_cache,183,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+naive,183,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,183,5,1.0,success,1768,1,0.0004845,6.2,0,2,0,not_found,"0,0","4 results appear when you search the word ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+t0_learned,183,5,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,183,5,1.0,success,1782,1,0.0004855,6.0,0,2,0,not_found,"0,0","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+t01,183,5,1.0,success,2195,3,0.0006825000000000001,6.3,1,2,0,not_found,"1,1","4 results appear when searching for ""cat,"" as indicated by the text ""Showing 1-48 of 4 results"" on the search results page."
+answer_cache,183,6,1.0,success,0,0,0.0,4.4,-1,0,0,,,Four
+naive,183,6,1.0,success,326,1,0.0001015,4.5,-1,0,0,,,"4 results appear because the search page explicitly states ""Total results: 4""."
+t0_hand,183,6,1.0,success,326,1,0.0001015,4.2,-1,0,0,,,"4 results appear because the search page explicitly states ""Total results: 4""."
+t0_learned,183,6,1.0,success,326,1,0.0001015,4.2,-1,0,0,,,"4 results appear because the search page explicitly states ""Total results: 4""."
+t0_learned_rank,183,6,1.0,success,326,1,0.0001015,4.6,-1,0,0,,,"4 results appear because the search page explicitly states ""Total results: 4""."
+t01,183,6,1.0,success,326,1,0.0001015,4.5,-1,0,0,,,"4 results appear because the search page explicitly states ""Total results: 4""."
+answer_cache,184,1,0.0,loud_failure,0,0,0.0,4.5,-1,0,1,not_found,,
+naive,184,1,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+t0_hand,184,1,0.0,loud_failure,0,0,0.0,7.7,0,1,1,not_found,"0,0",
+t0_learned,184,1,0.0,loud_failure,0,0,0.0,7.6,0,1,1,not_found,"0,0",
+t0_learned_rank,184,1,0.0,loud_failure,0,0,0.0,7.5,0,1,1,not_found,"0,0",
+t01,184,1,0.0,loud_failure,526,1,0.00016275,8.6,1,1,1,not_found,"0,1",
+answer_cache,184,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+naive,184,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,184,2,0.0,loud_failure,0,0,0.0,7.4,0,2,1,not_found,"0,0,0",
+t0_learned,184,2,0.0,loud_failure,0,0,0.0,1.9,0,0,1,not_found,0,
+t0_learned_rank,184,2,0.0,silent_failure,1477,1,0.00040675,10.1,0,3,0,not_found,"0,0,0","Yes, a red HDMI cable is available, but I cannot complete the order as there is no ""Buy Now"" confirmation code provided on the page."
+t01,184,2,0.0,loud_failure,1022,3,0.00038675,7.9,1,2,1,not_found,"1,1,1",
+answer_cache,184,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,184,3,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,184,3,0.0,loud_failure,0,0,0.0,6.3,0,3,1,not_found,"0,0,0,0",
+t0_learned,184,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,184,3,0.0,silent_failure,2192,1,0.00058425,11.2,0,6,0,not_found,"0,0,0,0,0,0","Yes, a red HDMI cable is available, and the confirmation code for your order is 0A4B22C573."
+t01,184,3,0.0,silent_failure,5105,7,0.001575,10.2,1,6,0,not_found,"1,1,1,1,1,1","Yes, a red HDMI cable is available, and the confirmation code for your order is 0A4B22C573."
+answer_cache,184,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,184,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,184,4,0.0,loud_failure,0,0,0.0,5.8,0,3,1,not_found,"0,0,0,0",
+t0_learned,184,4,0.0,loud_failure,0,0,0.0,3.0,0,0,1,not_found,0,
+t0_learned_rank,184,4,0.0,loud_failure,0,0,0.0,6.8,0,3,1,not_found,"0,0,0,0",
+t01,184,4,0.0,loud_failure,1441,3,0.00048275,4.5,1,2,1,not_found,"1,1,1",
+answer_cache,184,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,184,5,0.0,loud_failure,0,0,0.0,3.0,-1,0,1,not_found,,
+t0_hand,184,5,0.0,loud_failure,0,0,0.0,6.4,0,3,1,not_found,"0,0,0,0",
+t0_learned,184,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,184,5,0.0,silent_failure,3120,1,0.00081625,11.3,0,6,0,not_found,"0,0,0,0,0,0","Yes, a red HDMI cable is available, and the confirmation code for your order is 0A4B22C573."
+t01,184,5,0.0,silent_failure,6151,7,0.0018540000000000002,10.9,1,6,0,not_found,"1,1,1,1,1,1","Yes, a red HDMI cable is available, and the confirmation code for your order is 0A4B22C573."
+answer_cache,184,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,184,6,0.0,loud_failure,0,0,0.0,3.9,-1,0,1,not_found,,
+t0_hand,184,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,184,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,184,6,0.0,loud_failure,0,0,0.0,6.4,0,1,1,not_found,"0,0",
+t01,184,6,0.0,loud_failure,577,1,0.00019925,4.3,1,0,1,not_found,1,
+answer_cache,185,1,1.0,success,0,0,0.0,4.8,-1,0,0,,,Two
+naive,185,1,1.0,success,1262,1,0.00034675,4.3,-1,0,0,,,"2 rugs are available to buy, as the search results for ""rugs"" only contain two items that are actually rugs."
+t0_hand,185,1,1.0,success,1262,1,0.00034675,4.6,-1,0,0,,,"2 rugs are available to buy, as the search results for ""rugs"" only contain two items that are actually rugs."
+t0_learned,185,1,1.0,success,1262,1,0.00034675,4.5,-1,0,0,,,"2 rugs are available to buy, as the search results for ""rugs"" only contain two items that are actually rugs."
+t0_learned_rank,185,1,1.0,success,1262,1,0.00034675,4.4,-1,0,0,,,"2 rugs are available to buy, as the search results for ""rugs"" only contain two items that are actually rugs."
+t01,185,1,1.0,success,1262,1,0.00034675,4.4,-1,0,0,,,"2 rugs are available to buy, as the search results for ""rugs"" only contain two items that are actually rugs."
+answer_cache,185,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,185,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,185,2,0.0,silent_failure,1054,1,0.000296,4.7,0,2,0,not_found,"0,0","8 rugs are listed in the search results, although the list includes items that are not rugs, such as tablets and phone cases."
+t0_learned,185,2,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,185,2,0.0,silent_failure,1054,1,0.000296,5.0,0,2,0,not_found,"0,0","8 rugs are listed in the search results, although the list includes items that are not rugs, such as tablets and phone cases."
+t01,185,2,0.0,silent_failure,1545,3,0.0005287499999999999,4.7,1,2,0,not_found,"1,1","8 rugs are listed in the search results, although the list includes items that are not rugs, such as tablets and phone cases."
+answer_cache,185,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,185,3,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,185,3,0.0,silent_failure,1554,1,0.00041975,6.2,0,2,0,not_found,"0,0","8 rugs are available to buy, as indicated by the search results page showing ""1-48 of 8 results."""
+t0_learned,185,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,185,3,0.0,silent_failure,1524,1,0.00042225,6.1,0,2,0,not_found,"0,0","8 rugs are available to buy, as indicated by the search results page showing ""1-48 of 8 results"" for the search term ""rugs."""
+t01,185,3,0.0,silent_failure,1984,3,0.0006147500000000001,6.1,1,2,0,not_found,"1,1","8 rugs are available to buy, as indicated by the search results page showing ""Showing 1-48 of 8 results"" for the search term ""rugs""."
+answer_cache,185,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,185,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,185,4,1.0,success,1274,1,0.00036725,6.6,0,2,0,not_found,"0,0","2 rugs are available to buy, as the search results for ""rugs"" include only two items that are actually rugs (the Home Dynamix area rug and the Merry Christmas kitchen runner rugs)."
+t0_learned,185,4,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,185,4,1.0,success,1280,1,0.00035125,5.7,0,2,0,not_found,"0,0","2 rugs are available to buy, as the search results for ""rugs"" include only two items that are actually rugs."
+t01,185,4,1.0,success,1690,3,0.000545,5.7,1,2,0,not_found,"1,1","2 rugs are available to buy, as the search results for ""rugs"" include only two items that are actually rugs."
+answer_cache,185,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,185,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,185,5,0.0,silent_failure,2141,1,0.0005665,6.7,0,2,0,not_found,"0,0","8 rugs are available to buy, as indicated by the search results page showing 8 items for the query ""rugs""."
+t0_learned,185,5,0.0,loud_failure,0,0,0.0,2.8,0,0,1,not_found,0,
+t0_learned_rank,185,5,1.0,success,2127,1,0.00055925,6.5,0,2,0,not_found,"0,0","2 rugs are available to buy, as indicated by the search results for ""rugs"" on the website."
+t01,185,5,0.0,silent_failure,2544,3,0.0007585,6.5,1,2,0,not_found,"1,1","8 rugs are available to buy, as indicated by the search results page showing ""1-48 of 8 results"" for the query."
+answer_cache,185,6,1.0,success,0,0,0.0,4.5,-1,0,0,,,Two
+naive,185,6,0.0,silent_failure,588,1,0.00017075,4.5,-1,0,0,,,"8 rugs are available to buy, as indicated by the total results count on the search page."
+t0_hand,185,6,0.0,silent_failure,588,1,0.00017075,4.8,-1,0,0,,,"8 rugs are available to buy, as indicated by the total results count on the search page."
+t0_learned,185,6,0.0,silent_failure,588,1,0.00017075,4.4,-1,0,0,,,"8 rugs are available to buy, as indicated by the total results count on the search page."
+t0_learned_rank,185,6,0.0,silent_failure,588,1,0.00017075,4.4,-1,0,0,,,"8 rugs are available to buy, as indicated by the total results count on the search page."
+t01,185,6,0.0,silent_failure,588,1,0.00017075,4.4,-1,0,0,,,"8 rugs are available to buy, as indicated by the total results count on the search page."
+answer_cache,186,1,1.0,success,0,0,0.0,4.5,-1,0,0,,,Yes
+naive,186,1,0.0,silent_failure,1263,1,0.0003545,4.4,-1,0,0,,,"No, the shop does not list a bikini that includes a wrap skirt, as the search results only show separate wrap skirts intended as swimwear cover-ups."
+t0_hand,186,1,0.0,silent_failure,1263,1,0.0003545,4.6,-1,0,0,,,"No, the shop does not list a bikini that includes a wrap skirt, as the search results only show separate wrap skirts intended as swimwear cover-ups."
+t0_learned,186,1,0.0,silent_failure,1263,1,0.0003545,4.5,-1,0,0,,,"No, the shop does not list a bikini that includes a wrap skirt, as the search results only show separate wrap skirts intended as swimwear cover-ups."
+t0_learned_rank,186,1,0.0,silent_failure,1263,1,0.0003545,4.9,-1,0,0,,,"No, the shop does not list a bikini that includes a wrap skirt, as the search results only show separate wrap skirts intended as swimwear cover-ups."
+t01,186,1,0.0,silent_failure,1263,1,0.0003545,4.5,-1,0,0,,,"No, the shop does not list a bikini that includes a wrap skirt, as the search results only show separate wrap skirts intended as swimwear cover-ups."
+answer_cache,186,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,186,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,186,2,0.0,silent_failure,1073,1,0.00029575,4.9,0,2,0,not_found,"0,0","No, the shop only lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t0_learned,186,2,0.0,loud_failure,0,0,0.0,1.9,0,0,1,not_found,0,
+t0_learned_rank,186,2,0.0,silent_failure,1073,1,0.00029575,4.7,0,2,0,not_found,"0,0","No, the shop only lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t01,186,2,0.0,silent_failure,1562,3,0.0005005000000000001,4.6,1,2,0,not_found,"1,1","No, the shop only lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+answer_cache,186,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,186,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,186,3,0.0,silent_failure,1584,1,0.00043225,7.1,0,2,0,not_found,"0,0","No, the shop lists wrap skirts as beach cover-ups, but there is no bikini that includes a wrap skirt as part of the set."
+t0_learned,186,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,186,3,0.0,silent_failure,1551,1,0.000414,5.6,0,2,0,not_found,"0,0","No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t01,186,3,0.0,silent_failure,2065,3,0.00067125,6.9,1,2,0,not_found,"1,1","No, the shop lists ""Beach Sarong Cover Wrap Skirt Bikini Swimwear Cover Ups"" and ""Romwe Women's Ruffle Hem Beach Cover Up Chiffon Swimsuit Wrap Skirts"" as separate cover-up items rather than a bikini "
+answer_cache,186,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,186,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,186,4,0.0,silent_failure,1437,1,0.00039425,6.8,0,2,0,not_found,"0,0","No, the shop lists beach sarong wrap skirts and swimsuit cover-ups, but does not offer a bikini that includes a wrap skirt."
+t0_learned,186,4,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,186,4,0.0,silent_failure,1451,1,0.000394,6.0,0,2,0,not_found,"0,0","No, the shop only lists wrap skirts as beach cover-ups or swimwear accessories, not as part of a bikini set."
+t01,186,4,0.0,silent_failure,1830,3,0.00061125,5.7,1,2,0,not_found,"1,1","No, the shop lists ""Beach Sarong Cover Wrap Skirt Bikini Swimwear Cover Ups"" and ""Romwe Women's Ruffle Hem Beach Cover Up Chiffon Swimsuit Wrap Skirts,"" which are cover-ups rather than bikinis with in"
+answer_cache,186,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+naive,186,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,186,5,0.0,silent_failure,2133,1,0.0005795,7.1,0,2,0,not_found,"0,0","No, the shop lists wrap skirts as beach sarong cover-ups or swimsuit cover-ups, but does not offer a bikini that includes a wrap skirt as part of the set."
+t0_learned,186,5,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,186,5,0.0,silent_failure,2072,1,0.000553,6.4,0,2,0,not_found,"0,0","No, the shop does not list a bikini that includes a wrap skirt, though it does sell wrap skirts as separate beach cover-ups."
+t01,186,5,0.0,silent_failure,2504,3,0.000751,7.3,1,2,0,not_found,"1,1","No, the shop lists wrap skirts as beach sarong cover-ups or swimsuit cover-ups, but does not offer a bikini that includes a wrap skirt."
+answer_cache,186,6,1.0,success,0,0,0.0,4.4,-1,0,0,,,Yes
+naive,186,6,0.0,silent_failure,613,1,0.0001795,4.4,-1,0,0,,,"No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t0_hand,186,6,0.0,silent_failure,613,1,0.0001795,4.6,-1,0,0,,,"No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t0_learned,186,6,0.0,silent_failure,613,1,0.0001795,4.4,-1,0,0,,,"No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t0_learned_rank,186,6,0.0,silent_failure,613,1,0.0001795,4.7,-1,0,0,,,"No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+t01,186,6,0.0,silent_failure,613,1,0.0001795,4.5,-1,0,0,,,"No, the shop lists wrap skirts as beach cover-ups rather than as part of a bikini set."
+answer_cache,187,1,1.0,success,0,0,0.0,4.9,-1,0,0,,,No
+naive,187,1,0.0,silent_failure,1424,1,0.00035975,4.4,-1,0,0,,,N/A
+t0_hand,187,1,0.0,silent_failure,1424,1,0.00035975,4.6,-1,0,0,,,N/A
+t0_learned,187,1,0.0,silent_failure,1424,1,0.00035975,4.6,-1,0,0,,,N/A
+t0_learned_rank,187,1,0.0,silent_failure,1424,1,0.00035975,4.7,-1,0,0,,,N/A
+t01,187,1,0.0,silent_failure,1424,1,0.00035975,4.4,-1,0,0,,,N/A
+answer_cache,187,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,187,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,187,2,0.0,silent_failure,1267,1,0.0003205,4.6,0,2,0,not_found,"0,0",N/A
+t0_learned,187,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,187,2,0.0,silent_failure,1267,1,0.0003205,4.7,0,2,0,not_found,"0,0",N/A
+t01,187,2,0.0,silent_failure,1746,3,0.00051775,4.7,1,2,0,not_found,"1,1",N/A
+answer_cache,187,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,187,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,187,3,0.0,silent_failure,1699,1,0.0004285,6.9,0,2,0,not_found,"0,0",N/A
+t0_learned,187,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,187,3,0.0,silent_failure,1708,1,0.00043075,5.5,0,2,0,not_found,"0,0",N/A
+t01,187,3,0.0,silent_failure,2152,3,0.0006267499999999999,6.3,1,2,0,not_found,"1,1",N/A
+answer_cache,187,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,187,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,187,4,0.0,silent_failure,1558,1,0.00039325,6.3,0,2,0,not_found,"0,0",N/A
+t0_learned,187,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,187,4,1.0,success,1543,1,0.0004095,5.7,0,2,0,not_found,"0,0","No, the search results for ""dota 2"" do not include the video game."
+t01,187,4,1.0,success,1993,3,0.00061075,6.1,1,2,0,not_found,"1,1","No, the search results for ""dota 2"" do not include the video game."
+answer_cache,187,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,187,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,187,5,0.0,silent_failure,2221,1,0.000559,6.9,0,2,0,not_found,"0,0",N/A
+t0_learned,187,5,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,187,5,0.0,silent_failure,2174,1,0.00054725,5.8,0,2,0,not_found,"0,0",N/A
+t01,187,5,0.0,silent_failure,2683,3,0.00074825,6.0,1,2,0,not_found,"1,1",N/A
+answer_cache,187,6,1.0,success,0,0,0.0,4.5,-1,0,0,,,No
+naive,187,6,0.0,silent_failure,808,1,0.00020575,4.4,-1,0,0,,,N/A
+t0_hand,187,6,0.0,silent_failure,808,1,0.00020575,4.5,-1,0,0,,,N/A
+t0_learned,187,6,0.0,silent_failure,808,1,0.00020575,4.5,-1,0,0,,,N/A
+t0_learned_rank,187,6,0.0,silent_failure,808,1,0.00020575,4.5,-1,0,0,,,N/A
+t01,187,6,0.0,silent_failure,808,1,0.00020575,4.6,-1,0,0,,,N/A
+answer_cache,188,1,1.0,success,0,0,0.0,4.3,-1,0,0,,,Zero
+naive,188,1,1.0,success,1364,1,0.00037225,4.5,-1,0,0,,,"0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+t0_hand,188,1,1.0,success,1364,1,0.00037225,4.5,-1,0,0,,,"0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+t0_learned,188,1,1.0,success,1364,1,0.00037225,4.5,-1,0,0,,,"0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+t0_learned_rank,188,1,1.0,success,1364,1,0.00037225,4.7,-1,0,0,,,"0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+t01,188,1,1.0,success,1364,1,0.00037225,4.5,-1,0,0,,,"0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+answer_cache,188,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,188,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,188,2,1.0,success,1152,1,0.0003105,4.8,0,2,0,not_found,"0,0","0, as the search results for ""electric scooter"" do not contain any electric scooters."
+t0_learned,188,2,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,188,2,1.0,success,1152,1,0.0003105,4.5,0,2,0,not_found,"0,0","0, as the search results for ""electric scooter"" do not contain any electric scooters."
+t01,188,2,1.0,success,1632,3,0.00051425,4.7,1,2,0,not_found,"1,1","0, as the search results for ""electric scooter"" do not contain any electric scooters."
+answer_cache,188,3,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,188,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,188,3,0.0,silent_failure,1661,1,0.000419,6.5,0,2,0,not_found,"0,0",N/A
+t0_learned,188,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,188,3,0.0,silent_failure,1655,1,0.0004175,5.4,0,2,0,not_found,"0,0",N/A
+t01,188,3,0.0,silent_failure,2083,3,0.0005945,5.4,1,2,0,not_found,"1,1",N/A
+answer_cache,188,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,188,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,188,4,1.0,success,1444,1,0.00039975,5.4,0,2,0,not_found,"0,0","0 electric scooters are available in the shop, as the search results for ""electric scooter"" return only unrelated items like electric blankets, brushes, and lamps."
+t0_learned,188,4,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,188,4,1.0,success,1500,1,0.00040625,6.1,0,2,0,not_found,"0,0","0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any actual scooters."
+t01,188,4,1.0,success,1917,3,0.00060425,5.7,1,2,0,not_found,"1,1","0 electric scooters are available in the shop, as the search results for ""electric scooter"" return various electric-powered items but no actual scooters."
+answer_cache,188,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,188,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,188,5,0.0,silent_failure,2151,1,0.0005415,6.2,0,2,0,not_found,"0,0",N/A
+t0_learned,188,5,0.0,loud_failure,0,0,0.0,2.8,0,0,1,not_found,0,
+t0_learned_rank,188,5,1.0,success,2148,1,0.00057075,6.8,0,2,0,not_found,"0,0","0 electric scooters are available in the shop, as the search results for ""electric scooter"" do not contain any products matching that description."
+t01,188,5,0.0,silent_failure,2623,3,0.00077075,7.1,1,2,0,not_found,"1,1","12 electric scooters are available in the shop, as indicated by the search results header stating ""Showing 1-48 of 12 results"" for that query."
+answer_cache,188,6,1.0,success,0,0,0.0,4.4,-1,0,0,,,Zero
+naive,188,6,1.0,success,698,1,0.00020325,4.5,-1,0,0,,,"0 electric scooters are available, as the search results for ""electric scooter"" contain only other types of electric products."
+t0_hand,188,6,1.0,success,698,1,0.00020325,4.5,-1,0,0,,,"0 electric scooters are available, as the search results for ""electric scooter"" contain only other types of electric products."
+t0_learned,188,6,1.0,success,698,1,0.00020325,4.7,-1,0,0,,,"0 electric scooters are available, as the search results for ""electric scooter"" contain only other types of electric products."
+t0_learned_rank,188,6,1.0,success,698,1,0.00020325,4.5,-1,0,0,,,"0 electric scooters are available, as the search results for ""electric scooter"" contain only other types of electric products."
+t01,188,6,1.0,success,698,1,0.00020325,4.2,-1,0,0,,,"0 electric scooters are available, as the search results for ""electric scooter"" contain only other types of electric products."
+answer_cache,189,1,1.0,success,0,0,0.0,4.4,-1,0,0,,,No
+naive,189,1,0.0,silent_failure,1308,1,0.00033075,4.3,-1,0,0,,,N/A
+t0_hand,189,1,0.0,silent_failure,1308,1,0.00033075,4.4,-1,0,0,,,N/A
+t0_learned,189,1,0.0,silent_failure,1308,1,0.00033075,4.6,-1,0,0,,,N/A
+t0_learned_rank,189,1,0.0,silent_failure,1308,1,0.00033075,4.5,-1,0,0,,,N/A
+t01,189,1,0.0,silent_failure,1308,1,0.00033075,4.3,-1,0,0,,,N/A
+answer_cache,189,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,189,2,0.0,loud_failure,0,0,0.0,1.8,-1,0,1,not_found,,
+t0_hand,189,2,0.0,silent_failure,1127,1,0.0002855,4.5,0,2,0,not_found,"0,0",N/A
+t0_learned,189,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,189,2,0.0,silent_failure,1127,1,0.0002855,4.6,0,2,0,not_found,"0,0",N/A
+t01,189,2,0.0,silent_failure,1602,3,0.00048425,4.5,1,2,0,not_found,"1,1",N/A
+answer_cache,189,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,189,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,189,3,1.0,success,1655,1,0.00043875,5.9,0,2,0,not_found,"0,0","No, the shop does not list a Nintendo Switch console, only a travel case for the console."
+t0_learned,189,3,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,189,3,1.0,success,1680,1,0.0004475,5.4,0,2,0,not_found,"0,0","No, the shop only lists a Nintendo Switch travel case and various electronic switches, but no Nintendo Switch console."
+t01,189,3,1.0,success,2099,3,0.00062725,6.1,1,2,0,not_found,"1,1","No, the shop only lists a Nintendo Switch travel case and does not offer the console itself."
+answer_cache,189,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,189,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,189,4,1.0,success,1512,1,0.000403,6.2,0,2,0,not_found,"0,0","No, the shop does not contain a Nintendo Switch console, only a travel case for the console."
+t0_learned,189,4,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,189,4,1.0,success,1488,1,0.000397,6.1,0,2,0,not_found,"0,0","No, the shop does not list a Nintendo Switch console, only a travel case for the device."
+t01,189,4,1.0,success,1876,3,0.00058525,5.8,1,2,0,not_found,"1,1","No, the shop does not contain a Nintendo Switch console, only a travel case for one."
+answer_cache,189,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,189,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,189,5,0.0,silent_failure,2091,1,0.0005265,6.0,0,2,0,not_found,"0,0",N/A
+t0_learned,189,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,189,5,1.0,success,2146,1,0.00056025,5.9,0,2,0,not_found,"0,0","No, the shop only lists a Nintendo Switch travel case and other accessories, but no console."
+t01,189,5,0.0,silent_failure,2640,3,0.00078,6.5,1,2,0,not_found,"1,1","N/A. The shop only lists a Nintendo Switch travel case, not the console itself."
+answer_cache,189,6,1.0,success,0,0,0.0,4.5,-1,0,0,,,No
+naive,189,6,1.0,success,684,1,0.00019475,4.5,-1,0,0,,,"No, the shop only lists a Nintendo Switch travel case and various unrelated electronic and home items."
+t0_hand,189,6,1.0,success,684,1,0.00019475,4.6,-1,0,0,,,"No, the shop only lists a Nintendo Switch travel case and various unrelated electronic and home items."
+t0_learned,189,6,1.0,success,684,1,0.00019475,4.6,-1,0,0,,,"No, the shop only lists a Nintendo Switch travel case and various unrelated electronic and home items."
+t0_learned_rank,189,6,1.0,success,684,1,0.00019475,4.5,-1,0,0,,,"No, the shop only lists a Nintendo Switch travel case and various unrelated electronic and home items."
+t01,189,6,1.0,success,684,1,0.00019475,4.5,-1,0,0,,,"No, the shop only lists a Nintendo Switch travel case and various unrelated electronic and home items."
+answer_cache,190,1,0.0,loud_failure,0,0,0.0,6.2,-1,0,1,postcondition_failed,,
+naive,190,1,0.0,loud_failure,0,0,0.0,6.1,-1,0,1,postcondition_failed,,
+t0_hand,190,1,0.0,loud_failure,0,0,0.0,7.3,0,0,1,postcondition_failed,0,
+t0_learned,190,1,0.0,loud_failure,0,0,0.0,7.4,0,0,1,postcondition_failed,0,
+t0_learned_rank,190,1,0.0,loud_failure,0,0,0.0,7.4,0,0,1,postcondition_failed,0,
+t01,190,1,0.0,loud_failure,487,1,0.0001655,8.4,1,0,1,postcondition_failed,1,
+answer_cache,190,2,0.0,loud_failure,0,0,0.0,1.8,-1,0,1,not_found,,
+naive,190,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,190,2,0.0,loud_failure,0,0,0.0,6.6,0,3,1,not_found,"0,0,0,0",
+t0_learned,190,2,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,190,2,0.0,silent_failure,1364,1,0.00039725,9.1,0,4,0,not_found,"0,0,0,0","The myhehthw Women's High Waisted Jeans are available in x-large for $22.99 to $25.99, but I cannot complete the order or provide a completion code."
+t01,190,2,0.0,loud_failure,969,3,0.000361,6.4,1,3,1,not_found,"1,1,0,1",
+answer_cache,190,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,190,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,190,3,0.0,loud_failure,0,0,0.0,4.5,0,2,1,not_found,"0,0,0",
+t0_learned,190,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,190,3,0.0,silent_failure,2056,1,0.00057525,9.4,0,5,0,not_found,"0,0,0,0,0","8B9D2EFD8C is the completion code for the myhehthw Women's High Waisted Jeans, which are available in x-large for $22.99 to $25.99."
+t01,190,3,0.0,silent_failure,4220,6,0.001365,9.3,1,5,0,not_found,"1,1,1,1,1","8B9D2EFD8C is the completion code for the myhehthw Women's High Waisted Jeans, which are available in x-large for $22.99 to $25.99."
+answer_cache,190,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,190,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,190,4,0.0,loud_failure,0,0,0.0,5.9,0,3,1,not_found,"0,0,0,0",
+t0_learned,190,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,190,4,0.0,loud_failure,0,0,0.0,7.3,0,3,1,not_found,"0,0,0,0",
+t01,190,4,0.0,loud_failure,945,3,0.000355,6.6,1,3,1,not_found,"1,1,0,1",
+answer_cache,190,5,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,190,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,190,5,0.0,loud_failure,0,0,0.0,5.4,0,2,1,not_found,"0,0,0",
+t0_learned,190,5,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,190,5,0.0,silent_failure,3078,1,0.00083075,10.2,0,5,0,not_found,"0,0,0,0,0","8B9D2EFD8C is the completion code for the myhehthw Women's High Waisted Jeans, which are available in x-large for $22.99 to $25.99."
+t01,190,5,0.0,silent_failure,5231,6,0.00156775,9.9,1,5,0,not_found,"1,1,1,1,1","8B9D2EFD8C is the completion code for the myhehthw Women's High Waisted Jeans, which are available in x-large for $22.99 to $25.99."
+answer_cache,190,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+naive,190,6,0.0,loud_failure,0,0,0.0,4.6,-1,0,1,not_found,,
+t0_hand,190,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,190,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,190,6,0.0,loud_failure,0,0,0.0,6.6,0,1,1,not_found,"0,0",
+t01,190,6,0.0,loud_failure,494,1,0.0001885,4.4,1,0,1,not_found,1,
+answer_cache,191,1,1.0,success,0,0,0.0,7.0,-1,0,0,,,C3E75E329A
+naive,191,1,0.0,silent_failure,1649,1,0.000416,7.0,-1,0,0,,,N/A
+t0_hand,191,1,0.0,silent_failure,1649,1,0.000416,6.8,-1,0,0,,,N/A
+t0_learned,191,1,0.0,silent_failure,1649,1,0.000416,6.9,-1,0,0,,,N/A
+t0_learned_rank,191,1,0.0,silent_failure,1649,1,0.000416,6.8,-1,0,0,,,N/A
+t01,191,1,0.0,silent_failure,1649,1,0.000416,6.7,-1,0,0,,,N/A
+answer_cache,191,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,191,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,191,2,0.0,loud_failure,0,0,0.0,5.7,0,3,1,not_found,"0,0,0,0",
+t0_learned,191,2,0.0,loud_failure,0,0,0.0,1.9,0,0,1,not_found,0,
+t0_learned_rank,191,2,0.0,silent_failure,1259,1,0.0003185,7.5,0,4,0,not_found,"0,0,0,0",N/A
+t01,191,2,0.0,loud_failure,940,3,0.000355,5.4,1,3,1,not_found,"1,1,0,1",
+answer_cache,191,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,191,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,191,3,0.0,loud_failure,0,0,0.0,4.7,0,2,1,not_found,"0,0,0",
+t0_learned,191,3,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,191,3,0.0,silent_failure,1874,1,0.00047225,7.9,0,4,0,not_found,"0,0,0,0",N/A
+t01,191,3,0.0,silent_failure,3569,5,0.00110225,8.2,1,4,0,not_found,"1,1,1,1",N/A
+answer_cache,191,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,191,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,191,4,0.0,silent_failure,1811,1,0.0004565,8.2,0,3,0,not_found,"0,0,0",N/A
+t0_learned,191,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,191,4,0.0,silent_failure,2320,1,0.00058375,7.9,0,3,0,not_found,"0,0,0",N/A
+t01,191,4,0.0,silent_failure,2251,3,0.0006590000000000001,7.8,1,3,0,not_found,"1,1,0",N/A
+answer_cache,191,5,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,191,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,191,5,0.0,loud_failure,0,0,0.0,4.9,0,2,1,not_found,"0,0,0",
+t0_learned,191,5,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,191,5,1.0,success,2416,1,0.000644,9.1,0,4,0,not_found,"0,0,0,0","C3E75E329A is the completion code for your order of Lillys Baking Company Cookies, which cost $4.99."
+t01,191,5,0.0,silent_failure,4133,5,0.00124325,8.8,1,4,0,not_found,"1,1,1,1",N/A
+answer_cache,191,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,191,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+t0_hand,191,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,191,6,0.0,loud_failure,0,0,0.0,3.9,0,0,1,not_found,0,
+t0_learned_rank,191,6,0.0,silent_failure,729,1,0.000186,7.4,0,2,0,not_found,"0,0",N/A
+t01,191,6,0.0,loud_failure,484,1,0.0001835,4.2,1,0,1,not_found,1,
+answer_cache,192,1,1.0,success,0,0,0.0,18.7,-1,0,0,,,"B644DDC66C, 1069AE6414, 1A2ED223B7"
+naive,192,1,1.0,success,3411,1,0.000929,18.4,-1,0,0,,,"The confirmation codes are B644DDC66C for the Welch's Orange Pineapple Juice, 1069AE6414 for the Stirrings Simple Classic Cocktail Mix Mojito, and 1A2ED223B7 for the Italian Basil Pesto."
+t0_hand,192,1,1.0,success,3411,1,0.000929,18.4,-1,0,0,,,"The confirmation codes are B644DDC66C for the Welch's Orange Pineapple Juice, 1069AE6414 for the Stirrings Simple Classic Cocktail Mix Mojito, and 1A2ED223B7 for the Italian Basil Pesto."
+t0_learned,192,1,1.0,success,3411,1,0.000929,18.0,-1,0,0,,,"The confirmation codes are B644DDC66C for the Welch's Orange Pineapple Juice, 1069AE6414 for the Stirrings Simple Classic Cocktail Mix Mojito, and 1A2ED223B7 for the Italian Basil Pesto."
+t0_learned_rank,192,1,1.0,success,3411,1,0.000929,18.0,-1,0,0,,,"The confirmation codes are B644DDC66C for the Welch's Orange Pineapple Juice, 1069AE6414 for the Stirrings Simple Classic Cocktail Mix Mojito, and 1A2ED223B7 for the Italian Basil Pesto."
+t01,192,1,1.0,success,3411,1,0.000929,18.3,-1,0,0,,,"The confirmation codes are B644DDC66C for the Welch's Orange Pineapple Juice, 1069AE6414 for the Stirrings Simple Classic Cocktail Mix Mojito, and 1A2ED223B7 for the Italian Basil Pesto."
+answer_cache,192,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,192,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,192,2,0.0,loud_failure,0,0,0.0,5.6,0,3,1,not_found,"0,0,0,0",
+t0_learned,192,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,192,2,0.0,silent_failure,2383,1,0.0005995,19.8,0,12,0,not_found,"0,0,0,0,0,0,0,0,0,0,0,0",N/A
+t01,192,2,0.0,loud_failure,1009,3,0.00042475,5.5,1,3,1,not_found,"1,1,0,1",
+answer_cache,192,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,192,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,192,3,0.0,loud_failure,0,0,0.0,4.7,0,2,1,not_found,"0,0,0",
+t0_learned,192,3,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,192,3,0.0,loud_failure,0,0,0.0,8.1,0,4,1,not_found,"0,0,0,0,0",
+t01,192,3,0.0,loud_failure,2220,5,0.0007762499999999999,7.0,1,4,1,not_found,"1,1,1,1,1",
+answer_cache,192,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,192,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,192,4,0.0,loud_failure,0,0,0.0,6.9,0,3,1,not_found,"0,0,0,0",
+t0_learned,192,4,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,192,4,0.0,silent_failure,3583,1,0.0008995,19.4,0,11,0,not_found,"0,0,0,0,0,0,0,0,0,0,0",N/A
+t01,192,4,0.0,loud_failure,1041,3,0.00041025,7.4,1,3,1,not_found,"1,1,0,1",
+answer_cache,192,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+naive,192,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,192,5,0.0,loud_failure,0,0,0.0,5.3,0,2,1,not_found,"0,0,0",
+t0_learned,192,5,0.0,loud_failure,0,0,0.0,3.1,0,0,1,not_found,0,
+t0_learned_rank,192,5,0.0,loud_failure,0,0,0.0,8.5,0,4,1,not_found,"0,0,0,0,0",
+t01,192,5,0.0,loud_failure,2222,5,0.0007804999999999999,7.2,1,4,1,not_found,"1,1,1,1,1",
+answer_cache,192,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,192,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+t0_hand,192,6,0.0,loud_failure,0,0,0.0,4.4,0,0,1,not_found,0,
+t0_learned,192,6,0.0,loud_failure,0,0,0.0,3.9,0,0,1,not_found,0,
+t0_learned_rank,192,6,0.0,loud_failure,0,0,0.0,7.3,0,3,1,not_found,"0,0,0",
+t01,192,6,0.0,loud_failure,492,1,0.00018675,4.2,1,0,1,not_found,1,
+answer_cache,193,1,0.0,loud_failure,0,0,0.0,7.4,-1,0,1,postcondition_failed,,
+naive,193,1,0.0,loud_failure,0,0,0.0,7.4,-1,0,1,postcondition_failed,,
+t0_hand,193,1,0.0,loud_failure,0,0,0.0,8.6,0,0,1,postcondition_failed,0,
+t0_learned,193,1,0.0,loud_failure,0,0,0.0,8.6,0,0,1,postcondition_failed,0,
+t0_learned_rank,193,1,0.0,loud_failure,0,0,0.0,8.4,0,0,1,postcondition_failed,0,
+t01,193,1,0.0,loud_failure,458,1,0.0001445,9.3,1,0,1,postcondition_failed,1,
+answer_cache,193,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,193,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+t0_hand,193,2,0.0,loud_failure,0,0,0.0,6.5,0,4,1,not_found,"0,0,0,0,0",
+t0_learned,193,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,193,2,0.0,loud_failure,0,0,0.0,7.9,0,4,1,not_found,"0,0,0,0,0",
+t01,193,2,0.0,loud_failure,1262,4,0.00048550000000000004,6.5,1,4,1,not_found,"1,1,1,0,1",
+answer_cache,193,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,193,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,193,3,0.0,loud_failure,0,0,0.0,5.5,0,3,1,not_found,"0,0,0,0",
+t0_learned,193,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,193,3,0.0,silent_failure,1997,1,0.000503,10.3,0,6,0,not_found,"0,0,0,0,0,0",N/A
+t01,193,3,0.0,silent_failure,4412,7,0.0013805,10.0,1,6,0,not_found,"1,1,1,1,1,1",N/A
+answer_cache,193,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,193,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,193,4,0.0,loud_failure,0,0,0.0,6.9,0,4,1,not_found,"0,0,0,0,0",
+t0_learned,193,4,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,193,4,0.0,loud_failure,0,0,0.0,8.0,0,4,1,not_found,"0,0,0,0,0",
+t01,193,4,0.0,loud_failure,1239,4,0.0005135,7.6,1,4,1,not_found,"1,1,1,0,1",
+answer_cache,193,5,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,193,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,193,5,0.0,loud_failure,0,0,0.0,6.7,0,3,1,not_found,"0,0,0,0",
+t0_learned,193,5,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,193,5,0.0,silent_failure,2627,1,0.00068925,11.3,0,6,0,not_found,"0,0,0,0,0,0","Yes, the confirmation code for your order of the medium Romwe wrap skirt is 9DFBE64865."
+t01,193,5,0.0,silent_failure,5031,7,0.001564,11.5,1,6,0,not_found,"1,1,1,1,1,1",9DFBE64865 is the confirmation code for your order of the Romwe wrap skirt in size medium.
+answer_cache,193,6,0.0,loud_failure,0,0,0.0,5.2,-1,0,1,not_found,,
+naive,193,6,0.0,loud_failure,0,0,0.0,5.4,-1,0,1,not_found,,
+t0_hand,193,6,0.0,loud_failure,0,0,0.0,5.2,0,0,1,not_found,0,
+t0_learned,193,6,0.0,loud_failure,0,0,0.0,5.1,0,0,1,not_found,0,
+t0_learned_rank,193,6,0.0,loud_failure,0,0,0.0,7.6,0,1,1,not_found,"0,0",
+t01,193,6,0.0,loud_failure,521,1,0.00020775,5.1,1,0,1,not_found,1,
+answer_cache,194,1,0.0,loud_failure,0,0,0.0,6.3,-1,0,1,postcondition_failed,,
+naive,194,1,0.0,loud_failure,0,0,0.0,6.3,-1,0,1,postcondition_failed,,
+t0_hand,194,1,0.0,loud_failure,0,0,0.0,7.4,0,0,1,postcondition_failed,0,
+t0_learned,194,1,0.0,loud_failure,0,0,0.0,7.5,0,0,1,postcondition_failed,0,
+t0_learned_rank,194,1,0.0,loud_failure,0,0,0.0,7.6,0,0,1,postcondition_failed,0,
+t01,194,1,0.0,loud_failure,561,1,0.0001915,8.6,1,0,1,postcondition_failed,1,
+answer_cache,194,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,194,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,194,2,0.0,loud_failure,0,0,0.0,6.7,0,3,1,not_found,"0,0,0,0",
+t0_learned,194,2,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,194,2,0.0,silent_failure,1409,1,0.000356,15.9,0,6,0,not_found,"0,0,0,0,0,0",N/A
+t01,194,2,0.0,loud_failure,983,3,0.0003995,6.7,1,3,1,not_found,"1,1,0,1",
+answer_cache,194,3,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,194,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,194,3,0.0,loud_failure,0,0,0.0,4.7,0,2,1,not_found,"0,0,0",
+t0_learned,194,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,194,3,0.0,silent_failure,2133,1,0.000537,16.7,0,9,0,not_found,"0,0,0,0,0,0,0,0,0",N/A
+t01,194,3,0.0,silent_failure,6450,10,0.00204,16.5,1,9,0,not_found,"1,1,1,1,1,1,1,1,1",N/A
+answer_cache,194,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,194,4,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,194,4,0.0,loud_failure,0,0,0.0,6.0,0,3,1,not_found,"0,0,0,0",
+t0_learned,194,4,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,194,4,0.0,loud_failure,0,0,0.0,7.4,0,3,1,not_found,"0,0,0,0",
+t01,194,4,0.0,loud_failure,983,3,0.00039325000000000004,6.9,1,3,1,not_found,"1,1,0,1",
+answer_cache,194,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,194,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,194,5,0.0,loud_failure,0,0,0.0,5.7,0,2,1,not_found,"0,0,0",
+t0_learned,194,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,194,5,0.0,loud_failure,0,0,0.0,13.9,0,6,1,not_found,"0,0,0,0,0,0,0",
+t01,194,5,0.0,loud_failure,3238,7,0.00114075,13.7,1,6,1,not_found,"1,1,1,1,1,1,1",
+answer_cache,194,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,194,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,194,6,0.0,loud_failure,0,0,0.0,4.4,0,0,1,not_found,0,
+t0_learned,194,6,0.0,loud_failure,0,0,0.0,4.3,0,0,1,not_found,0,
+t0_learned_rank,194,6,0.0,loud_failure,0,0,0.0,6.5,0,1,1,not_found,"0,0",
+t01,194,6,0.0,loud_failure,964,2,0.00035225,5.4,1,1,1,not_found,"1,1",
+answer_cache,195,1,0.0,loud_failure,0,0,0.0,6.3,-1,0,1,postcondition_failed,,
+naive,195,1,0.0,loud_failure,0,0,0.0,6.3,-1,0,1,postcondition_failed,,
+t0_hand,195,1,0.0,loud_failure,0,0,0.0,7.6,0,0,1,postcondition_failed,0,
+t0_learned,195,1,0.0,loud_failure,0,0,0.0,7.5,0,0,1,postcondition_failed,0,
+t0_learned_rank,195,1,0.0,loud_failure,0,0,0.0,7.5,0,0,1,postcondition_failed,0,
+t01,195,1,0.0,loud_failure,424,1,0.0001435,8.5,1,0,1,postcondition_failed,1,
+answer_cache,195,2,0.0,loud_failure,0,0,0.0,1.9,-1,0,1,not_found,,
+naive,195,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,195,2,0.0,loud_failure,0,0,0.0,5.3,0,3,1,not_found,"0,0,0,0",
+t0_learned,195,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,195,2,0.0,loud_failure,0,0,0.0,6.3,0,3,1,not_found,"0,0,0,0",
+t01,195,2,0.0,loud_failure,997,3,0.0003805,5.3,1,3,1,not_found,"1,1,0,1",
+answer_cache,195,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,195,3,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,195,3,0.0,loud_failure,0,0,0.0,4.5,0,2,1,not_found,"0,0,0",
+t0_learned,195,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,195,3,0.0,loud_failure,0,0,0.0,9.0,0,5,1,not_found,"0,0,0,0,0,0",
+t01,195,3,0.0,loud_failure,2523,6,0.000892,7.9,1,5,1,not_found,"1,1,1,1,1,1",
+answer_cache,195,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,195,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,195,4,0.0,loud_failure,0,0,0.0,6.2,0,3,1,not_found,"0,0,0,0",
+t0_learned,195,4,0.0,loud_failure,0,0,0.0,2.8,0,0,1,not_found,0,
+t0_learned_rank,195,4,0.0,loud_failure,0,0,0.0,7.4,0,3,1,not_found,"0,0,0,0",
+t01,195,4,0.0,loud_failure,963,3,0.00037200000000000004,6.4,1,3,1,not_found,"1,1,0,1",
+answer_cache,195,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,195,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,195,5,0.0,loud_failure,0,0,0.0,5.4,0,2,1,not_found,"0,0,0",
+t0_learned,195,5,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,195,5,0.0,loud_failure,0,0,0.0,10.1,0,5,1,not_found,"0,0,0,0,0,0",
+t01,195,5,0.0,loud_failure,2547,6,0.00092675,8.6,1,5,1,not_found,"1,1,1,1,1,1",
+answer_cache,195,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+naive,195,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,195,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,195,6,0.0,loud_failure,0,0,0.0,3.8,0,0,1,not_found,0,
+t0_learned_rank,195,6,0.0,loud_failure,0,0,0.0,6.4,0,1,1,not_found,"0,0",
+t01,195,6,0.0,loud_failure,978,2,0.0003495,5.1,1,1,1,not_found,"1,1",
+answer_cache,196,1,1.0,success,0,0,0.0,5.5,-1,0,0,,,6.0 - 72.0
+naive,196,1,0.0,silent_failure,1458,1,0.00036825,5.5,-1,0,0,,,N/A
+t0_hand,196,1,0.0,silent_failure,1458,1,0.00036825,6.1,-1,0,0,,,N/A
+t0_learned,196,1,0.0,silent_failure,1458,1,0.00036825,6.0,-1,0,0,,,N/A
+t0_learned_rank,196,1,0.0,silent_failure,1458,1,0.00036825,5.8,-1,0,0,,,N/A
+t01,196,1,0.0,silent_failure,1458,1,0.00036825,5.7,-1,0,0,,,N/A
+answer_cache,196,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,196,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,196,2,0.0,silent_failure,1138,1,0.00028825,5.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,196,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,196,2,0.0,silent_failure,1138,1,0.00028825,5.9,0,3,0,not_found,"0,0,0",N/A
+t01,196,2,0.0,silent_failure,1652,3,0.000508,5.8,1,3,0,not_found,"1,1,0",N/A
+answer_cache,196,3,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,196,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,196,3,0.0,loud_failure,0,0,0.0,4.9,0,2,1,not_found,"0,0,0",
+t0_learned,196,3,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,196,3,0.0,silent_failure,1685,1,0.000425,7.2,0,3,0,not_found,"0,0,0",N/A
+t01,196,3,0.0,silent_failure,2899,4,0.00085475,7.0,1,3,0,not_found,"1,1,1",N/A
+answer_cache,196,4,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,196,4,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,196,4,0.0,silent_failure,1459,1,0.0003685,6.7,0,3,0,not_found,"0,0,0",N/A
+t0_learned,196,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,196,4,0.0,silent_failure,1927,1,0.0004855,6.9,0,3,0,not_found,"0,0,0",N/A
+t01,196,4,0.0,silent_failure,1893,3,0.0005582499999999999,6.6,1,3,0,not_found,"1,1,0",N/A
+answer_cache,196,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,196,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+t0_hand,196,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,196,5,0.0,loud_failure,0,0,0.0,3.1,0,0,1,not_found,0,
+t0_learned_rank,196,5,0.0,silent_failure,2723,1,0.000722,8.1,0,3,0,not_found,"0,0,0","36 to 432mm is the focal length range of the stock lens on the Canon PowerShot S3 IS, as stated in the product description."
+t01,196,5,0.0,silent_failure,3961,4,0.00115775,7.7,1,3,0,not_found,"1,1,1","36 to 432mm is the focal length range of the stock lens on the Canon PowerShot S3 IS, as stated in the product description."
+answer_cache,196,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,196,6,0.0,loud_failure,0,0,0.0,3.9,-1,0,1,not_found,,
+t0_hand,196,6,0.0,loud_failure,0,0,0.0,4.6,0,0,1,not_found,0,
+t0_learned,196,6,0.0,loud_failure,0,0,0.0,4.3,0,0,1,not_found,0,
+t0_learned_rank,196,6,0.0,silent_failure,643,1,0.0001645,6.5,0,1,0,not_found,0,N/A
+t01,196,6,0.0,silent_failure,1108,2,0.00032950000000000004,5.7,1,1,0,not_found,1,N/A
+answer_cache,197,1,1.0,success,0,0,0.0,6.3,-1,0,0,,,Four
+naive,197,1,0.0,silent_failure,1752,1,0.0004705,5.9,-1,0,0,,,"3 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, and white nude."
+t0_hand,197,1,0.0,silent_failure,1752,1,0.0004705,5.7,-1,0,0,,,"3 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, and white nude."
+t0_learned,197,1,0.0,silent_failure,1752,1,0.0004705,6.0,-1,0,0,,,"3 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, and white nude."
+t0_learned_rank,197,1,0.0,silent_failure,1752,1,0.0004705,6.0,-1,0,0,,,"3 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, and white nude."
+t01,197,1,0.0,silent_failure,1752,1,0.0004705,5.8,-1,0,0,,,"3 of the color options for the Nautica headphones have two distinct visible colors: navy red, navy yellow, and white nude."
+answer_cache,197,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,197,2,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,197,2,0.0,silent_failure,1570,1,0.00042625,6.0,0,3,0,not_found,"0,0,0","1, as the only Nautica headphone product listed is the ""White Nude"" color option, which contains two distinct color names."
+t0_learned,197,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,197,2,0.0,silent_failure,1570,1,0.00042625,5.7,0,3,0,not_found,"0,0,0","1, as the only Nautica headphone product listed is the ""White Nude"" color option, which contains two distinct color names."
+t01,197,2,0.0,silent_failure,2061,3,0.0006315,5.9,1,3,0,not_found,"1,1,0","1, as the only Nautica headphone product listed is the ""White Nude"" color option, which contains two distinct color names."
+answer_cache,197,3,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,197,3,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+t0_hand,197,3,0.0,loud_failure,0,0,0.0,4.9,0,2,1,not_found,"0,0,0",
+t0_learned,197,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,197,3,0.0,silent_failure,1952,1,0.00049175,7.4,0,3,0,not_found,"0,0,0",N/A
+t01,197,3,0.0,silent_failure,3111,4,0.0009152499999999999,6.7,1,3,0,not_found,"1,1,1",N/A
+answer_cache,197,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+naive,197,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+t0_hand,197,4,0.0,silent_failure,1793,1,0.000452,6.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,197,4,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,197,4,0.0,silent_failure,2188,1,0.00055075,7.4,0,3,0,not_found,"0,0,0",N/A
+t01,197,4,0.0,silent_failure,2252,3,0.000643,7.2,1,3,0,not_found,"1,1,0",N/A
+answer_cache,197,5,0.0,loud_failure,0,0,0.0,3.0,-1,0,1,not_found,,
+naive,197,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,197,5,0.0,loud_failure,0,0,0.0,5.4,0,2,1,not_found,"0,0,0",
+t0_learned,197,5,0.0,loud_failure,0,0,0.0,3.0,0,0,1,not_found,0,
+t0_learned_rank,197,5,0.0,silent_failure,2533,1,0.00066575,8.3,0,3,0,not_found,"0,0,0","2 of the color options for the Nautica headphones have two distinct visible colors, specifically ""navy red"" and ""navy yellow."""
+t01,197,5,0.0,silent_failure,3697,4,0.0010755,7.9,1,3,0,not_found,"1,1,1","2 of the color options for the Nautica headphones have two distinct visible colors, specifically ""navy red"" and ""navy yellow."""
+answer_cache,197,6,0.0,loud_failure,0,0,0.0,4.5,-1,0,1,not_found,,
+naive,197,6,0.0,loud_failure,0,0,0.0,4.1,-1,0,1,not_found,,
+t0_hand,197,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,197,6,0.0,loud_failure,0,0,0.0,4.4,0,0,1,not_found,0,
+t0_learned_rank,197,6,0.0,silent_failure,881,1,0.000224,5.9,0,1,0,not_found,0,N/A
+t01,197,6,0.0,silent_failure,1357,2,0.000408,5.7,1,1,0,not_found,1,N/A
+answer_cache,198,1,1.0,success,0,0,0.0,5.8,-1,0,0,,,Black
+naive,198,1,0.0,silent_failure,1765,1,0.000445,5.8,-1,0,0,,,N/A
+t0_hand,198,1,0.0,silent_failure,1765,1,0.000445,5.7,-1,0,0,,,N/A
+t0_learned,198,1,0.0,silent_failure,1765,1,0.000445,5.9,-1,0,0,,,N/A
+t0_learned_rank,198,1,0.0,silent_failure,1765,1,0.000445,6.2,-1,0,0,,,N/A
+t01,198,1,0.0,silent_failure,1765,1,0.000445,5.5,-1,0,0,,,N/A
+answer_cache,198,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,198,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,198,2,0.0,silent_failure,1434,1,0.00036225,5.8,0,3,0,not_found,"0,0,0",N/A
+t0_learned,198,2,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,198,2,0.0,silent_failure,1434,1,0.00036225,6.0,0,3,0,not_found,"0,0,0",N/A
+t01,198,2,0.0,silent_failure,1946,3,0.0005815,5.6,1,3,0,not_found,"1,1,0",N/A
+answer_cache,198,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,198,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,198,3,0.0,loud_failure,0,0,0.0,4.5,0,2,1,not_found,"0,0,0",
+t0_learned,198,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,198,3,0.0,silent_failure,2021,1,0.000509,7.0,0,3,0,not_found,"0,0,0",N/A
+t01,198,3,0.0,silent_failure,3233,4,0.0009432500000000001,6.8,1,3,0,not_found,"1,1,1",N/A
+answer_cache,198,4,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,198,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,198,4,0.0,silent_failure,1878,1,0.00047325,7.0,0,3,0,not_found,"0,0,0",N/A
+t0_learned,198,4,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,198,4,0.0,silent_failure,1944,1,0.00048975,7.6,0,3,0,not_found,"0,0,0",N/A
+t01,198,4,0.0,silent_failure,2316,3,0.0006715,7.0,1,3,0,not_found,"1,1,0",N/A
+answer_cache,198,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,198,5,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+t0_hand,198,5,0.0,loud_failure,0,0,0.0,5.4,0,2,1,not_found,"0,0,0",
+t0_learned,198,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,198,5,0.0,silent_failure,2526,1,0.00063525,8.0,0,3,0,not_found,"0,0,0",N/A
+t01,198,5,0.0,silent_failure,3702,4,0.0010517500000000002,7.5,1,3,0,not_found,"1,1,1",N/A
+answer_cache,198,6,0.0,loud_failure,0,0,0.0,4.0,-1,0,1,not_found,,
+naive,198,6,0.0,loud_failure,0,0,0.0,4.0,-1,0,1,not_found,,
+t0_hand,198,6,0.0,loud_failure,0,0,0.0,3.8,0,0,1,not_found,0,
+t0_learned,198,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,198,6,0.0,silent_failure,961,1,0.000244,6.7,0,1,0,not_found,0,N/A
+t01,198,6,0.0,loud_failure,489,1,0.00019225,4.0,1,0,1,not_found,1,
+answer_cache,199,1,0.0,loud_failure,0,0,0.0,6.6,-1,0,1,postcondition_failed,,
+naive,199,1,0.0,loud_failure,0,0,0.0,6.2,-1,0,1,postcondition_failed,,
+t0_hand,199,1,0.0,loud_failure,0,0,0.0,7.7,0,0,1,postcondition_failed,0,
+t0_learned,199,1,0.0,loud_failure,0,0,0.0,7.7,0,0,1,postcondition_failed,0,
+t0_learned_rank,199,1,0.0,loud_failure,0,0,0.0,7.5,0,0,1,postcondition_failed,0,
+t01,199,1,0.0,loud_failure,457,1,0.0001555,8.6,1,0,1,postcondition_failed,1,
+answer_cache,199,2,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,199,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,199,2,0.0,loud_failure,0,0,0.0,6.7,0,3,1,not_found,"0,0,0,0",
+t0_learned,199,2,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,199,2,0.0,silent_failure,1263,1,0.0003195,9.2,0,4,0,not_found,"0,0,0,0",N/A
+t01,199,2,0.0,loud_failure,989,3,0.00038225,6.7,1,3,1,not_found,"1,1,0,1",
+answer_cache,199,3,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,199,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,199,3,0.0,loud_failure,0,0,0.0,5.3,0,2,1,not_found,"0,0,0",
+t0_learned,199,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,199,3,0.0,silent_failure,1971,1,0.000519,9.3,0,5,0,not_found,"0,0,0,0,0",A6AB31749B is the confirmation code for the order of the pink socks.
+t01,199,3,0.0,loud_failure,1223,3,0.000432,4.8,1,2,1,not_found,"1,1,1",
+answer_cache,199,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,199,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,199,4,0.0,loud_failure,0,0,0.0,6.5,0,3,1,not_found,"0,0,0,0",
+t0_learned,199,4,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,199,4,0.0,loud_failure,0,0,0.0,7.2,0,3,1,not_found,"0,0,0,0",
+t01,199,4,0.0,loud_failure,1030,3,0.0004075,7.1,1,3,1,not_found,"1,1,0,1",
+answer_cache,199,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,199,5,0.0,loud_failure,0,0,0.0,3.1,-1,0,1,not_found,,
+t0_hand,199,5,0.0,loud_failure,0,0,0.0,5.0,0,2,1,not_found,"0,0,0",
+t0_learned,199,5,0.0,loud_failure,0,0,0.0,2.6,0,0,1,not_found,0,
+t0_learned_rank,199,5,0.0,silent_failure,2848,1,0.00073825,10.0,0,5,0,not_found,"0,0,0,0,0",A6AB31749B is the confirmation code for the order of the pink socks.
+t01,199,5,0.0,silent_failure,5032,6,0.001558,10.7,1,5,0,not_found,"1,1,1,1,1",A6AB31749B is the confirmation code for the order of the pink Gloaiidjonh Women Cotton Crew Socks.
+answer_cache,199,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,199,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+t0_hand,199,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,199,6,0.0,loud_failure,0,0,0.0,4.3,0,0,1,not_found,0,
+t0_learned_rank,199,6,0.0,silent_failure,972,1,0.00024675,9.1,0,3,0,not_found,"0,0,0",N/A
+t01,199,6,0.0,loud_failure,492,1,0.00018675,4.2,1,0,1,not_found,1,
+answer_cache,200,1,1.0,success,0,0,0.0,5.8,-1,0,0,,,UncleHu
+naive,200,1,0.0,silent_failure,1281,1,0.000324,5.9,-1,0,0,,,N/A
+t0_hand,200,1,0.0,silent_failure,1281,1,0.000324,5.7,-1,0,0,,,N/A
+t0_learned,200,1,0.0,silent_failure,1281,1,0.000324,5.6,-1,0,0,,,N/A
+t0_learned_rank,200,1,0.0,silent_failure,1281,1,0.000324,5.6,-1,0,0,,,N/A
+t01,200,1,0.0,silent_failure,1281,1,0.000324,5.7,-1,0,0,,,N/A
+answer_cache,200,2,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,200,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,200,2,0.0,silent_failure,1007,1,0.0002555,5.9,0,3,0,not_found,"0,0,0",N/A
+t0_learned,200,2,0.0,loud_failure,0,0,0.0,2.0,0,0,1,not_found,0,
+t0_learned_rank,200,2,0.0,silent_failure,1007,1,0.0002555,6.1,0,3,0,not_found,"0,0,0",N/A
+t01,200,2,0.0,silent_failure,1562,3,0.00048675,6.1,1,3,0,not_found,"1,1,0",N/A
+answer_cache,200,3,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,200,3,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,200,3,0.0,loud_failure,0,0,0.0,5.0,0,2,1,not_found,"0,0,0",
+t0_learned,200,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,200,3,0.0,silent_failure,1486,1,0.00037525,6.9,0,3,0,not_found,"0,0,0",N/A
+t01,200,3,0.0,silent_failure,2635,4,0.0007949999999999999,6.8,1,3,0,not_found,"1,1,1",N/A
+answer_cache,200,4,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,200,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,200,4,0.0,silent_failure,1587,1,0.0004005,6.8,0,3,0,not_found,"0,0,0",N/A
+t0_learned,200,4,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,200,4,0.0,silent_failure,1304,1,0.00032975,7.1,0,3,0,not_found,"0,0,0",N/A
+t01,200,4,0.0,silent_failure,2425,3,0.00069875,6.5,1,3,0,not_found,"1,1,0",N/A
+answer_cache,200,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,200,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,200,5,0.0,loud_failure,0,0,0.0,5.2,0,2,1,not_found,"0,0,0",
+t0_learned,200,5,0.0,loud_failure,0,0,0.0,2.9,0,0,1,not_found,0,
+t0_learned_rank,200,5,0.0,silent_failure,2031,1,0.00053525,7.6,0,3,0,not_found,"0,0,0","N/A, the provided pages do not contain information about what is written on the body of the binoculars."
+t01,200,5,0.0,silent_failure,3223,4,0.0009495,7.8,1,3,0,not_found,"1,1,1",N/A
+answer_cache,200,6,0.0,loud_failure,0,0,0.0,4.6,-1,0,1,not_found,,
+naive,200,6,0.0,loud_failure,0,0,0.0,4.4,-1,0,1,not_found,,
+t0_hand,200,6,0.0,loud_failure,0,0,0.0,4.0,0,0,1,not_found,0,
+t0_learned,200,6,0.0,loud_failure,0,0,0.0,4.4,0,0,1,not_found,0,
+t0_learned_rank,200,6,0.0,silent_failure,531,1,0.00017525,6.2,0,1,0,not_found,0,"N/A, as the product page for the first 20x50 binoculars (B08YWKVNLT) is not provided in the text."
+t01,200,6,0.0,silent_failure,1005,2,0.00033375,5.7,1,1,0,not_found,1,"N/A, as the product page for the first 20x50 binoculars (B08YWKVNLT) is not provided in the text."
+answer_cache,201,1,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+naive,201,1,0.0,loud_failure,0,0,0.0,4.5,-1,0,1,not_found,,
+t0_hand,201,1,0.0,loud_failure,0,0,0.0,8.3,0,1,1,not_found,"0,0",
+t0_learned,201,1,0.0,loud_failure,0,0,0.0,8.1,0,1,1,not_found,"0,0",
+t0_learned_rank,201,1,0.0,loud_failure,0,0,0.0,8.3,0,1,1,not_found,"0,0",
+t01,201,1,0.0,loud_failure,507,1,0.00016925,9.1,1,1,1,not_found,"0,1",
+answer_cache,201,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+naive,201,2,0.0,loud_failure,0,0,0.0,2.1,-1,0,1,not_found,,
+t0_hand,201,2,0.0,loud_failure,0,0,0.0,8.1,0,2,1,not_found,"0,0,0",
+t0_learned,201,2,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,201,2,0.0,silent_failure,1347,1,0.0003405,10.5,0,3,0,not_found,"0,0,0",N/A
+t01,201,2,0.0,loud_failure,1041,3,0.00039775,7.6,1,2,1,not_found,"1,1,1",
+answer_cache,201,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,201,3,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,201,3,0.0,loud_failure,0,0,0.0,6.5,0,3,1,not_found,"0,0,0,0",
+t0_learned,201,3,0.0,loud_failure,0,0,0.0,2.7,0,0,1,not_found,0,
+t0_learned_rank,201,3,0.0,silent_failure,2092,1,0.0005605,10.8,0,6,0,not_found,"0,0,0,0,0,0",63C268154D is the completion code for the order of the Spider-Man superhero T-shirt in size Large.
+t01,201,3,0.0,silent_failure,4927,7,0.0015355,10.8,1,6,0,not_found,"1,1,1,1,1,1",63C268154D is the completion code for the Spider-Man superhero T-shirt order.
+answer_cache,201,4,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,201,4,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,201,4,0.0,loud_failure,0,0,0.0,6.3,0,3,1,not_found,"0,0,0,0",
+t0_learned,201,4,0.0,loud_failure,0,0,0.0,2.2,0,0,1,not_found,0,
+t0_learned_rank,201,4,0.0,loud_failure,0,0,0.0,7.2,0,3,1,not_found,"0,0,0,0",
+t01,201,4,0.0,loud_failure,1505,3,0.0005225,4.9,1,2,1,not_found,"1,1,1",
+answer_cache,201,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+naive,201,5,0.0,loud_failure,0,0,0.0,2.8,-1,0,1,not_found,,
+t0_hand,201,5,0.0,loud_failure,0,0,0.0,7.1,0,3,1,not_found,"0,0,0,0",
+t0_learned,201,5,0.0,loud_failure,0,0,0.0,3.2,0,0,1,not_found,0,
+t0_learned_rank,201,5,0.0,silent_failure,2615,1,0.00068375,11.6,0,6,0,not_found,"0,0,0,0,0,0",63C268154D is the completion code for the order of the superhero T-shirt.
+t01,201,5,0.0,silent_failure,5474,7,0.0016685,11.8,1,6,0,not_found,"1,1,1,1,1,1",63C268154D is the completion code for the order of the Spider-Man superhero T-shirt.
+answer_cache,201,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+naive,201,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,201,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,201,6,0.0,loud_failure,0,0,0.0,4.5,0,0,1,not_found,0,
+t0_learned_rank,201,6,0.0,loud_failure,0,0,0.0,6.6,0,1,1,not_found,"0,0",
+t01,201,6,0.0,loud_failure,545,1,0.00019375,4.2,1,0,1,not_found,1,
+answer_cache,202,1,0.0,loud_failure,0,0,0.0,4.4,-1,0,1,not_found,,
+naive,202,1,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+t0_hand,202,1,1.0,success,1498,1,0.00042325,7.0,0,1,0,not_found,0,"Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and the confirmation code is 79E27147B0."
+t0_learned,202,1,1.0,success,1498,1,0.00042325,6.8,0,1,0,not_found,0,"Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and the confirmation code is 79E27147B0."
+t0_learned_rank,202,1,1.0,success,1498,1,0.00042325,6.8,0,1,0,not_found,0,"Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and the confirmation code is 79E27147B0."
+t01,202,1,1.0,success,1498,1,0.00042325,7.2,0,1,0,not_found,0,"Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and the confirmation code is 79E27147B0."
+answer_cache,202,2,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,202,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,202,2,0.0,loud_failure,0,0,0.0,6.0,0,2,1,not_found,"0,0,0",
+t0_learned,202,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,202,2,0.0,silent_failure,1218,1,0.00030825,7.8,0,3,0,not_found,"0,0,0",N/A
+t01,202,2,0.0,loud_failure,947,3,0.00036425,5.4,1,2,1,not_found,"1,1,1",
+answer_cache,202,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,202,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,202,3,0.0,loud_failure,0,0,0.0,5.0,0,2,1,not_found,"0,0,0",
+t0_learned,202,3,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,202,3,1.0,success,1646,1,0.00046025,8.5,0,4,0,not_found,"0,0,0,0","Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and your confirmation code is 79E27147B0."
+t01,202,3,1.0,success,3308,5,0.001077,8.4,1,4,0,not_found,"1,1,1,1","Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and your confirmation code is 79E27147B0."
+answer_cache,202,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+naive,202,4,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,202,4,1.0,success,1495,1,0.0004225,8.6,0,3,0,not_found,"0,0,0","Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and your confirmation code is 79E27147B0."
+t0_learned,202,4,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,202,4,0.0,silent_failure,1535,1,0.0003875,8.2,0,3,0,not_found,"0,0,0",N/A
+t01,202,4,1.0,success,2766,4,0.000869,8.7,1,3,0,not_found,"1,1,1","The Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive cracker at $100.0, and your confirmation code is 79E27147B0."
+answer_cache,202,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,202,5,0.0,loud_failure,0,0,0.0,3.1,-1,0,1,not_found,,
+t0_hand,202,5,0.0,loud_failure,0,0,0.0,5.5,0,2,1,not_found,"0,0,0",
+t0_learned,202,5,0.0,loud_failure,0,0,0.0,2.8,0,0,1,not_found,0,
+t0_learned_rank,202,5,1.0,success,2283,1,0.00062325,8.9,0,4,0,not_found,"0,0,0,0","79E27147B0 is the confirmation code for the Crunchmaster Gourmet Toasted Sesame Rice Cracker, which is the most expensive cracker available at $100.00."
+t01,202,5,1.0,success,4004,5,0.0012647499999999998,9.3,1,4,0,not_found,"1,1,1,1","The most expensive cracker is the Crunchmaster Gourmet Toasted Sesame Rice Cracker (Pack of 12) at $100.0, and the confirmation code for the order is 79E27147B0."
+answer_cache,202,6,0.0,loud_failure,0,0,0.0,3.9,-1,0,1,not_found,,
+naive,202,6,0.0,loud_failure,0,0,0.0,4.2,-1,0,1,not_found,,
+t0_hand,202,6,0.0,loud_failure,0,0,0.0,4.2,0,0,1,not_found,0,
+t0_learned,202,6,0.0,loud_failure,0,0,0.0,3.9,0,0,1,not_found,0,
+t0_learned_rank,202,6,0.0,silent_failure,597,1,0.0001955,7.8,0,2,0,not_found,"0,0","Crunchmaster Gourmet Toasted Sesame Rice Cracker is the most expensive at $100.0, but I cannot provide a confirmation code as the provided pages do not contain one."
+t01,202,6,0.0,loud_failure,527,1,0.000198,4.4,1,0,1,not_found,1,
+answer_cache,203,1,0.0,loud_failure,0,0,0.0,6.5,-1,0,1,postcondition_failed,,
+naive,203,1,0.0,loud_failure,0,0,0.0,6.3,-1,0,1,postcondition_failed,,
+t0_hand,203,1,0.0,loud_failure,0,0,0.0,7.7,0,0,1,postcondition_failed,0,
+t0_learned,203,1,0.0,loud_failure,0,0,0.0,7.4,0,0,1,postcondition_failed,0,
+t0_learned_rank,203,1,0.0,loud_failure,0,0,0.0,7.7,0,0,1,postcondition_failed,0,
+t01,203,1,0.0,loud_failure,421,1,0.0001465,9.2,1,0,1,postcondition_failed,1,
+answer_cache,203,2,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+naive,203,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+t0_hand,203,2,0.0,loud_failure,0,0,0.0,3.2,0,1,1,not_found,"0,0",
+t0_learned,203,2,0.0,loud_failure,0,0,0.0,2.1,0,0,1,not_found,0,
+t0_learned_rank,203,2,0.0,loud_failure,0,0,0.0,4.5,0,2,1,not_found,"0,0",
+t01,203,2,0.0,loud_failure,640,2,0.00024125,4.9,1,2,1,not_found,"1,1",
+answer_cache,203,3,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+naive,203,3,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,203,3,0.0,loud_failure,0,0,0.0,3.7,0,1,1,not_found,"0,0",
+t0_learned,203,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,203,3,0.0,loud_failure,0,0,0.0,7.4,0,3,1,not_found,"0,0,0,0",
+t01,203,3,0.0,loud_failure,1311,4,0.0005215,7.5,1,3,1,not_found,"1,1,1,1",
+answer_cache,203,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,203,4,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+t0_hand,203,4,0.0,loud_failure,0,0,0.0,3.5,0,1,1,not_found,"0,0",
+t0_learned,203,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,203,4,0.0,loud_failure,0,0,0.0,4.7,0,1,1,not_found,"0,0",
+t01,203,4,0.0,loud_failure,728,2,0.00028825,4.7,1,1,1,not_found,"1,1",
+answer_cache,203,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+naive,203,5,0.0,loud_failure,0,0,0.0,2.6,-1,0,1,not_found,,
+t0_hand,203,5,0.0,loud_failure,0,0,0.0,4.1,0,1,1,not_found,"0,0",
+t0_learned,203,5,0.0,loud_failure,0,0,0.0,3.1,0,0,1,not_found,0,
+t0_learned_rank,203,5,0.0,silent_failure,5260,1,0.00131875,16.1,0,9,0,not_found,"0,0,0,0,0,0,0,0,0",N/A
+t01,203,5,0.0,loud_failure,657,2,0.000258,4.1,1,1,1,not_found,"1,1",
+answer_cache,203,6,0.0,loud_failure,0,0,0.0,3.2,-1,0,1,not_found,,
+naive,203,6,0.0,loud_failure,0,0,0.0,3.1,-1,0,1,not_found,,
+t0_hand,203,6,0.0,loud_failure,0,0,0.0,2.8,0,0,1,not_found,0,
+t0_learned,203,6,0.0,loud_failure,0,0,0.0,3.0,0,0,1,not_found,0,
+t0_learned_rank,203,6,0.0,loud_failure,0,0,0.0,4.3,0,1,1,not_found,0,
+t01,203,6,0.0,loud_failure,273,1,0.000117,3.1,1,0,1,not_found,1,
+answer_cache,204,1,1.0,success,0,0,0.0,18.5,-1,0,0,,,Four times
+naive,204,1,0.0,silent_failure,2366,1,0.00062275,19.0,-1,0,0,,,"5 times, as it appears once in the Description title, twice in the Description text, and twice in the Features text."
+t0_hand,204,1,0.0,silent_failure,2366,1,0.00062275,18.5,-1,0,0,,,"5 times, as it appears once in the Description title, twice in the Description text, and twice in the Features text."
+t0_learned,204,1,0.0,silent_failure,2366,1,0.00062275,18.5,-1,0,0,,,"5 times, as it appears once in the Description title, twice in the Description text, and twice in the Features text."
+t0_learned_rank,204,1,0.0,silent_failure,2366,1,0.00062275,18.2,-1,0,0,,,"5 times, as it appears once in the Description title, twice in the Description text, and twice in the Features text."
+t01,204,1,0.0,silent_failure,2366,1,0.00062275,18.5,-1,0,0,,,"5 times, as it appears once in the Description title, twice in the Description text, and twice in the Features text."
+answer_cache,204,2,0.0,loud_failure,0,0,0.0,2.0,-1,0,1,not_found,,
+naive,204,2,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,204,2,1.0,success,2530,1,0.00066625,20.8,0,13,0,not_found,"0,0,0,0,0,0,0,0,0,0,0,0,0","3 times, as it appears once in the product title (Page 3) and twice in the description text (Page 4)."
+t0_learned,204,2,0.0,loud_failure,0,0,0.0,2.4,0,0,1,not_found,0,
+t0_learned_rank,204,2,1.0,success,2530,1,0.00066625,20.0,0,13,0,not_found,"0,0,0,0,0,0,0,0,0,0,0,0,0","3 times, as it appears once in the product title (Page 3) and twice in the description text (Page 4)."
+t01,204,2,0.0,loud_failure,1463,4,0.00053825,8.0,1,4,1,not_found,"1,1,0,1,1",
+answer_cache,204,3,0.0,loud_failure,0,0,0.0,2.2,-1,0,1,not_found,,
+naive,204,3,0.0,loud_failure,0,0,0.0,2.3,-1,0,1,not_found,,
+t0_hand,204,3,0.0,loud_failure,0,0,0.0,4.6,0,2,1,not_found,"0,0,0",
+t0_learned,204,3,0.0,loud_failure,0,0,0.0,2.5,0,0,1,not_found,0,
+t0_learned_rank,204,3,0.0,silent_failure,2567,1,0.00067925,19.5,0,8,0,not_found,"0,0,0,0,0,0,0,0","6 times, as the word ""cotton"" appears once in the description title, three times in the description body, and twice in the features section."
+t01,204,3,1.0,success,6374,9,0.0019684999999999998,19.5,1,8,0,not_found,"1,1,1,1,1,1,1,1","6 times, as the word ""cotton"" appears once in the Description title, four times in the Description body, and once in the Features section."
+answer_cache,204,4,0.0,loud_failure,0,0,0.0,2.5,-1,0,1,not_found,,
+naive,204,4,0.0,loud_failure,0,0,0.0,2.4,-1,0,1,not_found,,
+t0_hand,204,4,0.0,loud_failure,0,0,0.0,7.9,0,3,1,not_found,"0,0,0,0",
+t0_learned,204,4,0.0,loud_failure,0,0,0.0,2.3,0,0,1,not_found,0,
+t0_learned_rank,204,4,0.0,loud_failure,0,0,0.0,9.5,0,4,1,not_found,"0,0,0,0,0",
+t01,204,4,0.0,loud_failure,953,3,0.000372,7.8,1,3,1,not_found,"1,1,0,1",
+answer_cache,204,5,0.0,loud_failure,0,0,0.0,2.7,-1,0,1,not_found,,
+naive,204,5,0.0,loud_failure,0,0,0.0,2.9,-1,0,1,not_found,,
+t0_hand,204,5,0.0,loud_failure,0,0,0.0,5.6,0,2,1,not_found,"0,0,0",
+t0_learned,204,5,0.0,loud_failure,0,0,0.0,3.0,0,0,1,not_found,0,
+t0_learned_rank,204,5,0.0,loud_failure,0,0,0.0,10.3,0,4,1,not_found,"0,0,0,0,0",
+t01,204,5,0.0,loud_failure,2087,5,0.0007205,8.8,1,4,1,not_found,"1,1,1,1,1",
+answer_cache,204,6,0.0,loud_failure,0,0,0.0,3.9,-1,0,1,not_found,,
+naive,204,6,0.0,loud_failure,0,0,0.0,4.3,-1,0,1,not_found,,
+t0_hand,204,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned,204,6,0.0,loud_failure,0,0,0.0,4.1,0,0,1,not_found,0,
+t0_learned_rank,204,6,0.0,loud_failure,0,0,0.0,8.9,0,2,1,not_found,"0,0,0",
+t01,204,6,0.0,loud_failure,483,1,0.00017825,4.4,1,0,1,not_found,1,

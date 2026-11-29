@@ -1,0 +1,214 @@
+{
+ "table": [
+  {
+   "condition": "Replay + cached answer",
+   "key": "answer_cache",
+   "n": 185,
+   "success %": 4.9,
+   "95% CI": "2.6-9.0",
+   "silent %": 0.0,
+   "LLM calls/run": 0.0,
+   "tokens/run": 0.0,
+   "$ per 1k runs": 0.0
+  },
+  {
+   "condition": "Naive replay + reader",
+   "key": "naive",
+   "n": 185,
+   "success %": 2.2,
+   "95% CI": "0.8-5.4",
+   "silent %": 1.6,
+   "LLM calls/run": 0.05,
+   "tokens/run": 30.0,
+   "$ per 1k runs": 0.01
+  },
+  {
+   "condition": "T0 hand weights",
+   "key": "t0_hand",
+   "n": 185,
+   "success %": 11.4,
+   "95% CI": "7.5-16.7",
+   "silent %": 6.5,
+   "LLM calls/run": 0.38,
+   "tokens/run": 596.0,
+   "$ per 1k runs": 0.16
+  },
+  {
+   "condition": "T0 learned (threshold 0.5)",
+   "key": "t0_learned",
+   "n": 185,
+   "success %": 2.2,
+   "95% CI": "0.8-5.4",
+   "silent %": 1.6,
+   "LLM calls/run": 0.05,
+   "tokens/run": 30.0,
+   "$ per 1k runs": 0.01
+  },
+  {
+   "condition": "T0 learned (rank only)",
+   "key": "t0_learned_rank",
+   "n": 185,
+   "success %": 20.0,
+   "95% CI": "14.9-26.3",
+   "silent %": 15.7,
+   "LLM calls/run": 0.76,
+   "tokens/run": 1375.0,
+   "$ per 1k runs": 0.36
+  },
+  {
+   "condition": "T0+T1",
+   "key": "t01",
+   "n": 185,
+   "success %": 20.5,
+   "95% CI": "15.3-26.9",
+   "silent %": 14.1,
+   "LLM calls/run": 3.37,
+   "tokens/run": 2176.0,
+   "$ per 1k runs": 0.68
+  },
+  {
+   "condition": "T0+T1+T2",
+   "key": "t012",
+   "n": 185,
+   "success %": 29.7,
+   "95% CI": "23.6-36.7",
+   "silent %": 14.1,
+   "LLM calls/run": 5.59,
+   "tokens/run": 5194.0,
+   "$ per 1k runs": 1.58
+  },
+  {
+   "condition": "T0+T1+T2, escalate on N/A",
+   "key": "t012_na",
+   "n": 185,
+   "success %": 40.5,
+   "95% CI": "33.7-47.7",
+   "silent %": 14.1,
+   "LLM calls/run": 7.34,
+   "tokens/run": 7707.0,
+   "$ per 1k runs": 2.35
+  },
+  {
+   "condition": "LLM every run (Flash-Lite)",
+   "key": "llm_every_run",
+   "n": 185,
+   "success %": 22.2,
+   "95% CI": "16.8-28.7",
+   "silent %": 0.0,
+   "LLM calls/run": 10.43,
+   "tokens/run": 22217.0,
+   "$ per 1k runs": 6.46
+  },
+  {
+   "condition": "LLM every run (3.5 Flash)",
+   "key": "llm_every_run_strong",
+   "n": 13,
+   "success %": 7.7,
+   "95% CI": "1.4-33.3",
+   "silent %": 0.0,
+   "LLM calls/run": 14.69,
+   "tokens/run": 52532.0,
+   "$ per 1k runs": 154.45
+  }
+ ],
+ "by_version": {
+  "2": {
+   "answer_cache": 0.0,
+   "naive": 0.0,
+   "t0_hand": 11.0,
+   "t0_learned": 0.0,
+   "t0_learned_rank": 14.0,
+   "t01": 8.0,
+   "t012": 19.0,
+   "t012_na": 38.0,
+   "llm_every_run": 38.0,
+   "llm_every_run_strong": NaN
+  },
+  "3": {
+   "answer_cache": 0.0,
+   "naive": 0.0,
+   "t0_hand": 11.0,
+   "t0_learned": 0.0,
+   "t0_learned_rank": 30.0,
+   "t01": 38.0,
+   "t012": 35.0,
+   "t012_na": 51.0,
+   "llm_every_run": 5.0,
+   "llm_every_run_strong": NaN
+  },
+  "4": {
+   "answer_cache": 0.0,
+   "naive": 0.0,
+   "t0_hand": 16.0,
+   "t0_learned": 0.0,
+   "t0_learned_rank": 16.0,
+   "t01": 19.0,
+   "t012": 27.0,
+   "t012_na": 27.0,
+   "llm_every_run": 30.0,
+   "llm_every_run_strong": NaN
+  },
+  "5": {
+   "answer_cache": 0.0,
+   "naive": 0.0,
+   "t0_hand": 8.0,
+   "t0_learned": 0.0,
+   "t0_learned_rank": 30.0,
+   "t01": 27.0,
+   "t012": 30.0,
+   "t012_na": 41.0,
+   "llm_every_run": 0.0,
+   "llm_every_run_strong": 8.0
+  },
+  "6": {
+   "answer_cache": 24.0,
+   "naive": 11.0,
+   "t0_hand": 11.0,
+   "t0_learned": 11.0,
+   "t0_learned_rank": 11.0,
+   "t01": 11.0,
+   "t012": 38.0,
+   "t012_na": 46.0,
+   "llm_every_run": 38.0,
+   "llm_every_run_strong": NaN
+  }
+ },
+ "gpt5": {
+  "1": {
+   "n_successful_traces": 37,
+   "usd_per_run": 0.068675472972973,
+   "steps": 6.108108108108108,
+   "tokens": 25741.108108108107
+  },
+  "2": {
+   "n_successful_traces": 36,
+   "usd_per_run": 0.07503111111111112,
+   "steps": 6.666666666666667,
+   "tokens": 27181.666666666668
+  },
+  "3": {
+   "n_successful_traces": 37,
+   "usd_per_run": 0.07159442567567569,
+   "steps": 6.54054054054054,
+   "tokens": 26814.18918918919
+  },
+  "4": {
+   "n_successful_traces": 37,
+   "usd_per_run": 0.058737871621621626,
+   "steps": 5.621621621621622,
+   "tokens": 20997.594594594593
+  },
+  "5": {
+   "n_successful_traces": 36,
+   "usd_per_run": 0.08320979166666666,
+   "steps": 6.527777777777778,
+   "tokens": 34681.86111111111
+  },
+  "6": {
+   "n_successful_traces": 36,
+   "usd_per_run": 0.06618204861111113,
+   "steps": 7.138888888888889,
+   "tokens": 17392.63888888889
+  }
+ }
+}

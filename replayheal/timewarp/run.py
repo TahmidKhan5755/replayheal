@@ -12,6 +12,7 @@ Conditions (Tier 1 and the reader use the cheap model; Tier 2 and LLM-every-run 
   t0_learned_rank  same matcher, top-ranked candidate taken regardless of score
   t01            + Tier 1
   t012           + Tier 2 (the explorer finishes the task, including the answer)
+  t012_na        t012, and a reader answer of "N/A" (pages lack the answer) also hands over to Tier 2
   llm_every_run  no script: the explorer answers from scratch
 
 Usage:
@@ -159,6 +160,9 @@ def condition(cond, cheap: LLM, explorer: LLM, model):
     if cond == "t012":
         return Replayer(Healer(tiers=(0, 1, 2), matcher=LearnedMatcher(model), threshold=0.5, repair_llm=cheap,
                                explore_llm=explorer, explore_steps=10), reader=reader)
+    if cond == "t012_na":
+        return Replayer(Healer(tiers=(0, 1, 2), matcher=LearnedMatcher(model), threshold=0.5, repair_llm=cheap,
+                               explore_llm=explorer, explore_steps=10), reader=reader, escalate_on_na=True)
     raise ValueError(cond)
 
 

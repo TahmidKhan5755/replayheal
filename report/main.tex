@@ -15,6 +15,7 @@
 \usepackage{nicefrac}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=*}
@@ -42,22 +43,22 @@
 \maketitle
 
 \begin{abstract}
-LLM web agents call a model on every click, even for tasks they have solved before. Replaying a recorded run as a script is free, but scripts break when the website changes, and sometimes finish while doing the wrong thing. We present \textbf{ReplayHeal}, an agent that compiles a successful LLM run into a parameterized Playwright script, replays it at no LLM cost, and repairs broken steps through three tiers of increasing cost: attribute matching without an LLM (Tier~0), one LLM call (Tier~1), and LLM re-exploration (Tier~2), plus a pre-commit verifier against silent failures. Tier~0 uses an element matcher trained on labels that our drift generator produces for free. On 11 BrowserGym/MiniWoB++ tasks under 12 oracle-validated drift conditions and three naturally drifting tasks (263 drifted instances per condition), Tier~0 alone lifts replay success from 63.1\% to 77.2\% with no LLM calls. The full cascade reaches 89.4\% while calling an LLM on only 14\% of runs, matching an LLM agent that solves every run from scratch (89.0\%) at 4.1$\times$ lower cost. A verifier that sees field ids and hands suspicious runs to the explorer cuts silent failures from 8.4\% to 1.1\%. Two further findings: when the explorer's repair is recompiled into the script, later visits to the same changed site use 80\% fewer tokens; and a no-LLM ``deviation gate'' (verify only runs that needed a repair or touched an element whose id changed) keeps most of the verifier's protection at half its added cost, while a gate learned from 22 silent failures does not generalize. The learned matcher raises held-out top-1 element accuracy from 70.2\% to 85.9\%.
+LLM web agents call a model on every click, even for tasks solved before. Replaying a recorded run is free, but scripts break when the site changes, and sometimes finish while doing the wrong thing. We present \textbf{ReplayHeal}, an agent that compiles a successful LLM run into a parameterized Playwright script, replays it at no LLM cost, and repairs broken steps through three tiers of increasing cost: attribute matching without an LLM (Tier~0), one LLM call (Tier~1), and LLM re-exploration (Tier~2), plus a pre-commit verifier against silent failures. Tier~0 uses an element matcher trained on free, drift-generated labels. On 11 BrowserGym/MiniWoB++ tasks under 12 oracle-validated drift conditions and three naturally drifting tasks (263 drifted instances per condition), Tier~0 alone lifts replay success from 63.1\% to 77.2\% with no LLM calls. The full cascade reaches 89.4\% while calling an LLM on only 14\% of runs, matching an LLM agent that solves every run from scratch (89.0\%) at 4.1$\times$ lower cost. A verifier that sees field ids and hands suspicious runs to the explorer cuts silent failures from 8.4\% to 1.1\%. On TimeWarp's real shop redesigns (six historical UI versions), naive replay of GPT-5-recorded scripts collapses to 2\%, while the cascade that escalates when its answer cannot be found reaches 40.5\%, beating an always-LLM agent on the same model (22.2\%) at 2.8$\times$ lower cost. Two further findings: when the explorer's repair is recompiled into the script, later visits to the same changed site use 80\% fewer tokens; and a no-LLM ``deviation gate'' (verify only runs that needed a repair or touched an element whose id changed) keeps most of the verifier's protection at half its added cost, while a gate learned from 22 silent failures does not generalize. The learned matcher raises held-out top-1 element accuracy from 70.2\% to 85.9\%.
 \end{abstract}
 
 \section{Introduction}
-LLM web agents complete tasks from a natural-language goal~\cite{yao2023react,chezelles2024browsergym}, but every step is a model call. Many workloads are repetitive, and industry systems already cache an agent's run as a script and fall back to the LLM when replay fails~\cite{skyvern2026caching,browseruse2026workflow}. The fallback is a hard-coded rule, and replay fails in two ways. It fails \emph{loudly} when a locator no longer resolves, the dominant cause of breakage in recorded web tests~\cite{hammoudi2016break}. It fails \emph{silently} when every step executes but on the wrong element.
+LLM web agents complete tasks from a natural-language goal~\cite{yao2023react,chezelles2024browsergym}, but every step is a model call. Many workloads are repetitive, and industry systems already cache an agent's run as a script and fall back to the LLM when replay fails~\cite{skyvern2026caching,browseruse2026workflow}. The fallback is a hard-coded rule, and replay fails \emph{loudly} when a locator breaks, the dominant cause of breakage in recorded web tests~\cite{hammoudi2016break}, or \emph{silently} when every step runs on the wrong element.
 
 We ask when an agent should trust its procedural memory and how cheaply it can repair it. Contributions:
 \begin{itemize}
   \item \textbf{ReplayHeal}, an agent that compiles an LLM run into a parameterized script and replays it with a three-tier repair cascade and a pre-commit verifier.
   \item \textbf{A drift benchmark with free labels}: six drift types at two severities on live MiniWoB++ pages, kept only if an oracle acting on the same DOM nodes still solves the task. Mutations move nodes rather than recreate them, so every drifted page labels each step's true target.
   \item \textbf{A learned Tier-0 matcher}, trained leave-one-task-out on those labels, vs.\ Similo-style hand weights~\cite{nass2023similo}.
-  \item \textbf{A cost study} of 11 repair policies over 3{,}157 replays: which drifts break scripts (RQ1), what each tier buys per token (RQ2), how often replay fails silently and whether a verifier catches it (RQ3), when verification is worth paying for (RQ4), and whether remembering repairs makes later runs cheaper (RQ5).
+  \item \textbf{A cost study} of 11 repair policies over 3{,}157 replays: which drifts break scripts (RQ1), what each tier buys per token (RQ2), how often replay fails silently and whether a verifier catches it (RQ3), when verification is worth paying for (RQ4), whether remembering repairs makes later runs cheaper (RQ5), and whether the picture holds under real, designer-made UI drift (RQ6).
 \end{itemize}
 
 \section{Related Work}
-\textbf{Web test repair.} WATER~\cite{choudhary2011water} and VISTA~\cite{stocco2018vista} repair broken Selenium tests from DOM and visual evidence; Similo~\cite{nass2023similo} relocates elements by a weighted sum of attribute similarities, later tuned offline~\cite{kluge2025relocalization}; LLMs have also repaired locators~\cite{xu2023chatgpt}. These target human-written tests. \textbf{Agent memory.} Voyager~\cite{wang2023voyager}, Agent Workflow Memory~\cite{wang2025awm}, SkillWeaver~\cite{zheng2025skillweaver} and agentic plan caching~\cite{zhang2025apc} reuse skills or plans but do not ask what to do when the page under a stored skill drifts; AgentRR~\cite{feng2025agentrr} records and replays agent experience with a fixed fallback rule. \textbf{Robustness benchmarks} perturb web pages to test agents~\cite{pan2024webcanvas,bai2026stressweb}; we use perturbations to test \emph{and train} script repair.
+\textbf{Web test repair.} WATER~\cite{choudhary2011water} and VISTA~\cite{stocco2018vista} repair broken Selenium tests from DOM and visual evidence; Similo~\cite{nass2023similo} relocates elements by a weighted sum of attribute similarities, later tuned offline~\cite{kluge2025relocalization}; LLMs have also repaired locators~\cite{xu2023chatgpt}. These target human-written tests. \textbf{Agent memory.} Voyager~\cite{wang2023voyager}, Agent Workflow Memory~\cite{wang2025awm}, SkillWeaver~\cite{zheng2025skillweaver} and agentic plan caching~\cite{zhang2025apc} reuse skills or plans but do not ask what to do when the page under a stored skill drifts; AgentRR~\cite{feng2025agentrr} records and replays agent experience with a fixed fallback rule; Agentic Compilation~\cite{chundru2026agentic} compiles a web workflow with one LLM call and asks the LLM to heal broken selectors, but leaves recompilation unevaluated; ReUseIt~\cite{liu2025reuseit} adds learned condition checks. \textbf{Escalation.} Two-model cascades capture most of the gain of deeper ones~\cite{bouchard2026escalation}; learned hand-off policies decide when a cheap agent should defer~\cite{lei2026tacit}. \textbf{Robustness benchmarks} perturb web pages to test agents~\cite{pan2024webcanvas,bai2026stressweb}, replay historical UIs~\cite{ishmam2026timewarp}, or shift the environment under learned skills~\cite{chen2026skillshift}, where blocking modals also hurt most; we use perturbations to test \emph{and train} script repair.
 
 \section{Method}
 \paragraph{Problem formulation.} An LLM explorer solves goal $g$ on page version $v$ with trajectory $\tau$, which we compile into a program $P=(s_1,\dots,s_n)$. Each step stores an action, a value or parameter slot, an element snapshot $e_i$ (15 attributes, from tag and id to accessible name, label, XPath, position and neighbor text), ordered locators, an intent string, and a postcondition $\varphi_i$. At replay the page has drifted to $v'$ and the goal has new values $g'$; when a locator does not resolve uniquely or $\varphi_k$ fails, the agent may spend repairs $a\in\{H_0,H_1,H_2\}$ with token cost $C(a)$, maximizing reward $R\in\{0,1\}$ at the lowest cost. A run is a \emph{silent failure} if every step reports success but $R=0$.
@@ -66,10 +67,10 @@ We ask when an agent should trust its procedural memory and how cheaply it can r
 
 \paragraph{Repair tiers and verifier.} \textbf{Tier~0} ranks every visible, action-compatible element by similarity to the stored snapshot (with the accessible name filled from the current goal) and acts on the top candidate if its score clears a threshold. \textbf{Tier~1} makes one cheap LLM call with the step's intent, the steps done, the original element, and Tier~0's top-8 candidates, and asks which to act on. \textbf{Tier~2} hands the rest of the task to the explorer, with the remaining plan as a hint. A repair counts only if the postcondition holds; otherwise the next tier runs, and accepted repairs are patched into the script. The \textbf{verifier} makes one cheap call before the final, committing step: it reads the form's values and labels and any visible dialog, and judges whether committing satisfies the goal. A \emph{logging} verifier only records its verdict; an \emph{acting} one hands the final step to Tier~2 on ``no''; the \emph{DOM} variant also sees each field's id and name.
 
-\paragraph{Drift generator, free labels, learned matcher.} Six drift types at two severities: \emph{relabel} (synonyms on buttons; severe also labels), \emph{attributes} (renamed classes and names; severe also ids and ARIA roles), \emph{reorder} (one swapped pair; severe shuffles containers), \emph{wrap} (one wrapper; severe three plus a new page container), \emph{overlay} (a cookie banner; severe a blocking modal), and \emph{swap} (two fields trade places while labels stay; severe two labels trade text). Mutations move or edit nodes, never recreate them, and an instance is kept only if the oracle, acting on handles resolved \emph{before} the drift, still earns reward 1. Tagging those handles before the drift labels each step's true target (one positive; other compatible elements are negatives). The hand-weighted baseline scores $\mathbf{w}^\top\mathbf{f}/\lVert\mathbf{w}\rVert_1$ over the 15 similarity features $\mathbf{f}\in[0,1]^{15}$; the learned matcher is a class-balanced logistic regression on the same features, trained leave-one-task-out (the model used on task $T$ never saw $T$).
+\paragraph{Drift generator, free labels, learned matcher.} Six drift types at two severities: \emph{relabel} (synonyms), \emph{attributes} (renamed classes, names, ids, roles), \emph{reorder}, \emph{wrap} (extra containers), \emph{overlay} (a banner; severe a blocking modal), and \emph{swap} (fields or label texts trade places). Mutations move or edit nodes, never recreate them, and an instance is kept only if the oracle, acting on handles resolved \emph{before} the drift, still earns reward 1. Tagging those handles before the drift labels each step's true target (one positive; other compatible elements are negatives). The hand-weighted baseline scores $\mathbf{w}^\top\mathbf{f}/\lVert\mathbf{w}\rVert_1$ over the 15 similarity features $\mathbf{f}\in[0,1]^{15}$; the learned matcher is a class-balanced logistic regression on the same features, trained leave-one-task-out (the model used on task $T$ never saw $T$).
 
 \section{Experimental Setup}
-\textbf{Environment.} BrowserGym 0.14.3~\cite{chezelles2024browsergym} with MiniWoB++~\cite{liu2018miniwob}, headless Chromium, seed-reproducible instances. \textbf{Tasks.} Eight tasks receive synthetic drift (login-user, enter-text, enter-password, click-button, click-option, choose-list, click-tab, click-collapsible); three drift naturally (login-user-popup: random popup; multi-layouts: five layouts; multi-orderings: shuffled fields). \textbf{Protocol.} Matcher training uses seeds 20--22; replay uses unseen seeds 300--302, each synthetic-drift instance crossed with no drift and all 12 drifts, giving 263 drifted instances per condition after validation. All replay conditions use the same scripts, compiled from an oracle explorer's run, so they differ only in how they repair; we then repeat key conditions with scripts the LLM recorded itself. \textbf{Models.} Gemini 3.1 Flash-Lite for Tier~1 and the verifier; Gemini 3.5 Flash (thinking ``low'') for exploration and the LLM-every-run baseline; temperature 0 with a response cache. Dollars use Google's paid list prices (\$0.25/\$1.50 and \$1.50/\$9.00 per 1M input/output tokens). \textbf{RQ4/5.} A no-LLM probe compares, before the final step, each acted-on element with its recorded snapshot (id/name match, label/name similarity, matcher score, repairs so far); runs with and without the verifier are identical up to that point, so any gate is evaluated exactly offline. For RQ5, each of the 17 task/drift pairs that needed an LLM (swaps excluded, natural tasks included) is visited five times on fresh instances. \textbf{Metrics.} Success with 95\% Wilson intervals, silent and loud failure rates, LLM calls, tokens and dollars per run; paired differences use exact McNemar tests.
+\textbf{Environment.} BrowserGym 0.14.3~\cite{chezelles2024browsergym} with MiniWoB++~\cite{liu2018miniwob}, headless Chromium, seed-reproducible instances. \textbf{Tasks.} Eight form and click tasks receive synthetic drift; three drift naturally (a random popup, five layouts, shuffled fields). \textbf{Protocol.} Matcher training uses seeds 20--22; replay uses unseen seeds 300--302, each synthetic-drift instance crossed with no drift and all 12 drifts, giving 263 drifted instances per condition after validation. All conditions replay the same oracle-recorded scripts, so they differ only in how they repair. \textbf{Models.} Gemini 3.1 Flash-Lite for Tier~1 and the verifier; Gemini 3.5 Flash (thinking ``low'') for exploration and the LLM-every-run baseline; temperature 0 with a response cache. Dollars use paid list prices. \textbf{RQ4/5.} A no-LLM probe compares, before the final step, each acted-on element with its recorded snapshot (id/name match, label/name similarity, matcher score, repairs so far); runs with and without the verifier are identical up to that point, so any gate is evaluated exactly offline. For RQ5, each of the 17 task/drift pairs that needed an LLM (swaps excluded, natural tasks included) is visited five times on fresh instances. \textbf{RQ6: real drift.} TimeWarp's Shop~\cite{ishmam2026timewarp} serves one catalogue under six themes modelled on web eras (2000--2025). We re-execute the 37 published successful GPT-5 trajectories on the 2000 theme through our recorder (all reproduce), compile them, and replay each on the five other themes (185 runs per condition). Tasks are questions, so scripts end with an answer step: one Flash-Lite call over the replayed pages' text (``N/A'' if absent). Flash-Lite also serves as Tier~2 and the always-LLM agent; the matcher is the one learned on MiniWoB++. \textbf{Metrics.} Success with 95\% Wilson intervals, silent and loud failure rates, LLM calls, tokens and dollars per run; paired differences use exact McNemar tests.
 
 \section{Results}
 \begin{table}[t]
@@ -82,13 +83,10 @@ We ask when an agent should trust its procedural memory and how cheaply it can r
 Condition & Success \% (95\% CI) & Silent \% & LLM calls/run & Tokens/run & \$ / 1k runs \\
 \midrule
 Naive replay (first locator) & 63.1 (57.1--68.7) & 4.6 & 0 & 0 & 0 \\
-Tier 0, hand weights & 77.2 (71.7--81.8) & 7.2 & 0 & 0 & 0 \\
 Tier 0, learned matcher & 77.2 (71.7--81.8) & 8.4 & 0 & 0 & 0 \\
 Tiers 0+1 (Flash-Lite) & 79.8 (74.6--84.3) & 8.4 & 0.15 & 49 & 0.02 \\
-Tiers 0+1 (3.5 Flash) & 79.1 (73.8--83.6) & 8.7 & 0.15 & 68 & 0.29 \\
 Tier 2 only (no cheap tiers) & 90.5 (86.3--93.5) & 4.6 & 0.70 & 480 & 1.83 \\
 Tiers 0--2 & 89.4 (85.0--92.5) & 8.4 & 0.53 & 363 & 1.37 \\
-Tiers 0--2 + logging verifier & 89.4 (85.0--92.5) & 8.4 & 1.51 & 496 & 1.45 \\
 Tiers 0--2 + acting verifier & 91.3 (87.2--94.1) & 3.4 & 1.74 & 696 & 2.15 \\
 Tiers 0--2 + acting verifier (DOM) & 91.3 (87.2--94.1) & \textbf{1.1} & 1.83 & 808 & 2.54 \\
 LLM on every run (no script) & 89.0 (84.6--92.2) & 0.0 & 2.51 & 1{,}528 & 5.68 \\
@@ -102,22 +100,61 @@ LLM on every run (no script) & 89.0 (84.6--92.2) & 0.0 & 2.51 & 1{,}528 & 5.68 \
 
 \paragraph{RQ1: What breaks compiled scripts?} Naive replay succeeds on 63.1\% of drifted instances (Table~\ref{tab:main}; per-drift results in Appendix Figure~\ref{fig:frag}). Because the first locator is role plus accessible name, structural drift is mostly harmless, while text drift breaks scripts (relabeled buttons 17\%, relabeled labels 0\%); a blocking modal defeats replay entirely, and swaps cause silent failures.
 
-\paragraph{RQ2: What does each tier buy?} Tier~0 adds 14.1 points at zero cost (37 runs fixed, none broken, $p<10^{-10}$). Its learned matcher beats hand weights on held-out tasks (85.9\% vs.\ 70.2\% top-1), yet both reach 77.2\% end to end, because where hand weights rank wrongly the first locator usually still works (Appendix~\ref{app:matcher}). Tier~1 adds 2.6 points (7 vs.\ 0 runs, $p=0.016$) for 49 tokens per run; giving Tier~1 the stronger model helps nothing and costs 15$\times$ more. Tier~2 adds another 9.6 points (25 vs.\ 0, $p<10^{-7}$): it is the only tier that gets past the blocking modal (0\%$\to$75\%) and it solves all natural-drift instances. \emph{The cascade pays for itself}: Tiers 0--2 match Tier~2 alone (89.4\% vs.\ 90.5\%; 1 vs.\ 4 discordant runs, $p=0.38$) but call the LLM on 14\% of runs instead of 30\%, using 24\% fewer tokens. Against an LLM agent that solves every run from scratch, the cascade is as successful (89.4\% vs.\ 89.0\%) at 4.1$\times$ lower cost (\$1.37 vs.\ \$5.68 per 1{,}000 runs, Figure~\ref{fig:cost}). The script even wins on multi-orderings (100\% vs.\ 0\%). Recording (median 1{,}168 tokens per task) is repaid within one to four runs.
+\paragraph{RQ2: What does each tier buy?} Tier~0 adds 14.1 points at zero cost (37 runs fixed, none broken, $p<10^{-10}$). Its learned matcher beats hand weights on held-out tasks (85.9\% vs.\ 70.2\% top-1), yet both reach 77.2\% end to end, because where hand weights rank wrongly the first locator usually still works (Appendix~\ref{app:matcher}). Tier~1 adds 2.6 points (7 vs.\ 0, $p=0.016$) for 49 tokens per run; a stronger Tier-1 model helps nothing at 15$\times$ the cost. Tier~2 adds another 9.6 points (25 vs.\ 0, $p<10^{-7}$): it is the only tier that gets past the blocking modal (0\%$\to$75\%) and it solves all natural-drift instances. \emph{The cascade pays for itself}: Tiers 0--2 match Tier~2 alone (89.4\% vs.\ 90.5\%; 1 vs.\ 4 discordant runs, $p=0.38$) but call the LLM on 14\% of runs instead of 30\%, using 24\% fewer tokens. Against an LLM agent that solves every run from scratch, the cascade is as successful (89.4\% vs.\ 89.0\%) at 4.1$\times$ lower cost (\$1.37 vs.\ \$5.68 per 1{,}000 runs, Figure~\ref{fig:cost}). The script even wins on multi-orderings (100\% vs.\ 0\%).
 
 \begin{figure}[t]
-\begin{minipage}[c]{0.50\linewidth}\centering
+\begin{minipage}[c]{0.44\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/fig_frontier.png}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.40\linewidth}\centering
+\begin{minipage}[c]{0.36\linewidth}\centering
 \includegraphics[width=\linewidth]{figures/fig_repeat.png}
 \end{minipage}
 \caption{\textbf{Left:} success on drifted pages vs.\ LLM tokens per run; blue is ReplayHeal's most reliable policy, orange the LLM-every-run baseline. \textbf{Right (RQ5):} LLM tokens per run over five visits to the same drifted site (17 task/drift pairs), by how the agent updates its script after a repair.}
 \label{fig:cost}
 \end{figure}
 
-\paragraph{RQ3: Silent failures and the verifier.} Self-repair costs trust: silent failures rise from 4.6\% (naive) to 8.4\% with Tier~0, because a confident match can be the wrong element. The logging verifier flags 13 of 22 silent failures but also 93 of 230 successful runs, so it is high-recall and low-precision. Acting on its verdict cuts silent failures to 3.4\% and adds five successes (5 vs.\ 0, $p=0.06$); showing field ids and names raises recall to 19 of 22 and cuts silent failures to \textbf{1.1\%}. The price is false alarms: Tier~2 now runs on half of all runs (808 tokens/run), still 2.2$\times$ cheaper than the LLM baseline. Most caught failures become \emph{loud}, not successful: on swap-severe the labels themselves lie, so the explorer (like the LLM baseline, 54\%) follows them too; the agent at least knows it failed.
+\paragraph{RQ3: Silent failures and the verifier.} Silent failures rise from 4.6\% (naive) to 8.4\% with Tier~0: a confident match can be wrong. A verifier that only logs its verdict flags 13 of 22 silent failures but also 93 of 230 successes. Acting on its verdict cuts silent failures to 3.4\% and adds five successes (5 vs.\ 0, $p=0.06$); showing field ids and names raises recall to 19 of 22 and cuts silent failures to \textbf{1.1\%}. False alarms send half of all runs to Tier~2 (808 tokens/run), still 2.2$\times$ cheaper than the LLM baseline. Most caught failures become \emph{loud}, not successful (on swap-severe the labels themselves lie), but the agent knows it failed.
+
+
+
+\paragraph{RQ4: When is verification worth paying for?} The always-on verifier more than doubles per-run cost, while an oracle that verifies only the 8\% of runs headed for silent failure would keep all of its protection at 28\% of the added cost (Appendix Table~\ref{tab:gate}). Without an LLM, the probe fingerprints 8 of 22 silent failures (an acted field's id differs from the recording); a \emph{deviation gate} that verifies only runs that needed a repair or show such a mismatch cuts silent failures from 7.7\% to 3.1\% while verifying 28\% of runs, keeping 70\% of the verifier's protection at 55\% of its added cost. The rest leave no trace on the page (two id-less buttons trading their text). A logistic gate on the probe features does not beat this rule on held-out tasks or drift types (22 positives), and the verifier's own recall is partly an artifact: on bare-click tasks it rejects 70--100\% of \emph{successful} runs.
+
+\paragraph{RQ5: Does remembering repairs make the agent cheaper?} Patching repaired locators barely helps (1{,}640$\to$1{,}534 tokens per later visit; Figure~\ref{fig:cost}, right): Tier-1 repairs are cheap, and goal-named targets regenerate their stale names from the goal. What matters is keeping what the explorer \emph{invented}: recompiling the script tail from a successful Tier-2 takeover (e.g.\ ``click Continue on the modal'') cuts later-visit cost by 80\% (to 329 tokens), the share of later visits that call an LLM from 72\% to 28\%, and raises success from 87.1\% to 91.8\%, with no new silent failures.
 
 \begin{table}[t]
+\centering\footnotesize
+\caption{RQ6: GPT-5-recorded scripts from TimeWarp's 2000-era shop replayed on its five redesigns (185 runs each). With its MiniWoB++ threshold the learned matcher never fires (2.2\%, as naive). ``N/A'' answers count as loud failures.}
+\label{tab:tw}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Success \% (95\% CI) & Silent \% & Tokens/run & \$ / 1k runs \\
+\midrule
+Naive replay + reader & 2.2 (0.8--5.4) & 1.6 & 30 & 0.01 \\
+Tier 0, learned (rank only) & 20.0 (14.9--26.3) & 15.7 & 1{,}375 & 0.36 \\
+Tiers 0--2 & 29.7 (23.6--36.7) & 14.1 & 5{,}194 & 1.58 \\
+Tiers 0--2, escalate on ``N/A'' & \textbf{40.5} (33.7--47.7) & 14.1 & 7{,}707 & 2.35 \\
+LLM on every run (same model) & 22.2 (16.8--28.7) & 0.0 & 22{,}217 & 6.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{RQ6: Does it hold under real UI drift?} Designer-made redesigns are far harsher than our synthetic drifts (Table~\ref{tab:tw}; per-version results in Appendix~\ref{app:tw}): naive replay of the GPT-5 scripts succeeds on 2\% of runs. The MiniWoB++-learned matcher's scores are miscalibrated here, but its \emph{ranking} transfers and beats hand weights (20.0\% vs.\ 11.4\%; 18 vs.\ 2 runs, $p<10^{-3}$); Tier~1 adds little (20.5\%), Tier~2 adds 9 points (21 vs.\ 4, $p<10^{-3}$). The largest gain is free: when the reader answers ``N/A'', the replayed pages lack the answer, and handing over to Tier~2 then lifts success to 40.5\% (23 vs.\ 3, $p<10^{-4}$), RQ4's lesson again. That agent beats an always-LLM agent with the same model and harness (40.5\% vs.\ 22.2\%; 43 vs.\ 9, $p<10^{-5}$) at 2.8$\times$ lower cost; it fails most on the modern themes (0\% on 2025), whose pages overflow its context.
+
+
+
+
+\section{Limitations and Conclusion}
+MiniWoB++ drifts are synthetic; TimeWarp has only 37 tasks, and our Flash-Lite harness trails the published GPT-5 agent (its reader is right in 38\% of runs even without drift). The deviation gate was designed after seeing the probe data; the proposed bandit policy was not built.
+Tiered self-repair matches an always-LLM agent at a quarter of the cost on synthetic drift and beats it at a third on real redesigns. What matters is \emph{when to escalate} (when a run visibly deviates from its recording) and \emph{what to remember} (the explorer's inventions).
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Verification gates and the agent's own recordings}\label{app:gate}
+\begin{table}[H]
 \centering\footnotesize
 \caption{RQ4: when to call the (acting, DOM) verifier, over all 287 instances. All gates except the oracle use only no-LLM signals.}
 \label{tab:gate}
@@ -137,34 +174,26 @@ Learned gate, held-out drift type & 21 & 90.6 & 7.0 & 442 \\
 \end{tabular}
 \end{table}
 
-\paragraph{RQ4: When is verification worth paying for?} The always-on verifier more than doubles per-run cost, while an oracle that verifies only the 8\% of runs headed for silent failure would keep all of its protection at 28\% of the added cost (Table~\ref{tab:gate}). Without an LLM, the probe finds a structural fingerprint for 8 of the 22 silent failures (the acted field's id differs from the recording, as in swapped login fields); a \emph{deviation gate} that verifies only runs that needed a repair or show such a mismatch cuts silent failures from 7.7\% to 3.1\% while verifying 28\% of runs, keeping 70\% of the verifier's protection at 55\% of its added cost. The rest are invisible to any page signal: two buttons trading their text leave no trace on id-less elements. A logistic gate trained on the probe features does not beat the simple rule when tested on a held-out task or drift type: with 22 positives it learns the training drifts, not the mechanism. The verifier's own high recall is partly an artifact: on the three tasks whose final step is a bare click, and on enter-text, it rejects 70--100\% of \emph{successful} runs.
+\textbf{The agent's own recordings.} The LLM explorer recorded all 11 tasks (nine on the first attempt), and its scripts replay like oracle-compiled ones: naive 62.4\%, Tier~0 76.8\%, acting-verifier cascade 92.0\% (vs.\ 63.1/77.2/91.3\%).
 
-\paragraph{RQ5: Does remembering repairs make the agent cheaper?} Patching repaired locators back into the script barely helps (1{,}640$\to$1{,}534 tokens per later visit; Figure~\ref{fig:cost}, right): Tier~1 repairs are cheap, and for goal-named targets the stale name is regenerated from the goal on every run. What matters is keeping what the explorer \emph{invented}: recompiling the script tail from a successful Tier-2 takeover (e.g.\ ``click Continue on the modal'') cuts later-visit cost by 80\% (to 329 tokens), the share of later visits that call an LLM from 72\% to 28\%, and raises success from 87.1\% to 91.8\%, with no new silent failures. On six of eight blocking-modal pairs, later visits need no LLM at all. Memory can also overfit: on login-user-popup, where the popup appears only sometimes, the recompiled dismissal step costs more on visits without it (493$\to$1{,}284 tokens).
-
-\paragraph{The agent's own recordings.} The LLM explorer recorded all 11 tasks (nine on the first attempt), and its scripts replay like oracle-compiled ones: naive 62.4\%, Tier~0 76.8\%, acting-verifier cascade 92.0\% (vs.\ 63.1/77.2/91.3\%).
-
-
-\section{Limitations, Failure Modes, and Conclusion}
-MiniWoB++ pages are small and our drifts synthetic, though grounded in breakage studies~\cite{hammoudi2016break}; three natural-drift tasks are a partial check. Swap drift is adversarial by design and caps every policy. Failure modes: ambiguity (two buttons named ``submit''), blocked pages (only Tier~2 helps), deceptive drift, verifier false alarms, and goals phrased differently from the recording. The deviation gate was formulated after inspecting the probe data, and the learned gate has only 22 positives. The proposed bandit escalation policy was not built; RQ4 suggests its input signal matters more than the learner.
-
-\paragraph{Conclusion.} Tiered self-repair matches an always-LLM agent at a quarter of the cost; the decisions that matter are \emph{when to verify} (when the run deviated from its recording) and \emph{what to remember} (the explorer's inventions, not locator tweaks).
-
-\small
-\bibliographystyle{unsrtnat}
-\bibliography{references}
-
-\appendix
 \section{Success by drift type}
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_fragility.png}
 \caption{Success (\%) by drift condition (valid instances in parentheses) for six representative policies.}
 \label{fig:frag}
 \end{figure}
 
+\section{TimeWarp success by UI version}\label{app:tw}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_tw.png}
+\caption{Success (\%) per TimeWarp Shop theme; scripts were compiled on the 2000 theme. The 3.5 Flash row covers only 13 runs (budget cap).}
+\end{figure}
+
 \section{Learned Tier-0 matcher}\label{app:matcher}
 On a held-out task, the learned matcher raises top-1 accuracy from 70.2\% to 85.9\% (macro over 8 tasks; Figure~\ref{fig:matcher}), most on click-button (7.7\%$\to$97.4\%), where hand weights prefer a neighboring button with similar text. The largest coefficients are tag (5.6), accessible name (4.4), type (2.8) and id (2.8), while visible text gets a \emph{negative} weight ($-1.7$) because drift changes it most. End-to-end the matchers tie (77.2\%; 4 discordant instances): where hand weights rank wrongly, the first locator usually still works, so Tier~0 never runs.
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\linewidth]{figures/fig_matcher.png}
 \caption{Tier-0 top-1 element accuracy on each task held out of training (seeds 20--22, all drifts plus no drift): Similo-style hand weights vs.\ the matcher learned from drift labels. Macro average 70.2\% vs.\ 85.9\%.}
