@@ -2,8 +2,7 @@
 
 About 610 words, roughly 4.5–5 minutes at a relaxed pace.
 
-## Slide 1: ReplayHeal
-Self-Healing Compiled Web Agents  [0:00–0:15]
+## Slide 1: ReplayHeal  [0:00–0:15]
 
 Hi, I'm Tahmid. My project is ReplayHeal: a web agent that learns a task once, replays it for free, and repairs itself when the website changes.
 
